@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>QBace - Prof Q, Bootcamps and mock tests for NEET PG, INI-CET and MBBS</title>
+<meta name="description" content="QBace helps Indian medical students prepare for MBBS exams, NEET PG and INI-CET with Prof Q, an AI tutor grounded in textbooks, bootcamp modules, timed drills and Megabattle mock tests.">
+<meta property="og:title" content="QBace - practise the way NEET PG asks">
+<meta property="og:description" content="Prof Q AI tutor, bootcamps, drills and Megabattle mock tests for MBBS, NEET PG and INI-CET.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qbace.co.in/">
+<meta name="theme-color" content="#006AFF">
+<link rel="icon" type="image/png" href="1796946021979_image.png">
+<link rel="apple-touch-icon" href="1796946021979_image.png">
+<meta property="og:image" content="https://qbace.co.in/1796946021979_image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#006AFF;
+  --blue-deep:#0052CC;
+  --ink:#14213D;
+  --ink-soft:#4A5872;
+  --paper:#F6F8FC;
+  --white:#FFFFFF;
+  --line:#D9E1EE;
+  --mark:#FFE36E;
+  --green:#2E6B3F; --green-bg:#EAF7E8;
+  --red:#A83A3A; --red-bg:#FDF1F1;
+  --sans:"Schibsted Grotesk", system-ui, sans-serif;
+  --serif:"Newsreader", Georgia, serif;
+  --wrap:1160px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);font-size:17px;line-height:1.55;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+a{color:inherit}
+img{max-width:100%}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+.wrap{max-width:var(--wrap);margin:0 auto;padding:0 24px}
+.skip{position:absolute;left:-999px}
+.skip:focus{left:16px;top:12px;background:#fff;padding:8px 12px;z-index:10}
+
+/* header */
+.top{position:sticky;top:0;z-index:5;background:rgba(246,248,252,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:22px;letter-spacing:-.02em;text-decoration:none}
+.logo-mark{width:38px;height:38px;border-radius:10px;display:block}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:500;font-size:15px;color:var(--ink-soft)}
+.nav a:hover{color:var(--blue)}
+.btn{display:inline-flex;align-items:center;gap:10px;font:600 15px/1 var(--sans);text-decoration:none;border-radius:12px;padding:13px 18px;border:2px solid transparent;cursor:pointer}
+.btn-blue{background:var(--blue);color:#fff}
+.btn-blue:hover{background:var(--blue-deep)}
+.btn-line{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-line:hover{background:var(--ink);color:#fff}
+.btn-white{background:#fff;color:var(--blue)}
+.btn-white:hover{background:#E8EFFE}
+.store{flex-direction:column;align-items:flex-start;gap:3px;padding:11px 18px}
+.store small{font-weight:500;font-size:12px;opacity:.8}
+.store span{font-size:17px;font-weight:700}
+
+/* hero */
+.hero{padding:72px 0 88px}
+.hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:start}
+h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:8px 0 24px}
+.lede{font-size:20px;color:var(--ink-soft);max-width:30em;margin:0 0 32px}
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+.hero-note{margin-top:28px;font-size:15px;color:var(--ink-soft);max-width:30em}
+
+/* question card */
+.q{background:var(--white);border:1px solid var(--line);border-radius:20px;padding:28px 28px 24px;box-shadow:0 24px 48px -28px rgba(0,52,140,.35)}
+.q-head{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-soft);margin-bottom:16px}
+.q-head strong{color:var(--blue);font-weight:600}
+.stem{font-family:var(--serif);font-size:20px;line-height:1.6;margin:0 0 20px}
+.clue{background-image:linear-gradient(var(--mark),var(--mark));background-repeat:no-repeat;background-size:0% 100%;background-position:0 0;padding:0 2px;transition:background-size .7s ease}
+.answered .clue{background-size:100% 100%}
+.opts{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.opt{width:100%;display:flex;align-items:center;gap:14px;text-align:left;font:500 16px/1.35 var(--sans);color:var(--ink);background:var(--paper);border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer}
+.opt:hover:not([disabled]){border-color:var(--blue)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid currentColor;display:grid;place-items:center;font-weight:700;font-size:14px}
+.opt[disabled]{cursor:default}
+.opt.right{background:var(--green-bg);border-color:var(--green);color:var(--green)}
+.opt.wrong{background:var(--red-bg);border-color:var(--red);color:var(--red)}
+.idr{display:none;margin-top:20px;border-top:1px solid var(--line);padding-top:18px}
+.answered .idr{display:block}
+.verdict{font-weight:700;margin:0 0 12px}
+.idr dl{margin:0;display:grid;grid-template-columns:96px 1fr;gap:10px 16px;font-size:15px}
+.idr dt{font-weight:700;color:var(--blue)}
+.idr dd{margin:0}
+.again{margin-top:16px;background:none;border:0;padding:0;font:600 15px var(--sans);color:var(--blue);text-decoration:underline;cursor:pointer}
+
+/* sections */
+section{padding:96px 0}
+h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0 0 18px;max-width:18em}
+.intro{font-size:19px;color:var(--ink-soft);max-width:36em;margin:0 0 48px}
+
+/* Prof Q */
+.profq{background:var(--blue);color:#fff}
+.profq .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+.profq .intro{color:#DCE6FD}
+.points{list-style:none;padding:0;margin:0;display:grid;gap:18px}
+.points li{padding-left:22px;position:relative;font-size:17px}
+.points li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--mark)}
+.chat{background:#fff;color:var(--ink);border-radius:22px;padding:22px;display:grid;gap:14px}
+.bubble{border-radius:16px;padding:14px 16px;font-size:16px;max-width:88%}
+.me{justify-self:end;background:#E8EFFE;border-bottom-right-radius:4px}
+.bot{background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bot .who{display:block;font-weight:700;color:var(--blue);font-size:14px;margin-bottom:6px}
+.bot p{margin:0 0 8px;font-family:var(--serif);font-size:17px}
+.bot p:last-child{margin:0}
+.src{font-size:13px;color:var(--ink-soft)}
+
+/* practice */
+.modes{border-top:2px solid var(--ink)}
+.mode{display:grid;grid-template-columns:260px 1fr 220px;gap:32px;padding:32px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.mode h3{font-size:30px;letter-spacing:-.02em;margin:0;font-weight:800}
+.mode p{margin:0;color:var(--ink-soft);max-width:34em}
+.mode .fact{font-weight:600;font-size:15px}
+.mode .fact span{display:block;font-weight:400;color:var(--ink-soft)}
+
+/* IDR steps */
+.idr-sec{background:var(--white);border-block:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:40px;counter-reset:s}
+.step h3{font-size:24px;margin:0 0 10px;display:flex;align-items:center;gap:12px}
+.step h3::before{counter-increment:s;content:counter(s);width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:16px}
+.step p{margin:0;color:var(--ink-soft)}
+
+/* learn + tools */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:64px}
+.list{list-style:none;margin:0;padding:0}
+.list li{padding:20px 0;border-bottom:1px solid var(--line)}
+.list li:first-child{border-top:1px solid var(--line)}
+.list strong{display:block;font-size:19px;margin-bottom:4px}
+.list span{color:var(--ink-soft)}
+.tools-cta{margin-top:28px}
+
+/* plans + contact */
+.plans{padding:56px 0}
+.plans .box{border:2px dashed #AFC3EE;border-radius:20px;padding:32px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
+.plans h2{font-size:30px;margin:0 0 6px}
+.plans p{margin:0;color:var(--ink-soft)}
+.contact{background:var(--ink);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:1.2fr 1fr;gap:64px;align-items:end}
+.contact .intro{color:#B9C4DA;margin-bottom:32px}
+.ways{display:grid;gap:14px}
+.way{display:block;text-decoration:none;border:1.5px solid #34466B;border-radius:16px;padding:18px 20px}
+.way:hover{border-color:#fff}
+.way small{display:block;color:#B9C4DA;font-size:14px}
+.way span{font-size:20px;font-weight:700}
+footer{background:var(--ink);color:#8C99B5;font-size:14px;padding:0 0 40px}
+footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+@media (max-width:900px){
+  .nav{display:none}
+  .hero{padding:40px 0 64px}
+  .hero .wrap,.profq .wrap,.two,.contact .wrap{grid-template-columns:1fr;gap:40px}
+  .mode{grid-template-columns:1fr;gap:8px}
+  .steps{grid-template-columns:1fr;gap:28px}
+  section{padding:72px 0}
+  .q{padding:22px 18px}
+  .stem{font-size:18px}
+}
+@media (max-width:420px){
+  .top .btn{padding:10px 12px;font-size:14px}
+  .idr dl{grid-template-columns:1fr;gap:2px}
+  .idr dd{margin-bottom:10px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .clue{transition:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#" aria-label="QBace home"><img class="logo-mark" src="1796946021979_image.png" alt="" width="38" height="38"><span>QBace</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="#profq">Prof Q</a>
+      <a href="#practice">Practice</a>
+      <a href="#learn">Notes and tools</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn btn-blue" href="#download">Get the app</a>
+  </div>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <h1>Practise the way NEET PG asks.</h1>
+        <p class="lede">QBace prepares Indian medical students for MBBS exams, NEET PG and INI-CET with clinical questions, explanations that teach you to find the decisive clue, and Prof Q, an AI tutor that answers from your textbooks.</p>
+        <div class="stores" id="download">
+          <a class="btn btn-blue store" href="https://play.google.com/store/apps/details?id=com.prod.qbace&amp;hl=en_IN" target="_blank" rel="noopener"><small>Get it on</small><span>Google Play</span></a>
+          <a class="btn btn-line store" href="https://apps.apple.com/app/qbace/id6739420036" target="_blank" rel="noopener"><small>Download on the</small><span>App Store</span></a>
+        </div>
+        <p class="hero-note">Try the question on this page. Every QBace explanation works the same way: identify the clue, decide the answer, remember the trap.</p>
+      </div>
+
+      <div class="q" id="q" aria-labelledby="q-title">
+        <div class="q-head"><strong id="q-title">Sample question</strong><span>Paediatrics | Nephrology</span></div>
+        <p class="stem">A 7-year-old boy is brought with puffiness around the eyes and cola-coloured urine. <span class="clue">Two weeks ago he had a sore throat</span> that settled without treatment. BP is 132/88 mm Hg. Urinalysis shows red cell casts and 1+ protein. <span class="clue">Serum C3 is low.</span> What is the most likely diagnosis?</p>
+        <ul class="opts" role="list">
+          <li><button class="opt" data-k="A"><span class="k">A</span>IgA nephropathy</button></li>
+          <li><button class="opt" data-k="B" data-right><span class="k">B</span>Post-streptococcal glomerulonephritis</button></li>
+          <li><button class="opt" data-k="C"><span class="k">C</span>Minimal change disease</button></li>
+          <li><button class="opt" data-k="D"><span class="k">D</span>Alport syndrome</button></li>
+        </ul>
+        <div class="idr" aria-live="polite">
+          <p class="verdict" id="verdict"></p>
+          <dl>
+            <dt>Identify</dt>
+            <dd>Nephritic picture (haematuria, red cell casts, hypertension, oedema) after a two-week gap, with low C3.</dd>
+            <dt>Decide</dt>
+            <dd>Post-streptococcal GN. IgA nephropathy flares within 1 to 2 days of a sore throat and keeps C3 normal. Minimal change gives nephrotic syndrome without casts. Alport comes with deafness and a family history.</dd>
+            <dt>Remember</dt>
+            <dd>Two weeks later, C3 low: PSGN. Two days later, C3 normal: IgA.</dd>
+          </dl>
+          <button class="again" type="button">Try again</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section class="profq" id="profq">
+    <div class="wrap">
+      <div>
+        <h2>Ask Prof Q what your textbook means.</h2>
+        <p class="intro">Prof Q is the QBace AI tutor. Ask it anything from your syllabus and it answers like a senior professor teaching one student: short, clear and exam-focused.</p>
+        <ul class="points">
+          <li>Answers come from recommended textbooks and QBace material, not the open internet.</li>
+          <li>Brief by design, so you get the point and get back to studying.</li>
+          <li>A team of medical experts monitors the answers.</li>
+          <li>Pitched at MBBS, internship, NEET PG and INI-CET level.</li>
+        </ul>
+      </div>
+      <div class="chat" aria-label="Example conversation with Prof Q">
+        <div class="bubble me">Why is C3 low in post-streptococcal GN?</div>
+        <div class="bubble bot">
+          <span class="who">Prof Q</span>
+          <p>Immune complexes deposit in the glomeruli and activate complement through the alternative pathway, which uses up C3.</p>
+          <p>C3 should return to normal within about 8 weeks. If it stays low, think of membranoproliferative GN or lupus nephritis.</p>
+          <span class="src">Answered from your recommended textbooks</span>
+        </div>
+        <div class="bubble me">What does the biopsy show?</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="practice">
+    <div class="wrap">
+      <h2>Three ways to practise</h2>
+      <p class="intro">Build the topic, sharpen your timing, then test yourself under exam conditions.</p>
+      <div class="modes">
+        <div class="mode">
+          <h3>Bootcamps</h3>
+          <p>Topic-by-topic modules across every subject, written to NEET PG standard with clinical vignettes and detailed explanations. Work through a chapter until nothing in it surprises you.</p>
+          <div class="fact">Learn a topic<span>Modules of about 20 questions</span></div>
+        </div>
+        <div class="mode">
+          <h3>Drills</h3>
+          <p>Short timed sets built on concepts from previous year papers. Small practices, great gains: ten minutes a day trains the speed the real exam demands.</p>
+          <div class="fact">Train your timing<span>10 to 20 questions, timed</span></div>
+        </div>
+        <div class="mode">
+          <h3>Megabattle</h3>
+          <p>Full-length mock tests that put everything together, with explanations for every question once you finish.</p>
+          <div class="fact">Test yourself<span>Full-length mock exams</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="idr-sec">
+    <div class="wrap">
+      <h2>Every explanation follows IDR</h2>
+      <p class="intro">QBace explanations teach the differences that lead to the answer, so the next question on the same concept feels familiar.</p>
+      <div class="steps">
+        <div class="step"><h3>Identify</h3><p>The concept being tested, the clinical clues, and the one decisive clue, with a table that tells the answer apart from its look-alike.</p></div>
+        <div class="step"><h3>Decide</h3><p>Why the right option is right, the clinical logic behind it, and why each other option fails.</p></div>
+        <div class="step"><h3>Remember</h3><p>The exam edge, a memory hook, and the trap examiners set on this topic, with how to avoid it.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="learn">
+    <div class="wrap two">
+      <div>
+        <h2>Read, listen, watch</h2>
+        <p class="intro">Revise in whatever format fits the moment.</p>
+        <ul class="list">
+          <li><strong>Notes</strong><span>High-yield notes for NEET PG and university exams, with tables and tips laid out for your phone screen and a short audio recap at the end.</span></li>
+          <li><strong>Podcasts</strong><span>Short conversational episodes inside the app, starting with microbiology and immunology, each with NEET PG tips.</span></li>
+          <li><strong>QBace basics videos</strong><span>Quick YouTube explainers on getting the most from QBace, from what a bootcamp is to using Prof Q for university questions.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Free revision tools</h2>
+        <p class="intro">Interactive tools that run in your browser, made by the QBace team.</p>
+        <ul class="list">
+          <li><strong>MicroMaster: Bacteriology</strong><span>Organism atlas, lab identification key and flashcards for the whole CBME bacteriology syllabus.</span></li>
+          <li><strong>MicroMaster: Parasitology</strong><span>Parasite identification with diagnostic images.</span></li>
+          <li><strong>PharmPro</strong><span>Drug classes explained mechanism first, starting with diuretics and antihypertensives.</span></li>
+          <li><strong>Biochemistry cycles</strong><span>Fill-in flowcharts for the urea cycle and citric acid cycle that count your mistakes.</span></li>
+        </ul>
+        <a class="btn btn-line tools-cta" href="https://wa.me/919445929523?text=Hi%20QBace%2C%20please%20send%20me%20the%20links%20to%20your%20free%20revision%20tools." target="_blank" rel="noopener">Get the tool links on WhatsApp</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="plans">
+    <div class="wrap">
+      <div class="box">
+        <div>
+          <h2>Plans and prices</h2>
+          <p>Plan details will be listed here soon. Until then, message us and we will tell you what fits your exam.</p>
+        </div>
+        <a class="btn btn-blue" href="https://wa.me/919445929523?text=Hi%20QBace%2C%20I%20would%20like%20to%20know%20about%20your%20plans." target="_blank" rel="noopener">Ask about plans</a>
+      </div>
+    </div>
+  </div>
+
+  <section class="contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>Talk to the QBace team</h2>
+        <p class="intro">Questions about the app, plans or a topic you are stuck on? Write to us or send a WhatsApp message.</p>
+        <div class="stores">
+          <a class="btn btn-white store" href="https://play.google.com/store/apps/details?id=com.prod.qbace&amp;hl=en_IN" target="_blank" rel="noopener"><small>Get it on</small><span>Google Play</span></a>
+          <a class="btn btn-white store" href="https://apps.apple.com/app/qbace/id6739420036" target="_blank" rel="noopener"><small>Download on the</small><span>App Store</span></a>
+        </div>
+      </div>
+      <div class="ways">
+        <a class="way" href="https://wa.me/919445929523" target="_blank" rel="noopener"><small>WhatsApp</small><span>+91 94459 29523</span></a>
+        <a class="way" href="mailto:contactus@qbace.in"><small>Email</small><span>contactus@qbace.in</span></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>&copy; 2026 QBace</span>
+    <span>For MBBS, NEET PG and INI-CET preparation</span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var card=document.getElementById('q');
+  var opts=card.querySelectorAll('.opt');
+  var verdict=document.getElementById('verdict');
+  opts.forEach(function(b){
+    b.addEventListener('click',function(){
+      var right=b.hasAttribute('data-right');
+      opts.forEach(function(o){
+        o.disabled=true;
+        if(o.hasAttribute('data-right')) o.classList.add('right');
+      });
+      if(!right) b.classList.add('wrong');
+      verdict.textContent=right?'Correct. Option B, post-streptococcal glomerulonephritis.':'Not quite. The answer is option B, post-streptococcal glomerulonephritis.';
+      card.classList.add('answered');
+    });
+  });
+  card.querySelector('.again').addEventListener('click',function(){
+    opts.forEach(function(o){o.disabled=false;o.classList.remove('right','wrong');});
+    card.classList.remove('answered');
+    verdict.textContent='';
+    opts[0].focus();
+  });
+})();
+</script>
+</body>
+</html>
