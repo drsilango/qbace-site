@@ -27,7 +27,7 @@ HEAD = """<!doctype html>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/practice/practice.css">
+<link rel="stylesheet" href="/site.css">
 {extra}
 </head>
 <body>
@@ -51,7 +51,7 @@ FOOT = """</main>
   <p><a href="/">QBace</a> prepares Indian medical students for MBBS exams, NEET PG and INI-CET.</p>
   <p><a href="/#contact">contactus@qbace.in</a></p>
 </div></footer>
-<script src="/practice/practice.js" defer></script>
+<script src="/site.js" defer></script>
 </body>
 </html>
 """
@@ -255,6 +255,14 @@ def build_sitemap(subjects):
     import datetime
     today = datetime.date.today().isoformat()
     urls = list(STATIC) + [("/practice/", "0.9")]
+    try:
+        import build_blog
+        posts = build_blog.load_all()
+        if posts:
+            urls.append(("/blog/", "0.9"))
+            urls += [("/blog/%s/" % p["slug"], "0.7") for p in posts]
+    except Exception as e:
+        print("  (blog not included in the sitemap: %s)" % e)
     for s in subjects:
         urls.append(("/practice/%s/" % s["subject_slug"], "0.8"))
         for m in s["modules"]:
