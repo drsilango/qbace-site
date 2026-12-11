@@ -109,6 +109,20 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;font-we
 .intro{font-size:19px;color:var(--ink-soft);max-width:36em;margin:0 0 48px}
 
 /* Prof Q */
+.stats{background:var(--white);border-block:1px solid var(--line)}
+.stats .wrap{padding-block:40px}
+.stats h2{font-size:15px;font-weight:600;color:var(--ink-soft);margin:0 0 22px}
+.stats .pitch{display:grid;grid-template-columns:repeat(3,1fr);gap:34px}
+.pitch b{display:block;font-size:19px;color:var(--ink);margin-bottom:9px}
+.pitch p{margin:0;color:var(--ink-soft);font-size:15px;line-height:1.55}
+.pitch .yr{color:var(--blue)}
+.lib-label{margin:38px 0 22px;padding-top:30px;border-top:1px solid var(--line);font-size:15px;font-weight:600;color:var(--ink-soft)}
+@media(max-width:760px){.stats .pitch{grid-template-columns:1fr;gap:26px}.lib-label{margin-top:30px;padding-top:24px}}
+.stat-row{display:grid;grid-template-columns:repeat(4,1fr);gap:28px}
+.stat b{display:block;font-size:44px;line-height:1;color:var(--blue);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.stat span{display:block;margin-top:10px;color:var(--ink-soft);font-size:15px}
+.stats .asof{margin:24px 0 0;font-size:14px;color:var(--ink-soft)}
+@media(max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr);gap:30px 18px}.stat b{font-size:34px}}
 .profq{background:var(--blue);color:#fff}
 .profq .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
 .profq .intro{color:#DCE6FD}
@@ -128,6 +142,8 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;font-we
 .modes{border-top:2px solid var(--ink)}
 .mode{display:grid;grid-template-columns:260px 1fr 220px;gap:32px;padding:32px 0;border-bottom:1px solid var(--line);align-items:baseline}
 .mode h3{font-size:30px;letter-spacing:-.02em;margin:0;font-weight:800}
+.mode-head{display:flex;align-items:center;gap:15px}
+.rank{width:34px;height:auto;flex:none;color:var(--blue)}
 .mode p{margin:0;color:var(--ink-soft);max-width:34em}
 .mode .fact{font-weight:600;font-size:15px}
 .mode .fact span{display:block;font-weight:400;color:var(--ink-soft)}
@@ -241,6 +257,33 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
     </div>
   </div>
 
+  <section class="stats" aria-label="Why QBace, and what is in the library">
+    <div class="wrap">
+      <div class="pitch">
+        <div>
+          <b>Built for <span class="yr">NEET PG 2027</span></b>
+          <p>Questions, notes and drills written against the NEET PG and INI-CET syllabus you are sitting for.</p>
+        </div>
+        <div>
+          <b>Clinically oriented</b>
+          <p>Every stem is a patient. You read a case and decide, the way the paper asks and the way the ward asks.</p>
+        </div>
+        <div>
+          <b>Problem solving</b>
+          <p>You learn to find the decisive clue and reason to the answer, not to recognise a fact you have seen before.</p>
+        </div>
+      </div>
+      <p class="lib-label">In the library today</p>
+      <div class="stat-row">
+        <div class="stat"><b>17</b><span>Subjects</span></div>
+        <div class="stat"><b>165</b><span>Subtopics</span></div>
+        <div class="stat"><b>810</b><span>Modules</span></div>
+        <div class="stat"><b>1,046</b><span>Notes</span></div>
+      </div>
+      <p class="asof">Counts as of December 2026.</p>
+    </div>
+  </section>
+
   <section class="profq" id="profq">
     <div class="wrap">
       <div>
@@ -268,21 +311,21 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
 
   <section id="practice">
     <div class="wrap">
-      <h2>Three ways to practise</h2>
-      <p class="intro">Build the topic, sharpen your timing, then test yourself under exam conditions.</p>
+      <h2>We train you like a commando.</h2>
+      <p class="intro">Bootcamps build the ground. Drills sharpen the reflex. Megabattles test it under fire.</p>
       <div class="modes">
         <div class="mode">
-          <h3>Bootcamps</h3>
+          <div class="mode-head"><svg class="rank" viewBox="0 0 48 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5"><path d="M5 40 L24 26 L43 40"/></svg><h3>Bootcamps</h3></div>
           <p>Topic-by-topic modules across every subject, written to NEET PG standard with clinical vignettes and detailed explanations. Work through a chapter until nothing in it surprises you.</p>
           <div class="fact">Learn a topic<span>Modules of about 20 questions</span></div>
         </div>
         <div class="mode">
-          <h3>Drills</h3>
+          <div class="mode-head"><svg class="rank" viewBox="0 0 48 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5"><path d="M5 40 L24 26 L43 40"/><path d="M5 29 L24 15 L43 29"/></svg><h3>Drills</h3></div>
           <p>Short timed sets built on concepts from previous year papers. Small practices, great gains: ten minutes a day trains the speed the real exam demands.</p>
           <div class="fact">Train your timing<span>10 to 20 questions, timed</span></div>
         </div>
         <div class="mode">
-          <h3>Megabattle</h3>
+          <div class="mode-head"><svg class="rank" viewBox="0 0 48 44" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="4.5"><path d="M5 40 L24 26 L43 40"/><path d="M5 29 L24 15 L43 29"/><path d="M5 18 L24 4 L43 18"/></svg><h3>Megabattle</h3></div>
           <p>Full-length mock tests that put everything together, with explanations for every question once you finish.</p>
           <div class="fact">Test yourself<span>Full-length mock exams</span></div>
         </div>
