@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gram-Positive Cocci Identifier: Catalase, Coagulase, Haemolysis and Optochin | QBace</title>
+<meta name="description" content="Free interactive bench algorithm for MBBS, NEET PG and INI-CET: catalase, coagulase, novobiocin, haemolysis, optochin, bacitracin, CAMP and bile esculin, one test at a time, down to Staphylococcus aureus, S. epidermidis, S. saprophyticus, pneumococcus, viridans streptococci, Group A and Group B streptococci and Enterococcus.">
+<link rel="canonical" href="https://qbace.co.in/microbiology/gram-positive-cocci/">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<meta name="theme-color" content="#006AFF">
+<meta property="og:title" content="Gram-positive cocci identifier - a bench algorithm">
+<meta property="og:description" content="Answer one bench test at a time and the pathway narrows to the organism. Free for MBBS, NEET PG and INI-CET.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qbace.co.in/microbiology/gram-positive-cocci/">
+<meta property="og:image" content="https://qbace.co.in/og-image.png">
+<meta property="og:site_name" content="QBace">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"QBace Gram-Positive Cocci Identifier","url":"https://qbace.co.in/microbiology/gram-positive-cocci/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"educationalLevel":"MBBS, NEET PG, INI-CET","about":"Medical bacteriology: gram-positive cocci","inLanguage":"en-IN","publisher":{"@type":"Organization","name":"QBace","url":"https://qbace.co.in/","logo":"https://qbace.co.in/logo.png"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: the left card asks one bench test at a time; the right rail keeps the pathway so far and the whole algorithm as a clickable map. */
+  --paper:#f6f8fc;
+  --surface:#ffffff;
+  --ink:#14213d;
+  --muted:#4a5872;
+  --line:#d9e1ee;
+  --accent:#006aff;
+  --accent-soft:#e8effe;
+  --on-accent:#ffffff;
+  --warn:#9a6b00;
+  --warn-soft:#fdf6e3;
+  --ico-bg:#f1f5f9;
+  --ico-line:#64748b;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--body); font-size:16px; line-height:1.5;
+}
+i{font-style:italic}
+button{font:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px}
+
+.wrap{max-width:1120px; margin:0 auto; padding:28px 20px 40px; display:flex; flex-direction:column; gap:22px}
+
+/* Header */
+.top{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px}
+.top-text{display:flex; flex-direction:column; gap:6px; max-width:62ch}
+.eyebrow{margin:0; display:flex; align-items:center; gap:9px; font-size:.95rem; font-weight:700; color:var(--ink)}
+.brand{display:inline-flex; align-items:center; gap:9px; color:inherit; text-decoration:none; font-weight:800}
+.brand img{width:30px; height:30px; border-radius:9px; display:block}
+.eyebrow .ctx{font-weight:500; color:var(--muted); font-size:.85rem}
+h1{margin:0; font-family:var(--display); font-weight:700; font-size:clamp(1.7rem,4.5vw,2.4rem); line-height:1.1; text-wrap:balance}
+.lede{margin:0; color:var(--muted)}
+.btn{
+  border:1px solid var(--line); background:var(--surface); border-radius:8px;
+  padding:9px 14px; font-weight:500; white-space:nowrap;
+}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+a.btn{text-decoration:none; display:inline-block}
+
+/* Layout */
+.layout{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:22px; align-items:start}
+.rail{display:flex; flex-direction:column; gap:22px; min-width:0}
+@media (max-width:860px){ .layout{grid-template-columns:minmax(0,1fr)} }
+
+/* Cards */
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  padding:24px; display:flex; flex-direction:column; gap:18px; min-width:0;
+}
+.card.result{border-top:5px solid var(--accent)}
+@media (max-width:480px){ .card{padding:18px 16px} }
+.card-head{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px}
+.stepno{
+  font-size:.78rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+  background:var(--accent); color:var(--on-accent); padding:3px 10px; border-radius:999px;
+}
+.chip{font-size:.85rem; background:var(--accent-soft); color:var(--ink); padding:3px 10px; border-radius:999px}
+.chip b{font-weight:600}
+h2{margin:0; font-family:var(--display); font-weight:700; font-size:clamp(1.45rem,3.6vw,1.9rem); line-height:1.15; text-wrap:balance}
+h2:focus{outline:none}
+.q{margin:0; font-size:1.08rem; max-width:62ch}
+
+/* Options */
+.opts{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.opt{
+  display:flex; align-items:center; gap:12px; text-align:left;
+  background:var(--surface); border:1.5px solid var(--line); border-radius:12px; padding:12px;
+  transition:border-color .15s, transform .15s, background .15s;
+}
+.opt:hover{border-color:var(--accent); background:var(--accent-soft)}
+.opt:active{transform:scale(.99)}
+.ico{flex:none; width:56px; height:56px; border-radius:10px; background:var(--ico-bg); display:grid; place-items:center}
+.opt-text{display:flex; flex-direction:column; gap:2px; min-width:0}
+.opt-text strong{font-weight:600; font-size:1.05rem}
+.opt-text span{font-size:.88rem; color:var(--muted); line-height:1.35}
+.opt-text .alt{color:var(--accent); font-weight:500}
+
+/* Facts */
+.facts{margin:0; display:flex; flex-direction:column; border-top:1px solid var(--line)}
+.facts > div{display:grid; grid-template-columns:140px minmax(0,1fr); gap:4px 16px; padding:11px 0; border-bottom:1px solid var(--line)}
+.facts dt{font-size:.82rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); padding-top:2px}
+.facts dd{margin:0; max-width:62ch}
+@media (max-width:560px){ .facts > div{grid-template-columns:minmax(0,1fr)} }
+.trap{
+  margin:0; background:var(--warn-soft); border-left:4px solid var(--warn);
+  padding:11px 14px; border-radius:0 10px 10px 0; max-width:70ch;
+}
+.trap strong{color:var(--warn); font-weight:600; margin-right:6px}
+.linkbtn{align-self:flex-start; background:none; border:none; padding:4px 0; color:var(--accent); font-weight:500}
+.linkbtn:hover{text-decoration:underline}
+
+/* Result */
+.organism{font-style:italic}
+.sec{display:flex; flex-direction:column; gap:8px; min-width:0}
+h3{margin:0; font-size:.82rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.sec ul,.recap{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:5px; max-width:68ch}
+.recap li span{color:var(--muted)}
+.recap li b{font-weight:600}
+.cols{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.pearl{margin:0; background:var(--accent-soft); border-radius:10px; padding:12px 14px; max-width:70ch}
+.pearl strong{color:var(--accent); font-weight:600; margin-right:6px}
+.actions{display:flex; flex-wrap:wrap; gap:10px}
+.copymsg{margin:0; font-size:.9rem; color:var(--muted); min-height:1.3em}
+.copybox{width:100%; min-height:150px; font:inherit; font-size:.9rem; padding:10px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink)}
+
+/* Trail */
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px; min-width:0}
+.trail{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
+.trail li{position:relative; padding:0 0 14px 22px}
+.trail li::before{content:""; position:absolute; left:4px; top:7px; width:9px; height:9px; border-radius:50%; background:var(--accent)}
+.trail li::after{content:""; position:absolute; left:8px; top:18px; bottom:-5px; width:1.5px; background:var(--line)}
+.trail li:last-child{padding-bottom:0}
+.trail li:last-child::after{display:none}
+.trail li.now::before{background:var(--surface); border:2px solid var(--accent)}
+.trail .t{display:block; font-size:.8rem; color:var(--muted)}
+.trail .r{display:block; font-weight:600}
+.trail .m{display:block; font-size:.88rem; color:var(--muted)}
+.trail button{background:none; border:none; padding:0; text-align:left; display:block; width:100%; border-radius:6px}
+.trail button:hover .r{color:var(--accent); text-decoration:underline}
+
+/* Map */
+.hint{margin:0; font-size:.85rem; color:var(--muted)}
+.tree-scroll{overflow-x:auto}
+.tree,.tree ul{list-style:none; margin:0; padding:0}
+.tree ul{margin:4px 0 2px 7px; padding-left:13px; border-left:1.5px solid var(--line); display:flex; flex-direction:column; gap:4px}
+.tree li{font-size:.88rem; white-space:nowrap}
+.tree li.on > .edge{color:var(--accent); font-weight:600}
+.edge{color:var(--muted); margin-right:6px; font-size:.82rem}
+.tn{background:none; border:1px solid transparent; border-radius:6px; padding:2px 7px; font-size:.88rem}
+.tn:hover{border-color:var(--accent)}
+.tn.test{font-weight:500}
+.tn.result{font-style:italic; color:var(--muted)}
+.tn.on{background:var(--accent-soft); color:var(--ink)}
+.tn.here{background:var(--accent); color:var(--on-accent); font-weight:600}
+
+.footer{display:flex; flex-direction:column; gap:14px}
+.qb{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 18px}
+.qb-text{margin:0; max-width:60ch}
+.qb-text b{font-weight:600}
+.qb-links{display:flex; flex-wrap:wrap; gap:10px}
+.foot{margin:0; font-size:.85rem; color:var(--muted); max-width:80ch}
+
+.rise{animation:rise .25s ease-out}
+@keyframes rise{from{opacity:.4; transform:translateY(6px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){ .rise{animation:none} .opt{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-text">
+      <p class="eyebrow"><a class="brand" href="/" aria-label="QBace home"><img src="/logo.png" alt="" width="30" height="30"><span>QBace</span></a><span class="ctx">Bench algorithm for aerobic cultures</span></p>
+      <h1>Gram-positive cocci identifier</h1>
+      <p class="lede">Start with a colony that shows gram-positive cocci on Gram stain. Answer one test at a time and the pathway narrows to the organism.</p>
+    </div>
+    <button class="btn" id="restart" type="button">Start again</button>
+  </header>
+
+  <main class="layout">
+    <section id="stage" aria-live="polite"></section>
+    <aside class="rail">
+      <section class="panel" aria-labelledby="trail-h">
+        <h3 id="trail-h">Pathway so far</h3>
+        <ol class="trail" id="trail"></ol>
+      </section>
+      <section class="panel" aria-labelledby="map-h">
+        <h3 id="map-h">Whole algorithm</h3>
+        <p class="hint">Your route is highlighted. Select any test or organism to jump straight to it.</p>
+        <div class="tree-scroll"><ul class="tree" id="map"></ul></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="qb">
+      <p class="qb-text"><b>A QBace teaching tool.</b> QBace is the learning app for MBBS, NEET PG and INI-CET students.</p>
+      <div class="qb-links">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.prod.qbace&amp;hl=en_IN" target="_blank" rel="noopener">Get QBace on Google Play</a>
+        <a class="btn primary" href="https://apps.apple.com/app/qbace/id6739420036" target="_blank" rel="noopener">Get QBace on the App Store</a>
+      </div>
+    </div>
+    <p class="foot">A teaching pathway for conventional bench identification. Cocci that grow only anaerobically (<i>Peptostreptococcus</i> and relatives) fall outside it. Zone sizes follow commonly taught disc cut-offs; report against your laboratory's SOP and current CLSI or EUCAST tables.</p>
+  </footer>
+</div>
+
+<script>
+/*DATA*/
+function bileEsculin(){
+  return {
+    kind:'test', title:'Bile esculin test',
+    q:'Does the slant turn black after growth on bile esculin agar?',
+    why:'Picks out enterococci and Group D streptococci. They grow in 40% bile and split esculin; other streptococci do not.',
+    how:'Streak a light inoculum on a bile esculin agar slant. Incubate at 35 to 37 °C for 24 to 48 hours.',
+    read:'Blackening of more than half the slant is positive. Esculin is hydrolysed to esculetin, which reacts with ferric citrate to give the black complex.',
+    trap:'A heavy inoculum can blacken the slant with some viridans streptococci. Keep the inoculum light.',
+    options:[
+      {label:'Positive', see:'Slant turns black', icon:'black', means:'Enterococcus or Group D streptococcus', next:'nacl'},
+      {label:'Negative', see:'No blackening', icon:'pale', means:'Not enterococcus, not Group D', next:'r_viridans'}
+    ]
+  };
+}
+
+const NODES = {
+  catalase:{
+    kind:'test', title:'Catalase test',
+    q:'Does the colony bubble when it meets 3% hydrogen peroxide?',
+    why:'The first fork. Staphylococci and micrococci make catalase; streptococci and enterococci do not. Clusters on Gram stain hint at staphylococci and chains or pairs at streptococci, but catalase decides.',
+    how:'Pick the top of a colony with a wooden stick or glass rod, place it on a clean slide and add a drop of 3% hydrogen peroxide.',
+    read:'Brisk bubbling within seconds is positive. Hydrogen peroxide is split into water and oxygen.',
+    trap:'Do not carry over blood agar: red cells contain catalase and give a false positive. Some enterococci give a weak, slow fizz (pseudocatalase); read that as negative.',
+    options:[
+      {label:'Positive', see:'Brisk bubbling within seconds', icon:'bubbles', means:'Staphylococcus or Micrococcus', next:'coagulase'},
+      {label:'Negative', see:'No bubbles', icon:'nobubbles', means:'Streptococcus or Enterococcus', next:'hemolysis'}
+    ]
+  },
+
+  coagulase:{
+    kind:'test', title:'Coagulase test',
+    q:'Does the isolate clot plasma?',
+    why:'Separates <i>Staphylococcus aureus</i> from the coagulase-negative staphylococci.',
+    how:'Slide test: emulsify a colony in saline, mix in a drop of rabbit plasma and watch for clumping within 10 seconds (bound coagulase, the clumping factor). Tube test: add colonies to 0.5 mL of diluted plasma at 37 °C (free coagulase).',
+    read:'Any clot in the tube is positive. Read the tube at 4 hours and again at 24 hours. The tube test is the reference.',
+    trap:'The slide test misses 10 to 15% of <i>S. aureus</i>, so confirm every slide-negative by tube. Staphylokinase can dissolve the clot overnight, which is why the 4-hour reading matters. <i>S. lugdunensis</i> can clump on the slide yet is tube negative.',
+    options:[
+      {label:'Positive', see:'Clot in the tube, or clumping on the slide confirmed by tube', icon:'clot', means:'Staphylococcus aureus', next:'r_aureus'},
+      {label:'Negative', see:'Plasma stays liquid at 24 hours', icon:'noclot', means:'Coagulase-negative staphylococcus or Micrococcus', next:'modox'}
+    ]
+  },
+
+  modox:{
+    kind:'test', title:'Modified oxidase test',
+    q:'Does the colony turn the microdase disc blue-purple?',
+    why:'Coagulase-negative staphylococci and <i>Micrococcus</i> are both catalase positive and coagulase negative. This test tells them apart in two minutes.',
+    how:'Rub a colony onto a microdase disc (tetramethyl-p-phenylenediamine in DMSO).',
+    read:'Blue to purple-blue within 2 minutes is positive.',
+    alt:'Bacitracin 0.04 U disc (<i>Micrococcus</i> sensitive, staphylococci resistant), furazolidone 100 µg disc (staphylococci sensitive, <i>Micrococcus</i> resistant), or Hugh-Leifson O/F glucose (staphylococci ferment, <i>Micrococcus</i> oxidises).',
+    trap:'The ordinary oxidase reagent is not a substitute. DMSO is what lets the reagent through the gram-positive cell wall.',
+    options:[
+      {label:'Positive', see:'Blue-purple within 2 minutes', icon:'purple', means:'Micrococcus', next:'r_micrococcus'},
+      {label:'Negative', see:'No colour change', icon:'nocolor', means:'Coagulase-negative staphylococcus', next:'novobiocin'}
+    ]
+  },
+
+  novobiocin:{
+    kind:'test', title:'Novobiocin susceptibility',
+    q:'Is there a zone of inhibition around the 5 µg novobiocin disc?',
+    why:'Sorts the coagulase-negative staphylococci. Its real job is to pick <i>S. saprophyticus</i> out of urine isolates.',
+    how:'Spread a lawn on Mueller-Hinton or blood agar, place a 5 µg novobiocin disc and incubate overnight at 35 to 37 °C.',
+    read:'Zone of 16 mm or less is resistant. Zone above 16 mm is sensitive.',
+    trap:'The result only carries clinical weight for a urine isolate. A few other resistant species (<i>S. cohnii</i>, <i>S. xylosus</i>) exist but are rare in clinical specimens.',
+    options:[
+      {label:'Sensitive', see:'Zone above 16 mm', icon:'zone', means:'S. epidermidis group', next:'r_epidermidis'},
+      {label:'Resistant', see:'Zone 16 mm or less', icon:'nozone', means:'S. saprophyticus', next:'r_saprophyticus'}
+    ]
+  },
+
+  hemolysis:{
+    kind:'test', title:'Hemolysis on blood agar',
+    q:'What does the agar around the colony look like on 5% sheep blood agar?',
+    why:'The sorting step for catalase-negative cocci. It tells you which test to run next, not which organism you have.',
+    how:'Read after 18 to 24 hours at 35 to 37 °C, preferably in 5% CO₂. Hold the plate against a light. Stabbing the agar while streaking shows up oxygen-labile streptolysin O beneath the surface.',
+    read:'Alpha: greenish, partial clearing. Beta: clear, complete zone. Gamma: no change.',
+    trap:'Enterococci can be alpha, beta or non-hemolytic. Group B streptococci give a narrow, soft beta zone that is easy to miss.',
+    options:[
+      {label:'Alpha', see:'Greenish, partial hemolysis', icon:'alpha', means:'Pneumococcus or viridans group', next:'optochin'},
+      {label:'Beta', see:'Clear, complete hemolysis', icon:'beta', means:'Beta-hemolytic streptococcus', next:'bacitracin'},
+      {label:'Gamma', see:'No hemolysis', icon:'gamma', means:'Enterococcus, Group D or viridans group', next:'be_gamma'}
+    ]
+  },
+
+  optochin:{
+    kind:'test', title:'Optochin susceptibility',
+    q:'Is the isolate inhibited by the 5 µg optochin disc?',
+    why:'Separates <i>Streptococcus pneumoniae</i> from the viridans streptococci, which look the same on the plate.',
+    how:'Place a 6 mm, 5 µg optochin (ethylhydrocupreine) disc on a blood agar lawn. Incubate overnight at 35 to 37 °C in 5% CO₂.',
+    read:'Zone of 14 mm or more is sensitive. Below 14 mm is resistant.',
+    alt:'Bile solubility. Add sodium deoxycholate to a suspension or onto colonies; pneumococci lyse and clear within 15 to 30 minutes because bile switches on their autolysin.',
+    trap:'A 9 to 13 mm zone is equivocal: settle it with bile solubility.',
+    options:[
+      {label:'Sensitive', see:'Zone 14 mm or more', alt:'or bile soluble', icon:'zone', means:'Streptococcus pneumoniae', next:'r_pneumo'},
+      {label:'Resistant', see:'Zone below 14 mm', alt:'or bile insoluble', icon:'nozone', means:'Not pneumococcus', next:'be_alpha'}
+    ]
+  },
+
+  bacitracin:{
+    kind:'test', title:'Bacitracin susceptibility',
+    q:'Is there any zone around the 0.04 U bacitracin disc?',
+    why:'Picks Group A (<i>Streptococcus pyogenes</i>) out of the beta-hemolytic streptococci.',
+    how:'Place a 0.04 U bacitracin disc on a blood agar lawn and incubate overnight at 35 to 37 °C.',
+    read:'Any zone of inhibition is sensitive.',
+    alt:'PYR test. A cherry-red colour after the cinnamaldehyde reagent is positive and points to Group A. It is quicker and more specific than bacitracin.',
+    trap:'A few Group C and G strains are bacitracin sensitive. Enterococci are also PYR positive and occasionally beta-hemolytic; bile esculin separates them.',
+    options:[
+      {label:'Sensitive', see:'Any zone of inhibition', alt:'or PYR positive', icon:'zone', means:'Group A streptococcus', next:'r_pyogenes'},
+      {label:'Resistant', see:'Growth up to the disc', alt:'or PYR negative', icon:'nozone', means:'Not Group A', next:'camp'}
+    ]
+  },
+
+  camp:{
+    kind:'test', title:'CAMP test',
+    q:'Is there an arrowhead of enhanced hemolysis where the isolate meets the <i>S. aureus</i> streak?',
+    why:'Picks out Group B (<i>Streptococcus agalactiae</i>). Its CAMP factor boosts the beta-lysin of <i>S. aureus</i>.',
+    how:'Streak a beta-lysin producing <i>S. aureus</i> down the middle of a sheep blood agar plate. Streak the test isolate at right angles, stopping just short of it. Incubate overnight at 35 to 37 °C in air.',
+    read:'An arrowhead-shaped zone of complete hemolysis at the junction is positive.',
+    alt:'Hippurate hydrolysis. Purple colour with ninhydrin is positive and points to Group B.',
+    trap:'Incubate in ambient air. In CO₂ or anaerobically some Group A strains turn CAMP positive.',
+    options:[
+      {label:'Positive', see:'Arrowhead hemolysis', alt:'or hippurate positive', icon:'arrow', means:'Group B streptococcus', next:'r_agalactiae'},
+      {label:'Negative', see:'No enhancement', alt:'or hippurate negative', icon:'noarrow', means:'Not Group A, not Group B', next:'r_otherbeta'}
+    ]
+  },
+
+  be_gamma: bileEsculin(),
+  be_alpha: bileEsculin(),
+
+  nacl:{
+    kind:'test', title:'Growth in 6.5% NaCl',
+    q:'Does the isolate grow in 6.5% sodium chloride broth?',
+    why:'Separates <i>Enterococcus</i> from the Group D streptococci. Both are bile esculin positive; only enterococci tolerate this much salt.',
+    how:'Inoculate 6.5% NaCl broth lightly and incubate at 35 to 37 °C for 24 to 72 hours.',
+    read:'Turbidity is positive. Broths with bromocresol purple also turn from purple to yellow.',
+    alt:'PYR test. Positive in enterococci, negative in Group D streptococci, and ready in minutes.',
+    trap:'A heavy inoculum looks turbid from the start. Compare against an uninoculated tube.',
+    options:[
+      {label:'Growth', see:'Broth turns turbid', alt:'or PYR positive', icon:'turbid', means:'Enterococcus', next:'r_enterococcus'},
+      {label:'No growth', see:'Broth stays clear', alt:'or PYR negative', icon:'clear', means:'Group D streptococcus', next:'r_gallolyticus'}
+    ]
+  },
+
+  r_aureus:{
+    kind:'result', name:'<i>Staphylococcus aureus</i>', short:'S. aureus', group:'Coagulase-positive staphylococcus',
+    summary:'Catalase-positive cocci in clusters that clot plasma. The tube coagulase result is enough to name it.',
+    support:['Golden-yellow colonies with beta-hemolysis on blood agar','Ferments mannitol: yellow colonies on mannitol salt agar','DNase and phosphatase positive','Protein A on the cell wall, the basis of latex agglutination kits'],
+    lab:['Cefoxitin 30 µg disc: zone of 21 mm or less means MRSA (<i>mecA</i>, altered PBP2a)','D-test for inducible clindamycin resistance','Vancomycin by MIC, never by disc'],
+    clinic:['Abscesses, impetigo, wound infection, osteomyelitis, septic arthritis','Acute endocarditis, including tricuspid disease in people who inject drugs','Toxin diseases: food poisoning within 1 to 6 hours, toxic shock syndrome, scalded skin syndrome'],
+    pearl:'One test defines this organism. If the tube coagulase is positive, it is <i>S. aureus</i> until proved otherwise.'
+  },
+  r_micrococcus:{
+    kind:'result', name:'<i>Micrococcus</i> species', short:'Micrococcus', group:'Catalase positive, coagulase negative, modified oxidase positive',
+    summary:'Large cocci in tetrads. Usually a skin or environmental contaminant, with <i>M. luteus</i> the species you will meet.',
+    support:['Gram stain shows tetrads, larger than staphylococci','Lemon-yellow colonies','Strict aerobe: oxidative on Hugh-Leifson O/F glucose','Bacitracin 0.04 U sensitive, furazolidone resistant'],
+    lab:['Report as a probable contaminant unless it is isolated repeatedly from a sterile site','No routine susceptibility testing'],
+    clinic:['Normal flora of skin','Rare opportunist in immunocompromised patients and on intravascular lines'],
+    pearl:'Staphylococci ferment glucose, micrococci only oxidise it. That one line answers most exam questions on the pair.'
+  },
+  r_epidermidis:{
+    kind:'result', name:'<i>Staphylococcus epidermidis</i> group', short:'S. epidermidis', group:'Novobiocin-sensitive coagulase-negative staphylococcus',
+    summary:'The commonest coagulase-negative staphylococcus and the commonest blood culture contaminant. <i>S. haemolyticus</i> and <i>S. lugdunensis</i> share this result.',
+    support:['White, non-hemolytic colonies','Does not ferment mannitol: pink colonies on mannitol salt agar','Novobiocin sensitive'],
+    lab:['Decide contaminant or pathogen: same organism in two or more blood culture sets, a line or prosthesis in place, matching antibiograms','Cefoxitin 30 µg disc: zone of 24 mm or less means methicillin resistance','From a sterile site, test PYR and ornithine decarboxylase. Both positive means <i>S. lugdunensis</i>, which behaves like <i>S. aureus</i>'],
+    clinic:['Biofilm on prosthetic valves, intravenous lines, CSF shunts and prosthetic joints','Late-onset neonatal sepsis','Early prosthetic valve endocarditis'],
+    pearl:'One positive bottle is usually skin flora. The same strain in repeated sets from a patient with a device is an infection.'
+  },
+  r_saprophyticus:{
+    kind:'result', name:'<i>Staphylococcus saprophyticus</i>', short:'S. saprophyticus', group:'Novobiocin-resistant coagulase-negative staphylococcus',
+    summary:'A urinary pathogen of sexually active young women, second only to <i>E. coli</i> in that group.',
+    support:['Isolated from urine','White to pale yellow, non-hemolytic colonies','Novobiocin resistant','Urease positive'],
+    lab:['Report even at lower colony counts when the patient is symptomatic','Routine urinary susceptibility panel'],
+    clinic:['Community-acquired cystitis in young women ("honeymoon cystitis")','Urine nitrite dipstick is often negative because it does not reduce nitrate'],
+    pearl:'Coagulase-negative staphylococcus in the urine of a young woman: put up a novobiocin disc before calling it a contaminant.'
+  },
+  r_pneumo:{
+    kind:'result', name:'<i>Streptococcus pneumoniae</i>', short:'S. pneumoniae', group:'Alpha-hemolytic, optochin sensitive, bile soluble',
+    summary:'Lancet-shaped, capsulated diplococci that are killed by optochin and dissolved by bile.',
+    support:['Lancet-shaped diplococci with a capsule on Gram stain','Draughtsman (carrom coin) colonies from central autolysis; mucoid colonies in serotype 3','Bile soluble','Quellung reaction: capsule swells with type-specific antiserum','Ferments inulin'],
+    lab:['Oxacillin 1 µg disc screen: zone of 20 mm or more means penicillin susceptible','Smaller zone: do a penicillin MIC, and a ceftriaxone MIC for meningitis isolates'],
+    clinic:['Lobar pneumonia with rusty sputum','Commonest cause of bacterial meningitis in adults','Otitis media and sinusitis','Overwhelming sepsis after splenectomy and in sickle cell disease'],
+    pearl:'Optochin sensitivity and bile solubility both rest on the same weakness: an autolysin that the pneumococcus cannot keep switched off.'
+  },
+  r_viridans:{
+    kind:'result', name:'Viridans group streptococci', short:'Viridans group', group:'Optochin resistant, bile insoluble, bile esculin negative',
+    summary:'Mouth commensals that are alpha-hemolytic or non-hemolytic and negative in every sorting test. A diagnosis reached by exclusion.',
+    support:['Alpha-hemolytic or non-hemolytic','Optochin resistant and bile insoluble','Bile esculin negative, no growth in 6.5% NaCl','No Lancefield group for most species'],
+    lab:['Significant only from sterile sites, especially repeated blood cultures','Penicillin MIC for endocarditis isolates','Species level by automated system or MALDI-TOF when it matters clinically','Non-hemolytic isolate from a vaginal swab or a neonate: run a CAMP test, since a few Group B strains do not hemolyse'],
+    clinic:['Subacute bacterial endocarditis on damaged valves after dental work (<i>S. sanguinis</i>, <i>S. mitis</i>)','Dental caries: <i>S. mutans</i> makes dextran from sucrose','<i>S. anginosus</i> group: brain, liver and lung abscesses'],
+    pearl:'Alpha hemolysis with optochin resistance in a blood culture from a patient with a murmur is subacute endocarditis until excluded.'
+  },
+  r_pyogenes:{
+    kind:'result', name:'<i>Streptococcus pyogenes</i>', short:'S. pyogenes (Group A)', group:'Group A beta-hemolytic streptococcus',
+    summary:'Beta-hemolytic streptococcus that is bacitracin sensitive and PYR positive.',
+    support:['Pinpoint colonies with a wide, clear zone of beta-hemolysis','Bacitracin sensitive','PYR positive','Lancefield group A antigen by latex agglutination'],
+    lab:['Penicillin testing is not needed: resistance has not been reported','Test erythromycin and clindamycin for penicillin-allergic patients'],
+    clinic:['Pharyngitis, scarlet fever, impetigo, erysipelas, cellulitis','Necrotising fasciitis and streptococcal toxic shock syndrome','Acute rheumatic fever follows pharyngitis only','Post-streptococcal glomerulonephritis follows pharyngitis or skin infection'],
+    pearl:'ASO rises after throat infection. For skin infection ask for anti-DNase B, because ASO stays low.'
+  },
+  r_agalactiae:{
+    kind:'result', name:'<i>Streptococcus agalactiae</i>', short:'S. agalactiae (Group B)', group:'Group B beta-hemolytic streptococcus',
+    summary:'Beta-hemolytic streptococcus that is bacitracin resistant and CAMP positive.',
+    support:['Larger grey colonies with a narrow zone of beta-hemolysis','CAMP positive','Hippurate hydrolysis positive','Lancefield group B antigen','Orange pigment on Granada medium'],
+    lab:['Penicillin remains reliable; test clindamycin and erythromycin for allergic patients','Where antenatal screening is practised: vaginal-rectal swab at 36 to 37 weeks, with intrapartum penicillin for carriers'],
+    clinic:['Neonatal sepsis and meningitis: early onset in the first week from maternal vaginal carriage, late onset after it','Puerperal sepsis and chorioamnionitis','Skin, soft tissue and urinary infection in diabetic and elderly adults'],
+    pearl:'B for babies. A beta-hemolytic streptococcus from a neonate gets a CAMP test first.'
+  },
+  r_otherbeta:{
+    kind:'result', name:'Other beta-hemolytic streptococci', short:'Groups C, G and others', group:'Bacitracin resistant, CAMP negative',
+    summary:'Most often Group C or G (<i>S. dysgalactiae</i> subspecies <i>equisimilis</i>). Bench tests stop here; serogrouping finishes the job.',
+    support:['Large colonies with wide beta-hemolysis: Group C or G','Minute colonies with a butterscotch smell: <i>S. anginosus</i> group','PYR negative'],
+    lab:['Lancefield grouping by latex agglutination names the group','If PYR is positive, check bile esculin: a beta-hemolytic <i>Enterococcus</i> lands here by mistake'],
+    clinic:['Pharyngitis, cellulitis and bacteraemia that resemble Group A disease','Do not cause rheumatic fever'],
+    pearl:'Bacitracin finds A, CAMP finds B, and everything else beta-hemolytic needs a latex grouping kit.'
+  },
+  r_enterococcus:{
+    kind:'result', name:'<i>Enterococcus</i> species', short:'Enterococcus', group:'Bile esculin positive, grows in 6.5% NaCl, PYR positive',
+    summary:'Hardy gut cocci in pairs and short chains. <i>E. faecalis</i> is the commoner species and <i>E. faecium</i> the more resistant one.',
+    support:['Oval cocci in pairs and short chains','Grows at 10 °C and 45 °C, at pH 9.6, and survives 60 °C for 30 minutes','Tiny magenta colonies on MacConkey agar','Lancefield group D antigen','<i>E. faecalis</i>: black colonies on tellurite, arabinose negative. <i>E. faecium</i>: arabinose positive'],
+    lab:['Ampicillin: <i>E. faecalis</i> is usually susceptible, <i>E. faecium</i> usually resistant','High-level gentamicin (120 µg disc) to predict synergy in endocarditis','Vancomycin, to detect VRE (<i>vanA</i>, <i>vanB</i>)','Do not report cephalosporins, clindamycin or co-trimoxazole: resistance is intrinsic'],
+    clinic:['Catheter-associated urinary infection','Endocarditis','Biliary and intra-abdominal infection, usually mixed','A leading hospital-acquired pathogen'],
+    pearl:'Enterococci survive bile, salt and heat. Each classic test is one of those three stresses.'
+  },
+  r_gallolyticus:{
+    kind:'result', name:'<i>Streptococcus gallolyticus</i>', short:'S. gallolyticus (Group D)', group:'Group D streptococcus, formerly S. bovis',
+    summary:'Bile esculin positive like an enterococcus, but it cannot grow in 6.5% NaCl and is PYR negative.',
+    support:['Bile esculin positive','No growth in 6.5% NaCl','PYR negative','Lancefield group D antigen'],
+    lab:['Penicillin susceptible, unlike enterococci, so the distinction changes treatment','From blood: advise evaluation for endocarditis'],
+    clinic:['Bacteraemia and endocarditis','Strong link with colorectal carcinoma and polyps: recommend colonoscopy'],
+    pearl:'<i>Bovis</i> in the blood, cancer in the bowel.'
+  }
+};
+/*END DATA*/
+
+const START = 'catalase';
+let path = [];   // [{node, opt}]
+
+/* Small specimen drawings for each reading */
+const AGAR='#a32d31', CLEAR='#f1d9a4', COLONY='#ece7d8', L='var(--ico-line)', A='var(--accent)';
+const svg = s => `<svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">${s}</svg>`;
+const plate = f => `<circle cx="24" cy="24" r="20" fill="${f}" stroke="${L}" stroke-width="1.5"/>`;
+const tube = fill => `<path d="M17 7v27a7 7 0 0 0 14 0V7" fill="none" stroke="${L}" stroke-width="1.5"/><path d="M14 7h20" stroke="${L}" stroke-width="1.5" stroke-linecap="round"/>${fill}`;
+const slide = `<rect x="4" y="33" width="40" height="6" rx="2" fill="none" stroke="${L}" stroke-width="1.5"/><ellipse cx="24" cy="32" rx="12" ry="4.5" fill="var(--accent-soft)" stroke="${A}" stroke-width="1.5"/>`;
+const disc = `<circle cx="24" cy="24" r="4.5" fill="#fff" stroke="#6b6480" stroke-width="1.2"/>`;
+const streaks = `<path d="M31 7v34" stroke="${COLONY}" stroke-width="3.2" stroke-linecap="round"/><path d="M8 24h18" stroke="${COLONY}" stroke-width="3.2" stroke-linecap="round"/>`;
+const ICONS = {
+  bubbles: svg(slide + [[18,23,3],[26,18,4],[32,25,2.4],[21,13,2.6],[29,9,2]].map(b=>`<circle cx="${b[0]}" cy="${b[1]}" r="${b[2]}" fill="none" stroke="${A}" stroke-width="1.4"/>`).join('')),
+  nobubbles: svg(slide),
+  clot: svg(tube(`<path d="M17.8 22l3-2 4 2.5 3-2 2.4 1.5V34a6.2 6.2 0 0 1-12.4 0z" fill="${A}"/>`)),
+  noclot: svg(tube(`<path d="M17.8 24h12.4v10a6.2 6.2 0 0 1-12.4 0z" fill="#e8d9a8" opacity=".75"/>`)),
+  purple: svg(`<circle cx="24" cy="24" r="17" fill="#fff" stroke="${L}" stroke-width="1.5"/><circle cx="24" cy="24" r="8" fill="#4a2a9a"/>`),
+  nocolor: svg(`<circle cx="24" cy="24" r="17" fill="#fff" stroke="${L}" stroke-width="1.5"/><circle cx="24" cy="24" r="8" fill="#e9e3d2"/>`),
+  zone: svg(plate('#c9b684') + `<circle cx="24" cy="24" r="12" fill="#f6efd9"/>` + disc),
+  nozone: svg(plate('#c9b684') + disc),
+  alpha: svg(plate(AGAR) + `<circle cx="24" cy="24" r="10" fill="#6f7f3a"/><circle cx="24" cy="24" r="3.6" fill="${COLONY}"/>`),
+  beta: svg(plate(AGAR) + `<circle cx="24" cy="24" r="11" fill="${CLEAR}"/><circle cx="24" cy="24" r="3.6" fill="${COLONY}"/>`),
+  gamma: svg(plate(AGAR) + `<circle cx="24" cy="24" r="3.6" fill="${COLONY}"/>`),
+  arrow: svg(plate(AGAR) + `<path d="M19 24L30 14v20z" fill="${CLEAR}"/>` + streaks),
+  noarrow: svg(plate(AGAR) + streaks),
+  black: svg(tube(`<path d="M17.8 34L30.2 15v19a6.2 6.2 0 0 1-12.4 0z" fill="#17131c"/>`)),
+  pale: svg(tube(`<path d="M17.8 34L30.2 15v19a6.2 6.2 0 0 1-12.4 0z" fill="#cdb67c"/>`)),
+  turbid: svg(tube(`<path d="M17.8 17h12.4v17a6.2 6.2 0 0 1-12.4 0z" fill="#bdb49a"/>` + [[21,22],[26,26],[22,31],[27,35],[24,20]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="1.1" fill="#8a8167"/>`).join(''))),
+  clear: svg(tube(`<path d="M17.8 17h12.4v17a6.2 6.2 0 0 1-12.4 0z" fill="#cfe0ff" opacity=".45"/>`))
+};
+
+const $ = id => document.getElementById(id);
+const strip = s => s.replace(/<[^>]+>/g,'');
+const currentId = () => path.length ? NODES[path[path.length-1].node].options[path[path.length-1].opt].next : START;
+const chosen = p => NODES[p.node].options[p.opt];
+
+function renderStage(){
+  const id = currentId(), n = NODES[id];
+  const last = path.length ? chosen(path[path.length-1]) : null;
+  let h;
+  if(n.kind === 'test'){
+    h = `<article class="card rise">
+      <div class="card-head">
+        <span class="stepno">Step ${path.length+1}</span>
+        ${last ? `<span class="chip">Working group: <b>${last.means}</b></span>` : `<span class="chip">Starting point: <b>gram-positive cocci</b></span>`}
+      </div>
+      <h2 id="stage-h" tabindex="-1">${n.title}</h2>
+      <p class="q">${n.q}</p>
+      <div class="opts">${n.options.map((o,i)=>`
+        <button class="opt" type="button" data-opt="${i}">
+          <span class="ico">${ICONS[o.icon]}</span>
+          <span class="opt-text"><strong>${o.label}</strong><span>${o.see}</span>${o.alt?`<span class="alt">${o.alt}</span>`:''}</span>
+        </button>`).join('')}
+      </div>
+      <dl class="facts">
+        <div><dt>Why this test</dt><dd>${n.why}</dd></div>
+        <div><dt>How to do it</dt><dd>${n.how}</dd></div>
+        <div><dt>How to read it</dt><dd>${n.read}</dd></div>
+        ${n.alt?`<div><dt>Alternative test</dt><dd>${n.alt}</dd></div>`:''}
+      </dl>
+      <p class="trap"><strong>Watch out</strong>${n.trap}</p>
+      ${path.length?`<button class="linkbtn" type="button" data-back>← Back one step</button>`:''}
+    </article>`;
+  } else {
+    const list = a => `<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+    h = `<article class="card result rise">
+      <div class="card-head"><span class="stepno">Identified</span><span class="chip">${n.group}</span></div>
+      <h2 id="stage-h" tabindex="-1">${n.name}</h2>
+      <p class="q">${n.summary}</p>
+      <div class="sec"><h3>How you got here</h3>
+        <ol class="recap"><li><b>Gram stain:</b> gram-positive cocci</li>${path.map(p=>{const o=chosen(p);return `<li><b>${NODES[p.node].title}:</b> ${o.label} <span>(${o.see.charAt(0).toLowerCase()+o.see.slice(1)}${o.alt?', '+o.alt:''})</span></li>`}).join('')}</ol>
+      </div>
+      <div class="cols">
+        <div class="sec"><h3>Findings that support it</h3>${list(n.support)}</div>
+        <div class="sec"><h3>Next in the lab</h3>${list(n.lab)}</div>
+        <div class="sec"><h3>Clinical links</h3>${list(n.clinic)}</div>
+      </div>
+      <p class="pearl"><strong>Remember</strong>${n.pearl}</p>
+      <div class="actions">
+        <button class="btn primary" type="button" data-restart>Identify another isolate</button>
+        <button class="btn" type="button" data-copy>Copy pathway</button>
+        <button class="btn" type="button" data-back>Back one step</button>
+      </div>
+      <p class="copymsg" id="copymsg" role="status"></p>
+    </article>`;
+  }
+  $('stage').innerHTML = h;
+}
+
+function renderTrail(){
+  const id = currentId(), n = NODES[id];
+  let h = `<li><span class="t">Gram stain</span><span class="r">Gram-positive cocci</span></li>`;
+  h += path.map((p,i)=>{const o=chosen(p);
+    return `<li><button type="button" data-goto="${i}" title="Return to this step"><span class="t">${NODES[p.node].title}</span><span class="r">${o.label}</span><span class="m">${o.means}</span></button></li>`}).join('');
+  h += n.kind==='test'
+    ? `<li class="now"><span class="t">Now testing</span><span class="r">${n.title}</span></li>`
+    : `<li><span class="t">Identified</span><span class="r">${n.name}</span></li>`;
+  $('trail').innerHTML = h;
+}
+
+function tree(id, trail, on){
+  const n = NODES[id];
+  const here = on && trail.length === path.length;
+  const key = trail.map(p=>p.node+'.'+p.opt).join('|');
+  let h = `<button type="button" class="tn ${n.kind}${on?' on':''}${here?' here':''}" data-jump="${key}"${here?' aria-current="step"':''}>${n.kind==='result'?n.short:n.title}</button>`;
+  if(n.kind === 'test'){
+    h += '<ul>' + n.options.map((o,i)=>{
+      const childOn = on && path.length > trail.length && path[trail.length].node === id && path[trail.length].opt === i;
+      return `<li class="${childOn?'on':''}"><span class="edge">${o.label}</span>${tree(o.next, trail.concat({node:id,opt:i}), childOn)}</li>`;
+    }).join('') + '</ul>';
+  }
+  return h;
+}
+function renderMap(){ $('map').innerHTML = `<li class="on">${tree(START, [], true)}</li>`; }
+
+function render(focus){
+  renderStage(); renderTrail(); renderMap();
+  if(focus){
+    const st = $('stage'), top = st.getBoundingClientRect().top;
+    if(top < 0 || top > window.innerHeight * 0.6){
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      st.scrollIntoView({block:'start', behavior: reduce ? 'auto' : 'smooth'});
+    }
+    const hd = $('stage-h'); if(hd) hd.focus({preventScroll:true});
+  }
+}
+
+function summaryText(){
+  const n = NODES[currentId()];
+  const lines = ['Gram-positive cocci identification','', '1. Gram stain: gram-positive cocci'];
+  path.forEach((p,i)=>{const o=chosen(p); lines.push(`${i+2}. ${NODES[p.node].title}: ${o.label} (${o.see}${o.alt?', '+o.alt:''})`)});
+  lines.push('', 'Identification: ' + strip(n.name), strip(n.group), '', 'Next in the lab:');
+  n.lab.forEach(x=>lines.push('- ' + strip(x)));
+  return lines.join('\n');
+}
+function copySummary(){
+  const text = summaryText(), msg = $('copymsg');
+  const fallback = () => {
+    msg.innerHTML = 'Copy was blocked here. Select the text below and copy it yourself.<textarea class="copybox" id="copybox" readonly></textarea>';
+    const box = $('copybox'); box.value = text; box.focus(); box.select();
+  };
+  try{
+    navigator.clipboard.writeText(text).then(()=>{ msg.textContent = 'Pathway copied.'; }, fallback);
+  }catch(e){ fallback(); }
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if(!t) return;
+  if(t.dataset.opt !== undefined){ path.push({node: currentId(), opt: +t.dataset.opt}); render(true); }
+  else if(t.dataset.back !== undefined){ path.pop(); render(true); }
+  else if(t.dataset.goto !== undefined){ path = path.slice(0, +t.dataset.goto); render(true); }
+  else if(t.dataset.jump !== undefined){
+    path = t.dataset.jump ? t.dataset.jump.split('|').map(s=>{const a=s.split('.'); return {node:a[0], opt:+a[1]}}) : [];
+    render(true);
+  }
+  else if(t.dataset.copy !== undefined){ copySummary(); }
+  else if(t.id === 'restart' || t.dataset.restart !== undefined){ path = []; render(true); }
+});
+
+render(false);
+</script>
+</body>
+</html>
