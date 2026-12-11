@@ -18,19 +18,22 @@ import sys, os, re, json, argparse, html
 from html.parser import HTMLParser
 
 ALLOWED = {"p","strong","em","b","i","u","ul","ol","li","br","sup","sub",
-           "table","thead","tbody","tr","td","th","a","code","h4"}
+           "table","thead","tbody","tr","td","th","a","code","h4","span"}
 DROP_WHOLE = {"script","style","iframe","object","embed","form","input"}
 SAFE_HREF = re.compile(r"^(https://|http://|/|#)")
 
-GREEN = {"#d4ffd0", "#eaf7e8", "#2e6b3f"}
+GREEN = {"#d4ffd0", "#eaf7e8", "#2e6b3f", "#1c4428"}
 RED   = {"#fdf1f1", "#a83a3a"}
 BLUE  = {"#f2f6fc", "#1f5fa8"}
+AMBER = {"#fdf6e3", "#9a6b00"}
+PLAIN = {"#2b3a4a", "#ffffff", "#c9d4e0"}   # ordinary text and borders: no class needed
 
 def row_class(style):
     s = (style or "").lower()
-    found = set(re.findall(r"#[0-9a-f]{6}", s))
+    found = set(re.findall(r"#[0-9a-f]{6}", s)) - PLAIN
     if found & GREEN: return "ok"
     if found & RED:   return "no"
+    if found & AMBER: return "warn"
     if found & BLUE:  return "info"
     return ""
 
@@ -66,6 +69,10 @@ class Clean(HTMLParser):
                 self.dropped_links.append(href)
                 self.out.append("<span>")
             return
+        if tag == "span":
+            cls = row_class(a.get("style", ""))
+            self.out.append('<span class="t-%s">' % cls if cls else "<span>")
+            return
         if tag in ("td", "th"):
             cls = row_class(a.get("style", ""))
             self.out.append("<%s%s>" % (tag, ' class="%s"' % cls if cls else ""))
@@ -93,11 +100,14 @@ class Clean(HTMLParser):
         if not self.skip:
             self.out.append(html.escape(data))
 
+EMPTY_P = re.compile(r"<p>(?:\s|&nbsp;|\u00a0|<span[^>]*>|</span>|<br>)*</p>")
+
 def clean_html(frag):
     c = Clean()
     c.feed(frag)
     c.close()
-    return "".join(c.out), c.dropped_links, c.kept_links
+    out = EMPTY_P.sub("", "".join(c.out))
+    return out, c.dropped_links, c.kept_links
 
 def split_idr(expl):
     """Explanations carry <h3>IDENTIFY</h3> / DECIDE / REMEMBER."""
@@ -154,9 +164,13 @@ def main():
              "html": True}
         if r.get("image_link", "").strip():
             q["image"] = r["image_link"].strip()
-        if r.get("web_url", "").strip():
-            q["source"] = {"name": r.get("web_name", "").strip() or r["web_url"].strip(),
-                           "url": r["web_url"].strip()}
+        wu = r.get("web_url", "").strip()
+        if wu:
+            if wu == q.get("image"):
+                q["credit"] = {"name": r.get("web_name", "").strip() or "Source",
+                               "url": wu}
+            else:
+                q["source"] = {"name": r.get("web_name", "").strip() or wu, "url": wu}
         if r.get("book_name", "").strip():
             q["book"] = {"name": r["book_name"].strip(),
                          "author": r.get("author_name", "").strip()}

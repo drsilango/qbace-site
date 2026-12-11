@@ -154,8 +154,11 @@ def build_module(subj, mod):
         b.append('<div class="q-head"><strong>Question %d</strong><span>%s</span></div>' % (i, esc(q.get("tag", subj["subject"]))))
         b.append('<p class="stem">%s</p>' % stem_html(q["stem"]))
         if q.get("image"):
-            b.append('<figure class="qimg"><img src="%s" alt="Image for question %d" loading="lazy"></figure>'
-                     % (esc(q["image"]), i))
+            cr = q.get("credit")
+            cap = ('<figcaption>Image: <a href="%s" target="_blank" rel="noopener">%s</a></figcaption>'
+                   % (esc(cr["url"]), esc(cr["name"]))) if cr else ""
+            b.append('<figure class="qimg"><img src="%s" alt="%s" loading="lazy">%s</figure>'
+                     % (esc(q["image"]), esc(q.get("alt") or "Clinical image for question %d" % i), cap))
         b.append('<ul class="opts" role="list">')
         for j, opt in enumerate(q["options"], 1):
             b.append('<li><button class="opt" type="button" data-k="%d"><span class="k">%s</span>%s</button></li>'

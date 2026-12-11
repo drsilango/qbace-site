@@ -119,3 +119,12 @@ a.modcard:hover{border-color:var(--blue)}
 .qimg img{display:block;max-width:100%;height:auto;border:1px solid var(--line);border-radius:12px;background:var(--white)}
 .src{margin:14px 0 0;font-size:14px;color:var(--ink-soft)}
 @media(max-width:760px){.tbl table{min-width:360px}}
+
+/* the app colours text to mark the correct line, a wrong one, a caution */
+.t-ok{color:var(--green);font-weight:600}
+.t-no{color:var(--red);font-weight:600}
+.t-info{color:var(--blue)}
+.t-warn{color:#9A6B00}
+.step h3 .t-info,.step h3 span{color:inherit}
+.qimg figcaption{margin-top:8px;font-size:13px;color:var(--ink-soft)}
+.qimg img{max-height:460px;width:auto}
