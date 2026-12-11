@@ -160,6 +160,7 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;font-we
 .bar{flex:1;max-width:120px;height:7px;border-radius:999px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
 .bar i{display:block;height:100%;background:var(--blue);border-radius:999px}
 .alw .num{font-size:14px;color:var(--ink-soft);white-space:nowrap}
+.plan-note{margin:24px 0 0;font-size:14px;color:var(--ink-soft);max-width:44em}
 .plan-ask{margin:36px 0 0;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 @media(max-width:760px){
   .prow{grid-template-columns:1fr auto;gap:4px 14px}
@@ -434,31 +435,33 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
   <section class="plans" id="plans">
     <div class="wrap">
       <h2>Plans and prices</h2>
-      <p class="intro">Every plan includes the question bank - 17 subjects, 165 subtopics and 810 modules of bootcamps, drills and Megabattles - and Prof Q, the AI tutor. Nothing is held back on the smaller plans. The only thing that changes is how much you can ask Prof Q each day.</p>
+      <p class="intro">Every plan includes the question bank - 17 subjects, 165 subtopics and 810 modules of bootcamps, drills and Megabattles - and Prof Q, the AI tutor. Nothing is held back on the smaller plans. The only thing that changes is how many questions you can put to Prof Q each day.</p>
 
       <h3 class="plan-grp">90 days</h3>
       <div class="ptable" role="table" aria-label="90 day plans">
-        <div class="prow phead" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Daily Prof Q allowance</span></div>
-        <div class="prow" role="row"><span role="cell"><b>Basic AI with Q bank</b></span><span role="cell" class="amt">Rs 3,000</span><span role="cell" class="alw"><span class="bar"><i style="width:20%"></i></span><span class="num">60,000</span></span></div>
-        <div class="prow" role="row"><span role="cell"><b>Gold AI with Q bank</b></span><span role="cell" class="amt">Rs 4,000</span><span role="cell" class="alw"><span class="bar"><i style="width:33%"></i></span><span class="num">100,000</span></span></div>
-        <div class="prow" role="row"><span role="cell"><b>Platinum AI with Q bank</b></span><span role="cell" class="amt">Rs 5,000</span><span role="cell" class="alw"><span class="bar"><i style="width:50%"></i></span><span class="num">150,000</span></span></div>
-        <div class="prow" role="row"><span role="cell"><b>Elite AI with Q bank</b></span><span role="cell" class="amt">Rs 10,000</span><span role="cell" class="alw"><span class="bar"><i style="width:100%"></i></span><span class="num">300,000</span></span></div>
+        <div class="prow phead" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Questions to Prof Q</span></div>
+        <div class="prow" role="row"><span role="cell"><b>Basic AI with Q bank</b></span><span role="cell" class="amt">Rs 3,000</span><span role="cell" class="alw"><span class="bar"><i style="width:20%"></i></span><span class="num">12 a day</span></span></div>
+        <div class="prow" role="row"><span role="cell"><b>Gold AI with Q bank</b></span><span role="cell" class="amt">Rs 4,000</span><span role="cell" class="alw"><span class="bar"><i style="width:33%"></i></span><span class="num">20 a day</span></span></div>
+        <div class="prow" role="row"><span role="cell"><b>Platinum AI with Q bank</b></span><span role="cell" class="amt">Rs 5,000</span><span role="cell" class="alw"><span class="bar"><i style="width:50%"></i></span><span class="num">30 a day</span></span></div>
+        <div class="prow" role="row"><span role="cell"><b>Elite AI with Q bank</b></span><span role="cell" class="amt">Rs 10,000</span><span role="cell" class="alw"><span class="bar"><i style="width:100%"></i></span><span class="num">60 a day</span></span></div>
       </div>
 
       <h3 class="plan-grp">A year</h3>
       <div class="ptable" role="table" aria-label="Annual plans">
-        <div class="prow phead" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Daily Prof Q allowance</span></div>
-        <div class="prow" role="row"><span role="cell"><b>Annual Platinum</b></span><span role="cell" class="amt">Rs 18,000</span><span role="cell" class="alw"><span class="bar"><i style="width:50%"></i></span><span class="num">150,000</span></span></div>
-        <div class="prow" role="row"><span role="cell"><b>Annual Elite</b></span><span role="cell" class="amt">Rs 35,000</span><span role="cell" class="alw"><span class="bar"><i style="width:100%"></i></span><span class="num">300,000</span></span></div>
+        <div class="prow phead" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Questions to Prof Q</span></div>
+        <div class="prow" role="row"><span role="cell"><b>Annual Platinum</b></span><span role="cell" class="amt">Rs 18,000</span><span role="cell" class="alw"><span class="bar"><i style="width:50%"></i></span><span class="num">30 a day</span></span></div>
+        <div class="prow" role="row"><span role="cell"><b>Annual Elite</b></span><span role="cell" class="amt">Rs 35,000</span><span role="cell" class="alw"><span class="bar"><i style="width:100%"></i></span><span class="num">60 a day</span></span></div>
       </div>
 
       <h3 class="plan-grp">A month</h3>
       <div class="ptable" role="table" aria-label="Monthly plans">
-        <div class="prow phead" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Daily Prof Q allowance</span></div>
-        <div class="prow" role="row"><span role="cell"><b>Basic AI Monthly</b></span><span role="cell" class="amt">Rs 1,000</span><span role="cell" class="alw"><span class="bar"><i style="width:20%"></i></span><span class="num">60,000</span></span></div>
+        <div class="prow phead" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Questions to Prof Q</span></div>
+        <div class="prow" role="row"><span role="cell"><b>Basic AI Monthly</b></span><span role="cell" class="amt">Rs 1,000</span><span role="cell" class="alw"><span class="bar"><i style="width:20%"></i></span><span class="num">12 a day</span></span></div>
       </div>
 
-      <p class="plan-ask">Not sure what a plan includes, or which one fits your exam?
+      <p class="plan-note">Question counts are a guide. A long question with a lot of context uses more of the daily allowance than a short one.</p>
+
+      <p class="plan-ask">Not sure which one fits your exam?
         <a class="btn btn-line" href="https://wa.me/919445929523?text=Hi%20QBace%2C%20I%20would%20like%20to%20know%20about%20your%20plans." target="_blank" rel="noopener">Ask on WhatsApp</a>
       </p>
     </div>
