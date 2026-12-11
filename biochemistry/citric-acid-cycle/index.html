@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Citric Acid Cycle (Krebs Cycle): Fill-the-Flowchart Revision Drill | QBace</title>
+<meta name="description" content="Free interactive citric acid cycle revision for MBBS and NEET PG. Fill every enzyme, substrate and product of the TCA cycle one box at a time, with mistakes counted and a recall audit showing exactly which steps to revise.">
+<link rel="canonical" href="https://qbace.co.in/biochemistry/citric-acid-cycle/">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<meta name="theme-color" content="#006AFF">
+<meta property="og:title" content="Citric acid cycle: fill the flowchart">
+<meta property="og:description" content="Fill every enzyme, substrate and product of the TCA cycle, one box at a time. Free for MBBS and NEET PG.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qbace.co.in/biochemistry/citric-acid-cycle/">
+<meta property="og:image" content="https://qbace.co.in/og-image.png">
+<meta property="og:site_name" content="QBace">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"QBace Citric Acid Cycle Revision","url":"https://qbace.co.in/biochemistry/citric-acid-cycle/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"educationalLevel":"MBBS, NEET PG, INI-CET","about":"Biochemistry: citric acid cycle","inLanguage":"en-IN","publisher":{"@type":"Organization","name":"QBace","url":"https://qbace.co.in/","logo":"https://qbace.co.in/logo.png"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE  brisk, encouraging revision drill
+   IDEA   the textbook TCA-cycle flowchart with blanks, filled one box at a time
+   PICTURE the cycle itself in the mitochondrial matrix, return loop for oxaloacetate
+   COLOUR  QBace blue #006AFF; enzymes in blue pills, molecules in white boxes, green for right, red for "No"
+   TYPE / LAYOUT  Outfit titles, Inter text; header band, sticky score bar, chart + audit rail */
+:root{color-scheme:light;--bg:light-dark(#f8fafd,#0f131c);--card:light-dark(#ffffff,#171c28);--ink:light-dark(#172033,#e9eef8);--mute:light-dark(#5b6478,#a2abbe);--line:light-dark(#dfe5f0,#2c3446);--blue:light-dark(#006AFF,#7ea6ff);--band:light-dark(#006AFF,#132a63);--soft:light-dark(#eef3fe,#18213a);--enz:light-dark(#e7efff,#1b2747);--mito:light-dark(#fff7ea,#241f14);--mitoB:light-dark(#e9b45a,#8a6a2e);--ok:light-dark(#17714a,#63d39d);--okbg:light-dark(#e8f6ee,#13281e);--bad:light-dark(#c0261c,#ff958b);--badbg:light-dark(#fdecea,#2e1615);--arrow:light-dark(#3b4a66,#9fb0cf)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3,h4{font-family:Outfit,Inter,system-ui,sans-serif;line-height:1.1;margin:0;text-wrap:balance}
+.band{padding:clamp(24px,4vw,52px) max(5vw,16px)}.in{max-width:1180px;margin:0 auto}
+button,select{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hd{background:var(--band);color:#fff}
+.brand{display:flex;align-items:center;gap:10px;margin-bottom:22px}
+.qb{width:36px;height:36px;border-radius:10px;display:block}
+.blink{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none}
+.qbn{font:700 22px Outfit,sans-serif}.qbt{font-size:14px;opacity:.8;border-left:1px solid #ffffff66;padding-left:10px}
+.hd .kick{margin:0 0 10px;font-size:14px;opacity:.85}
+.hd h1{font-size:clamp(30px,4.6vw,48px);font-weight:700}
+.hd .lede{max-width:62ch;margin:14px 0 0;font-size:17px;opacity:.92}
+</style>
+<header class="band hd">
+ <div class="in">
+  <div class="brand"><a class="blink" href="/" aria-label="QBace home"><img class="qb" src="/logo.png" alt="" width="36" height="36"><span class="qbn">QBace</span></a><span class="qbt">Revision tools</span></div>
+  <p class="kick">Biochemistry · Energy metabolism</p>
+  <h1>Citric acid cycle: fill the flowchart</h1>
+  <p class="lede">Choose the substrate or enzyme in each empty box, in order: enzyme boxes list only enzymes, substrate boxes only substrates, product boxes only products. A right answer opens the next box; a wrong one gets a “No” and is counted. Finish the cycle and see how well you remembered it.</p>
+ </div>
+</header>
+
+<style>
+main.band{padding-top:20px}
+.grid{max-width:1180px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:24px;align-items:start}
+@media(max-width:920px){.grid{grid-template-columns:minmax(0,1fr)}#rail{display:none}}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 12px;margin-bottom:6px}
+.stats{display:flex;flex-wrap:wrap;gap:8px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:6px 12px;font-size:14px;color:var(--mute);white-space:nowrap}
+.stat b{font:600 18px Outfit,sans-serif;color:var(--ink);margin-left:4px}
+.stat.mis b{color:var(--bad)}
+.tg{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:14px;color:var(--mute);cursor:pointer;min-height:32px}
+.tg input{width:20px;height:20px;accent-color:#006AFF;margin:0}.tg.lock{opacity:.55;cursor:not-allowed}
+.prog{height:6px;border-radius:9px;background:var(--line);margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;width:0;background:var(--blue);transition:width .35s}
+.fb{margin-top:10px;border-radius:12px;padding:10px 14px;font-size:15px;background:var(--soft);min-height:44px}
+.fb.y{background:var(--okbg)}.fb.n{background:var(--badbg)}
+.fb b{font-weight:700}.fb.y b{color:var(--ok)}.fb.n b{color:var(--bad)}
+</style>
+<main class="band">
+ <div class="grid">
+  <div>
+   <div class="bar" id="bar">
+    <div class="stats">
+     <span class="stat">Box <b id="sStep">1 / 22</b></span>
+     <span class="stat mis">Mistakes <b id="sMis">0</b></span>
+     <span class="stat">Time <b id="sTime">0:00</b></span>
+     <span class="stat" id="sBestW" hidden>Your best <b id="sBest"></b></span>
+    </div>
+    <label class="tg"><input type="checkbox" id="hide" checked> <span>Remove used answers from the lists</span></label>
+    <div class="prog"><i id="prog"></i></div>
+    <p class="fb" id="fb" aria-live="polite">Start with the molecule that accepts acetyl-CoA.</p>
+   </div>
+
+<style>
+.chart{position:relative;padding-right:30px}
+.chart>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
+.zone{border-radius:22px;padding:34px 14px 16px;position:relative}
+.zone>.zl{position:absolute;top:10px;left:16px;font:600 14px Outfit,sans-serif;color:var(--mute)}
+.mito{background:var(--mito);border:2px dashed var(--mitoB)}
+.cyto{background:var(--card);border:1px solid var(--line)}
+.xfer{margin:8px 0;padding:8px 14px;text-align:center;font-size:14px;color:var(--mute)}
+.xfer b{color:var(--ink);font-weight:600}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1fr);gap:0 12px;align-items:center}
+.arr{min-height:104px}
+.arr .c2{align-self:stretch;position:relative;display:flex;justify-content:center}
+.ln{width:3px;background:var(--arrow);position:relative;margin:0 auto 10px}
+.ln::after{content:"";position:absolute;left:50%;bottom:-11px;transform:translateX(-50%);border:8px solid transparent;border-top:11px solid var(--arrow);border-bottom:0}
+.arr .c2::before,.arr .c2::after{content:"";position:absolute;top:50%;border-top:2px dotted var(--arrow);opacity:.7}
+.arr.le .c2::before{left:-12px;right:50%}.arr.ri .c2::after{left:50%;right:-12px}
+.node{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center}
+.node.fix{font-weight:600;background:var(--soft);border-color:transparent}
+.node.fix small{display:block;font-weight:400;color:var(--mute);font-size:13px}
+.slot{display:grid;gap:4px;position:relative;border-radius:12px;transition:box-shadow .25s,background .25s}
+.c1 .slot{background:var(--enz);padding:8px 10px}
+.c3 .slot{border:2px dashed var(--line);padding:8px 10px;background:var(--card)}
+.slot .k{font-size:13px;color:var(--mute);font-weight:600;text-align:left}
+.slot select{min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);padding:0 10px;width:100%}
+.slot select:disabled{opacity:.55;cursor:not-allowed}
+.slot.on{box-shadow:0 0 0 3px var(--blue)}
+.node:has(.slot.on){border-color:var(--blue)}
+.slot.ok .ans{font-weight:600;color:var(--ok);text-align:left}
+.node .slot.ok .ans,.node .slot .k{text-align:center}
+.slot .ans::before{content:"✓ "}
+.slot .mm{position:absolute;top:6px;right:8px;font-size:12px;color:var(--bad);font-weight:600}
+.no{position:absolute;right:8px;top:-12px;background:var(--bad);color:#fff;font:700 15px Outfit,sans-serif;border-radius:8px;padding:2px 10px;opacity:0;transform:scale(.6);transition:opacity .2s,transform .2s;pointer-events:none}
+.no.show{opacity:1;transform:scale(1)}
+.slot.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-6px)}40%,80%{transform:translateX(6px)}}
+.rev{justify-self:start;border:0;background:none;color:var(--blue);text-decoration:underline;padding:4px 0;cursor:pointer;font-size:14px;min-height:32px}
+.note{font-size:13px;color:var(--mute);margin-top:6px;display:none}.note.show{display:block}
+.side-k{font-size:12px;color:var(--mute)}
+@media(max-width:640px){
+ .chart{padding-right:22px}.zone{padding:32px 10px 14px}
+ .row{grid-template-columns:30px minmax(0,1fr);gap:8px 10px}
+ .arr .c2{grid-column:1;grid-row:1/span 2}.arr .c1{grid-column:2;grid-row:1}.arr .c3{grid-column:2;grid-row:2}
+ .arr .c3:empty{display:none}
+ .mol .c2{grid-column:1/-1}.mol .c1,.mol .c3{display:none}
+ .arr.le .c2::before{left:50%;right:-10px}.arr.ri .c2::after{display:none}
+}
+</style>
+   <div class="chart" id="chart">
+    <svg id="loop" aria-hidden="true"></svg>
+    <section class="zone mito" aria-label="Mitochondrial matrix">
+     <span class="zl">Mitochondrial matrix</span>
+     <div class="row mol"><div class="c1"></div><div class="c2"><div class="node fix">Acetyl-CoA (2C)<small>from pyruvate (PDH), fatty acids, ketogenic amino acids</small></div></div><div class="c3"></div></div>
+     <div class="row arr le ri"><div class="c1"><div class="slot" data-s="e1"></div></div><div class="c2"><div class="ln"></div></div><div class="c3"><div class="slot" data-s="s1"></div></div></div>
+     <div class="row mol"><div class="c1"></div><div class="c2"><div class="node"><div class="slot" data-s="m1"></div></div></div><div class="c3"></div></div>
+     <div class="row arr le"><div class="c1"><div class="slot" data-s="e2"></div></div><div class="c2"><div class="ln"></div></div><div class="c3"><p class="note" data-after="e2">via cis-aconitate</p></div></div>
+     <div class="row mol"><div class="c1"></div><div class="c2"><div class="node"><div class="slot" data-s="m2"></div></div></div><div class="c3"></div></div>
+     <div class="row arr le ri"><div class="c1"><div class="slot" data-s="e3"></div></div><div class="c2"><div class="ln"></div></div><div class="c3"><div class="slot" data-s="p1"></div></div></div>
+     <div class="row mol"><div class="c1"></div><div class="c2"><div class="node"><div class="slot" data-s="m3"></div></div></div><div class="c3"></div></div>
+     <div class="row arr le ri"><div class="c1"><div class="slot" data-s="e4"></div></div><div class="c2"><div class="ln"></div></div><div class="c3"><div class="slot" data-s="p2"></div></div></div>
+     <div class="row mol"><div class="c1"></div><div class="c2"><div class="node"><div class="slot" data-s="m4"></div></div></div><div class="c3"></div></div>
+     <div class="row arr le ri"><div class="c1"><div class="slot" data-s="e5"></div></div><div class="c2"><div class="ln"></div></div><div class="c3"><div class="slot" data-s="p3"></div></div></div>
+     <div class="row mol"><div class="c1"></div><div class="c2"><div class="node"><div class="slot" data-s="m5"></div></div></div><div class="c3"></div></div>
+     <div class="row arr le ri"><div class="c1"><div class="slot" data-s="e6"></div></div><div class="c2"><div class="ln"></div></div><div class="c3"><div class="slot" data-s="p4"></div></div></div>
+     <div class="row mol"><div class="c1"></div><div class="c2"><div class="node"><div class="slot" data-s="m6"></div></div></div><div class="c3"></div></div>
+     <div class="row arr le"><div class="c1"><div class="slot" data-s="e7"></div></div><div class="c2"><div class="ln"></div></div><div class="c3"><p class="note" data-after="e7">+ H₂O</p></div></div>
+     <div class="row mol"><div class="c1"></div><div class="c2"><div class="node"><div class="slot" data-s="m7"></div></div></div><div class="c3"></div></div>
+     <div class="row arr le ri"><div class="c1"><div class="slot" data-s="e8"></div></div><div class="c2"><div class="ln"></div></div><div class="c3"><div class="slot" data-s="p5"></div></div></div>
+     <div class="row mol"><div class="c1"></div><div class="c2"><div class="node" id="lastNode"><div class="slot" data-s="m8"></div></div></div><div class="c3"></div></div>
+    </section>
+   </div>
+
+<style>
+.done{margin-top:20px;border-radius:20px;border:2px solid var(--ok);background:var(--card);padding:22px clamp(16px,3vw,28px);animation:pop .45s ease-out}
+@keyframes pop{from{opacity:0;transform:scale(.97)}}
+.done .lab{margin:0;color:var(--mute);font-size:14px}
+.done h2{font-size:clamp(28px,4vw,40px);color:var(--ok);margin:4px 0 10px}
+.done p{margin:0 0 12px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:14px 0}
+.kpi{background:var(--soft);border-radius:12px;padding:10px 12px}.kpi span{display:block;font-size:13px;color:var(--mute)}.kpi b{font:600 24px Outfit,sans-serif}
+@media(max-width:560px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.done table{border-collapse:collapse;width:100%;font-size:14px;margin:6px 0 14px}
+.done th,.done td{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}.done th{color:var(--mute);font-weight:600;font-size:13px}
+.done td.r{text-align:right;color:var(--bad);font-weight:600;white-space:nowrap}
+.sumbox{background:var(--soft);border-radius:14px;padding:12px 16px;font-size:15px}.sumbox ul{margin:6px 0 0;padding-left:20px}
+.btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.btn{min-height:44px;border-radius:10px;border:0;background:var(--blue);color:var(--card);padding:0 18px;font-weight:600;cursor:pointer}
+.btn.o{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+</style>
+   <div id="done"></div>
+  </div>
+
+<style>
+#rail{position:sticky;top:16px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px 18px}
+#rail h4{font-size:18px;margin-bottom:4px}#rail .sub{margin:0 0 10px;color:var(--mute);font-size:13px}
+#rail ol{margin:0;padding-left:22px;font-size:14px}#rail li{margin-bottom:6px}
+#rail li span{color:var(--mute)}#rail li.cur span{color:var(--blue);font-weight:600}
+#rail li b{font-weight:600}#rail .x{color:var(--bad);font-weight:600;margin-left:4px;white-space:nowrap}
+</style>
+  <aside id="rail" aria-label="Recall audit"></aside>
+ </div>
+</main>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+.cta{background:var(--soft);border-radius:16px;padding:18px 20px;margin-bottom:18px}
+.cta h4{font-size:20px;color:var(--ink);margin-bottom:6px}.cta p{margin:0;color:var(--ink)}
+.stores{display:flex;flex-wrap:wrap;gap:10px;margin-top:10px}
+.stores a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:10px;background:#006AFF;color:#fff!important;text-decoration:none;font-weight:600;font-size:15px}
+.stores a:hover{background:#0052CC}.stores svg{width:18px;height:18px;fill:currentColor}
+</style>
+<footer class="band">
+ <div class="in">
+  <div class="cta"><h4>Practise more on QBace</h4><p>Single-best-answer MCQs, bootcamps and Prof Q, your AI tutor grounded in standard textbooks.</p><div class="stores"><a href="https://play.google.com/store/apps/details?id=com.prod.qbace&hl=en_IN" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M4 2.5v19l10-9.5L4 2.5zm11.4 10.8L6.6 21.6l11.2-6.4-2.4-1.9zm0-2.6l2.4-1.9L6.6 2.4l8.8 8.3zm3.6.3l-2.6 1.5-2.6-2 2.6-2 2.6 1.5c.8.5.8 1.5 0 2z"/></svg>Get it on Google Play</a><a href="https://apps.apple.com/app/qbace/id6739420036" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M16.4 12.6c0-2.5 2-3.7 2.1-3.8-1.2-1.7-3-1.9-3.6-2-1.5-.2-3 .9-3.8.9s-2-.9-3.3-.9c-1.7 0-3.3 1-4.2 2.5-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8s2 .8 3.3.8c1.4 0 2.3-1.2 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.8-1.1-2.8-4.1zM14 5.2c.7-.8 1.2-2 1-3.2-1 .1-2.2.7-3 1.5-.6.7-1.2 1.9-1 3.1 1.1.1 2.3-.6 3-1.4z"/></svg>Download on the App Store</a></div></div>
+  <p style="margin:0">Dr. Ilango Sethu · <a href="/" style="color:var(--blue)">QBace</a></p>
+ </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const MOL=['Acetoacetate','Aspartate','Citrate','Fumarate','Glutamate','Glyoxylate','Isocitrate','Lactate','Malate','Malonyl-CoA','Oxaloacetate','Phosphoenolpyruvate','Pyruvate','Succinate','Succinyl-CoA','α-Ketoglutarate'];
+const ENZ=['Aconitase','ATP-citrate lyase','Citrate synthase','Fumarase','Glutamate dehydrogenase','Isocitrate dehydrogenase','Isocitrate lyase','Malate dehydrogenase','Malate synthase','Malic enzyme','PEP carboxykinase','Pyruvate carboxylase','Pyruvate dehydrogenase complex','Succinate dehydrogenase','Succinyl-CoA synthetase (succinate thiokinase)','α-Ketoglutarate dehydrogenase complex'];
+const PRD=['ATP','CO₂','FADH₂','FMNH₂','GTP','H₂O','NADH','NADH + CO₂','NADPH','NADPH + CO₂'];
+const SL={
+ s1:{k:'Joins with',t:'m',a:'Oxaloacetate',f:'Oxaloacetate (4C) is the carrier of the cycle: regenerated every turn. Its supply limits the cycle, and pyruvate carboxylase tops it up (anaplerosis).'},
+ e1:{k:'Enzyme 1',t:'e',a:'Citrate synthase',f:'Acetyl-CoA (2C) + oxaloacetate (4C) → citrate (6C). Inhibited by ATP, NADH, succinyl-CoA and citrate.'},
+ m1:{k:'Product',t:'m',a:'Citrate',f:'Citrate leaving for the cytosol carries acetyl groups for fatty acid synthesis; it activates acetyl-CoA carboxylase and inhibits PFK-1.'},
+ e2:{k:'Enzyme 2',t:'e',a:'Aconitase',f:'An iron–sulphur enzyme. Fluoroacetate (rat poison) becomes fluorocitrate, which blocks aconitase.'},
+ m2:{k:'Product',t:'m',a:'Isocitrate',f:'Citrate is isomerised to isocitrate through cis-aconitate.'},
+ e3:{k:'Enzyme 3',t:'e',a:'Isocitrate dehydrogenase',f:'The rate-limiting step of the cycle: activated by ADP and Ca²⁺, inhibited by ATP and NADH.'},
+ m3:{k:'Product',t:'m',a:'α-Ketoglutarate',f:'α-Ketoglutarate links the cycle to amino acids through transamination with glutamate.'},
+ p1:{k:'Released',t:'p',a:'NADH + CO₂',f:'The first oxidative decarboxylation: first CO₂ and first NADH of the turn.'},
+ e4:{k:'Enzyme 4',t:'e',a:'α-Ketoglutarate dehydrogenase complex',f:'Built like pyruvate dehydrogenase: needs thiamine (TPP), lipoate, CoA, FAD and NAD⁺. Inhibited by arsenite; impaired in thiamine deficiency.'},
+ m4:{k:'Product',t:'m',a:'Succinyl-CoA',f:'Succinyl-CoA + glycine starts haem synthesis (ALA synthase). Odd-chain fatty acids feed in through methylmalonyl-CoA (vitamin B12).'},
+ p2:{k:'Released',t:'p',a:'NADH + CO₂',f:'The second oxidative decarboxylation. Both CO₂ of a turn come from oxaloacetate carbons, not from the acetyl-CoA just added.'},
+ e5:{k:'Enzyme 5',t:'e',a:'Succinyl-CoA synthetase (succinate thiokinase)',f:'Cleaving the thioester bond powers the only substrate-level phosphorylation of the cycle.'},
+ m5:{k:'Product',t:'m',a:'Succinate',f:'Succinate is oxidised next, at the inner mitochondrial membrane.'},
+ p3:{k:'Produced',t:'p',a:'GTP',f:'GTP (ATP in some tissues) by substrate-level phosphorylation: the only high-energy phosphate made directly in the cycle.'},
+ e6:{k:'Enzyme 6',t:'e',a:'Succinate dehydrogenase',f:'The only cycle enzyme embedded in the inner mitochondrial membrane: it is Complex II of the electron transport chain. Malonate inhibits it competitively.'},
+ m6:{k:'Product',t:'m',a:'Fumarate',f:'Fumarate (trans isomer) is also released by the urea cycle, linking the two cycles.'},
+ p4:{k:'Produced',t:'p',a:'FADH₂',f:'FAD is bound to succinate dehydrogenase; its electrons go straight to ubiquinone (about 1.5 ATP).'},
+ e7:{k:'Enzyme 7',t:'e',a:'Fumarase',f:'Fumarase adds water across the double bond to give L-malate.'},
+ m7:{k:'Product',t:'m',a:'Malate',f:'Malate carries reducing equivalents across the inner membrane in the malate–aspartate shuttle.'},
+ e8:{k:'Enzyme 8',t:'e',a:'Malate dehydrogenase',f:'The equilibrium favours malate; the reaction runs forward because citrate synthase keeps removing oxaloacetate.'},
+ m8:{k:'Regenerated',t:'m',a:'Oxaloacetate',f:'Oxaloacetate is back, ready to accept the next acetyl-CoA.'},
+ p5:{k:'Released',t:'p',a:'NADH',f:'The third NADH of the turn. Per turn: 3 NADH, 1 FADH₂, 1 GTP and 2 CO₂.'}
+};
+const ORDER=['s1','e1','m1','e2','m2','e3','m3','p1','e4','m4','p2','e5','m5','p3','e6','m6','p4','e7','m7','e8','m8','p5'];
+const N=ORDER.length;
+let pos,mis,st,t0,tick,best=null,hide=true;
+try{const h=localStorage.getItem('qbace-tca-hide');if(h!==null)hide=h==='1'}catch(_){}
+const bkey=()=>'qbace-tca-best-'+(hide?'easy':'full');
+const loadBest=()=>{try{best=JSON.parse(localStorage.getItem(bkey())||'null')}catch(_){best=null}};
+loadBest();
+const used=v=>ORDER.some(id=>st[id].ok&&SL[id].a===v)&&!ORDER.some(id=>!st[id].ok&&SL[id].a===v);
+const mmss=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
+const secs=()=>t0?Math.round((Date.now()-t0)/1000):0;
+
+function slotHTML(id){const s=SL[id],x=st[id],cur=ORDER[pos]===id,list=(s.t==='e'?ENZ:s.t==='p'?PRD:MOL).filter(v=>!(hide&&used(v)));
+ if(x.ok)return `<span class="k">${s.k}</span><div class="ans">${s.a}</div>${x.m?`<span class="mm">${x.m}✗</span>`:''}`;
+ return `<label class="k" for="sel_${id}">${s.k}</label><select id="sel_${id}" data-s="${id}"${cur?'':' disabled'}><option value="">${cur?(s.t==='e'?'Select enzyme…':s.t==='p'?'Select product…':'Select substrate…'):'?'}</option>${list.map(v=>`<option>${v}</option>`).join('')}</select>${cur&&x.m>=3?`<button type="button" class="rev" data-rev="${id}">Show answer</button>`:''}<span class="no">No</span>`}
+function draw(id){const el=document.querySelector(`.slot[data-s="${id}"]`),x=st[id];el.innerHTML=slotHTML(id);el.className='slot'+(x.ok?' ok':'')+(ORDER[pos]===id?' on':'')}
+function drawAll(){ORDER.forEach(draw);document.querySelectorAll('.note').forEach(n=>n.classList.toggle('show',st[n.dataset.after].ok));stats();rail();loop()}
+function stats(){$('#sStep').textContent=pos>=N?'done':`${pos+1} / ${N}`;$('#sMis').textContent=mis;$('#prog').style.width=(pos/N*100)+'%';
+ $('#sBestW').hidden=!best;if(best)$('#sBest').textContent=`${best.m} ✗ · ${mmss(best.t)}`;
+ const lk=!!t0&&pos<N;$('#hide').disabled=lk;$('.tg').classList.toggle('lock',lk);$('.tg').title=lk?'Finish or restart the cycle to change this':''}
+function rail(){$('#rail').innerHTML=`<h4>Recall audit</h4><p class="sub">Mistakes at each box</p><ol>${ORDER.map((id,i)=>{const x=st[id],s=SL[id];return `<li class="${i===pos?'cur':''}">${x.ok?`<b>${s.a}</b>`:`<span>${s.t==='e'?'Enzyme':s.k}${i===pos?' (now)':''}</span>`}${x.m?`<span class="x">${x.m}✗</span>`:''}${x.rev?'<span class="x">revealed</span>':''}</li>`}).join('')}</ol>`}
+function fb(cls,html){const f=$('#fb');f.className='fb'+(cls?' '+cls:'');f.innerHTML=html}
+function loop(){const svg=$('#loop'),c=$('#chart').getBoundingClientRect(),a=document.querySelector('#lastNode').getBoundingClientRect(),b=document.querySelector('.slot[data-s="s1"]').getBoundingClientRect();
+ const W=c.width,x1=a.right-c.left,y1=a.top+a.height/2-c.top,x2=b.right-c.left,y2=b.top+b.height/2-c.top,gx=W-8,col=st.m5.ok?'var(--ok)':'var(--arrow)';
+ svg.innerHTML=`<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="${col}"/></marker></defs><path d="M${x1+4} ${y1}H${gx-10}Q${gx} ${y1} ${gx} ${y1-10}V${y2+10}Q${gx} ${y2} ${gx-10} ${y2}H${x2+6}" fill="none" stroke="${col}" stroke-width="3" stroke-dasharray="${st.m5.ok?'0':'7 6'}" marker-end="url(#ah)"/>`}
+new ResizeObserver(loop).observe($('#chart'));
+
+function focusCur(){if(pos>=N)return;const el=document.getElementById('sel_'+ORDER[pos]);if(!el)return;el.focus({preventScroll:true});const r=el.getBoundingClientRect();if(r.top<150||r.bottom>innerHeight-40)el.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+function right(id,rev){st[id].ok=true;if(rev)st[id].rev=true;pos++;drawAll();
+ fb(rev?'':'y',`${rev?'<b>Answer:</b> ':'<b>Yes!</b> '}${SL[id].a}. ${SL[id].f}`);
+ if(pos>=N)finish();else focusCur()}
+function wrong(id){st[id].m++;mis++;draw(id);stats();rail();
+ const el=document.querySelector(`.slot[data-s="${id}"]`),no=el.querySelector('.no');el.classList.remove('shake');void el.offsetWidth;el.classList.add('shake');no.classList.add('show');setTimeout(()=>no.classList.remove('show'),1300);
+ fb('n',`<b>No.</b> Try again.${st[id].m>=3?' Stuck? You can show the answer (it will be marked as revealed).':''}`);
+ document.getElementById('sel_'+id).focus({preventScroll:true})}
+$('#chart').addEventListener('change',e=>{const s=e.target.closest('select');if(!s)return;const id=s.dataset.s;if(id!==ORDER[pos]||!s.value)return;
+ if(!t0){t0=Date.now();tick=setInterval(()=>$('#sTime').textContent=mmss(secs()),1000);stats()}
+ s.value===SL[id].a?right(id):wrong(id)});
+$('#chart').addEventListener('click',e=>{const b=e.target.closest('[data-rev]');if(b)right(b.dataset.rev,true)});
+
+function finish(){clearInterval(tick);stats();const t=secs(),rev=ORDER.filter(id=>st[id].rev).length,first=ORDER.filter(id=>!st[id].m&&!st[id].rev).length;
+ $('#sTime').textContent=mmss(t);
+ const praise=mis===0&&!rev?['Outstanding!','Perfect recall: the whole citric acid cycle with no mistakes.']:mis<=3&&!rev?['Excellent work!',`Only ${mis} slip${mis>1?'s':''}. Your recall of the citric acid cycle is strong.`]:mis<=8?['Well done!','You completed the cycle. Revise the boxes below and go again to make it stick.']:['Good effort, you finished!','Every round strengthens recall. Revise the boxes below and try once more.'];
+ let nb='';if(!rev&&(!best||mis<best.m||(mis===best.m&&t<best.t))){best={m:mis,t};try{localStorage.setItem(bkey(),JSON.stringify(best))}catch(_){}nb=' <b>New personal best.</b>'}
+ const gaps=ORDER.filter(id=>st[id].m||st[id].rev).sort((a,b)=>st[b].m-st[a].m);
+ $('#done').innerHTML=`<section class="done" aria-live="polite"><p class="lab">Cycle complete · ${hide?'used answers removed':'full lists (harder)'}</p><h2>${praise[0]}</h2><p>${praise[1]}${nb}</p>
+ <div class="kpis"><div class="kpi"><span>Mistakes</span><b>${mis}</b></div><div class="kpi"><span>Right first time</span><b>${first} / ${N}</b></div><div class="kpi"><span>Revealed</span><b>${rev}</b></div><div class="kpi"><span>Time</span><b>${mmss(t)}</b></div></div>
+ ${gaps.length?`<h3 style="font-size:19px">Boxes to revise</h3><table><thead><tr><th>Box</th><th>Answer</th><th style="text-align:right">Mistakes</th></tr></thead><tbody>${gaps.map(id=>`<tr><td>${SL[id].k}</td><td>${SL[id].a}</td><td class="r">${st[id].m}${st[id].rev?' · revealed':''}</td></tr>`).join('')}</tbody></table>`:''}
+ <div class="sumbox"><b>The cycle in one look</b><ul><li>Per acetyl-CoA: 3 NADH + 1 FADH₂ + 1 GTP ≈ 10 ATP, and 2 CO₂</li><li>Rate-limiting enzyme: isocitrate dehydrogenase (ADP and Ca²⁺ activate; ATP and NADH inhibit)</li><li>Vitamins needed: B1 (TPP), B2 (FAD), B3 (NAD⁺), B5 (CoA) and lipoate</li><li>Amphibolic: intermediates leave for synthesis (citrate, α-ketoglutarate, succinyl-CoA, oxaloacetate) and are replaced by anaplerosis</li></ul></div>
+ <div class="btns"><button type="button" class="btn" id="again">Try again</button><button type="button" class="btn o" id="copy">Copy result</button></div></section>`;
+ fb('y','<b>Cycle complete!</b> Oxaloacetate is back, ready for the next acetyl-CoA.');
+ $('#done').scrollIntoView({block:'start',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'})}
+$('#done').addEventListener('click',e=>{
+ if(e.target.id==='again'){start();window.scrollTo({top:$('#chart').offsetTop-160});focusCur()}
+ if(e.target.id==='copy'){const t=secs(),b=e.target,txt=`QBace · Citric acid cycle revision\nMistakes: ${mis}\nRight first time: ${ORDER.filter(id=>!st[id].m&&!st[id].rev).length}/${N}\nTime: ${mmss(t)}\nMode: ${hide?'used answers removed':'full lists'}`;try{navigator.clipboard.writeText(txt).then(()=>{b.textContent='Copied';setTimeout(()=>b.textContent='Copy result',1500)},()=>b.textContent='Copy blocked')}catch(_){b.textContent='Copy blocked'}}});
+function start(){pos=0;mis=0;t0=null;clearInterval(tick);st={};ORDER.forEach(id=>st[id]={m:0,ok:false,rev:false});$('#done').innerHTML='';$('#sTime').textContent='0:00';drawAll();fb('','Start with the molecule that accepts acetyl-CoA.')}
+$('#hide').checked=hide;
+$('#hide').addEventListener('change',e=>{hide=e.target.checked;try{localStorage.setItem('qbace-tca-hide',hide?'1':'0')}catch(_){}loadBest();drawAll()});
+start();
+}
+</script>
+</body>
+</html>
