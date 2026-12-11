@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gram-Negative Bacilli Identifier: Bench Algorithm from MacConkey to the Organism | QBace</title>
+<meta name="description" content="Free interactive bench algorithm for MBBS, NEET PG and INI-CET: MacConkey, oxidase, lactose, TSI, urease and motility, one test at a time, down to E. coli, Klebsiella, Proteus, Salmonella, Shigella, Pseudomonas, Vibrio, Haemophilus, Legionella, Brucella and more.">
+<link rel="canonical" href="https://qbace.co.in/microbiology/gram-negative-bacilli/">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<meta name="theme-color" content="#006AFF">
+<meta property="og:title" content="Gram-negative bacilli identifier - a bench algorithm">
+<meta property="og:description" content="Answer one bench test at a time and the pathway narrows to the organism. Free for MBBS, NEET PG and INI-CET.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qbace.co.in/microbiology/gram-negative-bacilli/">
+<meta property="og:image" content="https://qbace.co.in/og-image.png">
+<meta property="og:site_name" content="QBace">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"QBace Gram-Negative Bacilli Identifier","url":"https://qbace.co.in/microbiology/gram-negative-bacilli/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"educationalLevel":"MBBS, NEET PG, INI-CET","about":"Medical bacteriology: gram-negative bacilli","inLanguage":"en-IN","publisher":{"@type":"Organization","name":"QBace","url":"https://qbace.co.in/","logo":"https://qbace.co.in/logo.png"}}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400;1,600&display=swap" rel="stylesheet">
+<style>
+:root{
+  /* Layout: the left card asks one bench test at a time; the right rail keeps the pathway so far and the whole algorithm as a clickable map. */
+  --paper:#f6f8fc;
+  --surface:#ffffff;
+  --ink:#14213d;
+  --muted:#4a5872;
+  --line:#d9e1ee;
+  --accent:#006aff;
+  --accent-soft:#e8effe;
+  --on-accent:#ffffff;
+  --warn:#9a6b00;
+  --warn-soft:#fdf6e3;
+  --ico-bg:#f1f5f9;
+  --ico-line:#64748b;
+  --display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  color-scheme:light;
+}
+
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0; background:var(--paper); color:var(--ink);
+  font-family:var(--body); font-size:16px; line-height:1.5;
+}
+i{font-style:italic}
+button{font:inherit; color:inherit; cursor:pointer}
+:focus-visible{outline:3px solid var(--accent); outline-offset:2px; border-radius:6px}
+
+.wrap{max-width:1120px; margin:0 auto; padding:28px 20px 40px; display:flex; flex-direction:column; gap:22px}
+
+/* Header */
+.top{display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between; gap:16px}
+.top-text{display:flex; flex-direction:column; gap:6px; max-width:62ch}
+.eyebrow{margin:0; display:flex; align-items:center; gap:9px; font-size:.95rem; font-weight:700; color:var(--ink)}
+.brand{display:inline-flex; align-items:center; gap:9px; color:inherit; text-decoration:none; font-weight:800}
+.brand img{width:30px; height:30px; border-radius:9px; display:block}
+.eyebrow .ctx{font-weight:500; color:var(--muted); font-size:.85rem}
+h1{margin:0; font-family:var(--display); font-weight:700; font-size:clamp(1.7rem,4.5vw,2.4rem); line-height:1.1; text-wrap:balance}
+.lede{margin:0; color:var(--muted)}
+.btn{
+  border:1px solid var(--line); background:var(--surface); border-radius:8px;
+  padding:9px 14px; font-weight:500; white-space:nowrap;
+}
+.btn:hover{border-color:var(--accent)}
+.btn.primary{background:var(--accent); color:var(--on-accent); border-color:var(--accent)}
+.btn.primary:hover{filter:brightness(1.08)}
+a.btn{text-decoration:none; display:inline-block}
+
+/* Layout */
+.layout{display:grid; grid-template-columns:minmax(0,1.55fr) minmax(280px,1fr); gap:22px; align-items:start}
+.rail{display:flex; flex-direction:column; gap:22px; min-width:0}
+@media (max-width:860px){ .layout{grid-template-columns:minmax(0,1fr)} }
+
+/* Cards */
+.card{
+  background:var(--surface); border:1px solid var(--line); border-radius:14px;
+  padding:24px; display:flex; flex-direction:column; gap:18px; min-width:0;
+}
+.card.result{border-top:5px solid var(--accent)}
+@media (max-width:480px){ .card{padding:18px 16px} }
+.card-head{display:flex; flex-wrap:wrap; align-items:center; gap:8px 10px}
+.stepno{
+  font-size:.78rem; font-weight:600; letter-spacing:.08em; text-transform:uppercase;
+  background:var(--accent); color:var(--on-accent); padding:3px 10px; border-radius:999px;
+}
+.chip{font-size:.85rem; background:var(--accent-soft); color:var(--ink); padding:3px 10px; border-radius:999px}
+.chip b{font-weight:600}
+h2{margin:0; font-family:var(--display); font-weight:700; font-size:clamp(1.45rem,3.6vw,1.9rem); line-height:1.15; text-wrap:balance}
+h2:focus{outline:none}
+.q{margin:0; font-size:1.08rem; max-width:62ch}
+
+/* Options */
+.opts{display:grid; gap:12px; grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.opt{
+  display:flex; align-items:center; gap:12px; text-align:left;
+  background:var(--surface); border:1.5px solid var(--line); border-radius:12px; padding:12px;
+  transition:border-color .15s, transform .15s, background .15s;
+}
+.opt:hover{border-color:var(--accent); background:var(--accent-soft)}
+.opt:active{transform:scale(.99)}
+.ico{flex:none; width:56px; height:56px; border-radius:10px; background:var(--ico-bg); display:grid; place-items:center}
+.opt-text{display:flex; flex-direction:column; gap:2px; min-width:0}
+.opt-text strong{font-weight:600; font-size:1.05rem}
+.opt-text span{font-size:.88rem; color:var(--muted); line-height:1.35}
+.opt-text .alt{color:var(--accent); font-weight:500}
+
+/* Facts */
+.facts{margin:0; display:flex; flex-direction:column; border-top:1px solid var(--line)}
+.facts > div{display:grid; grid-template-columns:140px minmax(0,1fr); gap:4px 16px; padding:11px 0; border-bottom:1px solid var(--line)}
+.facts dt{font-size:.82rem; font-weight:600; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); padding-top:2px}
+.facts dd{margin:0; max-width:62ch}
+@media (max-width:560px){ .facts > div{grid-template-columns:minmax(0,1fr)} }
+.trap{
+  margin:0; background:var(--warn-soft); border-left:4px solid var(--warn);
+  padding:11px 14px; border-radius:0 10px 10px 0; max-width:70ch;
+}
+.trap strong{color:var(--warn); font-weight:600; margin-right:6px}
+.linkbtn{align-self:flex-start; background:none; border:none; padding:4px 0; color:var(--accent); font-weight:500}
+.linkbtn:hover{text-decoration:underline}
+
+/* Result */
+.sec{display:flex; flex-direction:column; gap:8px; min-width:0}
+h3{margin:0; font-size:.82rem; font-weight:600; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+.sec ul,.recap{margin:0; padding-left:20px; display:flex; flex-direction:column; gap:5px; max-width:68ch}
+.recap li span{color:var(--muted)}
+.recap li b{font-weight:600}
+.cols{display:grid; gap:20px; grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.pearl{margin:0; background:var(--accent-soft); border-radius:10px; padding:12px 14px; max-width:70ch}
+.pearl strong{color:var(--accent); font-weight:600; margin-right:6px}
+.actions{display:flex; flex-wrap:wrap; gap:10px}
+.copymsg{margin:0; font-size:.9rem; color:var(--muted); min-height:1.3em}
+.copybox{width:100%; min-height:150px; font:inherit; font-size:.9rem; padding:10px; border-radius:8px; border:1px solid var(--line); background:var(--paper); color:var(--ink)}
+
+/* Trail */
+.panel{background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px; display:flex; flex-direction:column; gap:12px; min-width:0}
+.trail{list-style:none; margin:0; padding:0; display:flex; flex-direction:column}
+.trail li{position:relative; padding:0 0 14px 22px}
+.trail li::before{content:""; position:absolute; left:4px; top:7px; width:9px; height:9px; border-radius:50%; background:var(--accent)}
+.trail li::after{content:""; position:absolute; left:8px; top:18px; bottom:-5px; width:1.5px; background:var(--line)}
+.trail li:last-child{padding-bottom:0}
+.trail li:last-child::after{display:none}
+.trail li.now::before{background:var(--surface); border:2px solid var(--accent)}
+.trail .t{display:block; font-size:.8rem; color:var(--muted)}
+.trail .r{display:block; font-weight:600}
+.trail .m{display:block; font-size:.88rem; color:var(--muted)}
+.trail button{background:none; border:none; padding:0; text-align:left; display:block; width:100%; border-radius:6px}
+.trail button:hover .r{color:var(--accent); text-decoration:underline}
+
+/* Map */
+.hint{margin:0; font-size:.85rem; color:var(--muted)}
+.tree-scroll{overflow-x:auto}
+.tree,.tree ul{list-style:none; margin:0; padding:0}
+.tree ul{margin:4px 0 2px 7px; padding-left:13px; border-left:1.5px solid var(--line); display:flex; flex-direction:column; gap:4px}
+.tree li{font-size:.88rem; white-space:nowrap}
+.tree li.on > .edge{color:var(--accent); font-weight:600}
+.edge{color:var(--muted); margin-right:6px; font-size:.82rem}
+.tn{background:none; border:1px solid transparent; border-radius:6px; padding:2px 7px; font-size:.88rem}
+.tn:hover{border-color:var(--accent)}
+.tn.test{font-weight:500}
+.tn.result{font-style:italic; color:var(--muted)}
+.tn.on{background:var(--accent-soft); color:var(--ink)}
+.tn.here{background:var(--accent); color:var(--on-accent); font-weight:600}
+
+/* Footer */
+.footer{display:flex; flex-direction:column; gap:14px}
+.qb{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px 20px; background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:14px 18px}
+.qb-text{margin:0; max-width:60ch}
+.qb-text b{font-weight:600}
+.qb-links{display:flex; flex-wrap:wrap; gap:10px}
+.foot{margin:0; font-size:.85rem; color:var(--muted); max-width:80ch}
+
+.rise{animation:rise .25s ease-out}
+@keyframes rise{from{opacity:.4; transform:translateY(6px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion: reduce){ .rise{animation:none} .opt{transition:none} }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="top-text">
+      <p class="eyebrow"><a class="brand" href="/" aria-label="QBace home"><img src="/logo.png" alt="" width="30" height="30"><span>QBace</span></a><span class="ctx">Bench algorithm for aerobic cultures</span></p>
+      <h1>Gram-negative bacilli identifier</h1>
+      <p class="lede">Start with a colony that shows gram-negative rods on Gram stain. Answer one test at a time and the pathway narrows to the organism.</p>
+    </div>
+    <button class="btn" id="restart" type="button">Start again</button>
+  </header>
+
+  <main class="layout">
+    <section id="stage" aria-live="polite"></section>
+    <aside class="rail">
+      <section class="panel" aria-labelledby="trail-h">
+        <h3 id="trail-h">Pathway so far</h3>
+        <ol class="trail" id="trail"></ol>
+      </section>
+      <section class="panel" aria-labelledby="map-h">
+        <h3 id="map-h">Whole algorithm</h3>
+        <p class="hint">Your route is highlighted. Select any test or organism to jump straight to it.</p>
+        <div class="tree-scroll"><ul class="tree" id="map"></ul></div>
+      </section>
+    </aside>
+  </main>
+
+  <footer class="footer">
+    <div class="qb">
+      <p class="qb-text"><b>A QBace teaching tool.</b> QBace is the learning app for MBBS, NEET PG and INI-CET students.</p>
+      <div class="qb-links">
+        <a class="btn primary" href="https://play.google.com/store/apps/details?id=com.prod.qbace&amp;hl=en_IN" target="_blank" rel="noopener">Get QBace on Google Play</a>
+        <a class="btn primary" href="https://apps.apple.com/app/qbace/id6739420036" target="_blank" rel="noopener">Get QBace on the App Store</a>
+      </div>
+    </div>
+    <p class="foot">A teaching pathway for conventional bench identification of aerobic gram-negative rods. Gram-negative cocci and coccobacilli of the <i>Neisseria</i> and <i>Moraxella</i> group, and the strict anaerobes (<i>Bacteroides</i>, <i>Fusobacterium</i>), fall outside it. Confirm species-level results with a full biochemical panel, an automated system or MALDI-TOF, and report susceptibilities against your laboratory's SOP and current CLSI or EUCAST tables.</p>
+  </footer>
+</div>
+
+<script>
+/*DATA*/
+const NODES = {
+  macconkey:{
+    kind:'test', title:'Growth on MacConkey agar',
+    q:'Does the isolate grow on MacConkey agar in air at 35 to 37 °C?',
+    why:'The first fork. MacConkey holds bile salts and crystal violet, which stop gram-positives and the fastidious gram-negatives. Growth puts you among the Enterobacterales and the non-fermenters; no growth puts you among the fastidious organisms, each of which needs a medium of its own.',
+    how:'Streak the isolate on MacConkey and in parallel on blood and chocolate agar. Incubate in air at 35 to 37 °C for 18 to 24 hours.',
+    read:'Any colonies on MacConkey count as growth. Note the colour at the same time, pink or pale, because the lactose step needs it.',
+    trap:'Always set up a chocolate agar plate alongside. <i>Haemophilus</i>, <i>Brucella</i>, <i>Legionella</i>, <i>Bordetella</i> and <i>Campylobacter</i> leave the MacConkey plate blank and are easy to sign out as "no growth".',
+    options:[
+      {label:'Grows', see:'Colonies on MacConkey', icon:'macgrow', means:'Enterobacterales or non-fermenter', next:'oxidase'},
+      {label:'No growth', see:'Blank MacConkey, growth on chocolate or special medium', icon:'macbare', means:'Fastidious gram-negative rod', next:'satellitism'}
+    ]
+  },
+
+  oxidase:{
+    kind:'test', title:'Oxidase test',
+    q:'Does the colony turn the oxidase reagent deep purple within 10 seconds?',
+    why:'The cheapest and most decisive fork on this side. Every member of the Enterobacterales is oxidase negative. <i>Pseudomonas</i>, <i>Vibrio</i>, <i>Aeromonas</i> and <i>Burkholderia</i> are positive.',
+    how:'Rub a colony onto filter paper moistened with 1% tetramethyl-p-phenylenediamine dihydrochloride, using a platinum loop, a glass rod or a plastic stick.',
+    read:'Deep purple within 10 seconds is positive. The reagent is oxidised by cytochrome c oxidase.',
+    trap:'Never use a nichrome loop: iron gives a false positive. Colonies taken from MacConkey can read falsely negative, so test growth from a non-selective plate. Ignore any colour that appears after 60 seconds.',
+    options:[
+      {label:'Positive', see:'Purple within 10 seconds', icon:'oxpos', means:'Pseudomonas, Vibrio, Aeromonas or Burkholderia', next:'of_pos'},
+      {label:'Negative', see:'No colour change', icon:'oxneg', means:'Enterobacterales or oxidase-negative non-fermenter', next:'of_neg'}
+    ]
+  },
+
+  of_neg:{
+    kind:'test', title:'Glucose fermentation',
+    q:'Does the isolate ferment glucose?',
+    why:'Splits the oxidase-negative rods into the Enterobacterales, which all ferment glucose, and the oxidase-negative non-fermenters, <i>Acinetobacter</i> and <i>Stenotrophomonas</i>.',
+    how:'Stab and streak a triple sugar iron or Kligler slant, or set up two Hugh-Leifson O/F tubes, one sealed under sterile paraffin oil.',
+    read:'On TSI a yellow butt means glucose was fermented. A red or unchanged butt means no fermentation. In O/F medium, acid in the sealed tube is fermentative.',
+    trap:'Read TSI at 18 to 24 hours. Later than that the reaction reverts as peptone is used, and a fermenter can be read as a non-fermenter.',
+    options:[
+      {label:'Ferments', see:'Yellow butt on TSI', icon:'tsiferm', means:'Enterobacterales', next:'lactose'},
+      {label:'Does not ferment', see:'Butt unchanged', icon:'tsinonferm', means:'Acinetobacter or Stenotrophomonas', next:'r_oxneg_nf'}
+    ]
+  },
+
+  of_pos:{
+    kind:'test', title:'Oxidative or fermentative glucose',
+    q:'Is glucose used fermentatively or only oxidatively?',
+    why:'Among the oxidase-positive rods, the fermenters are <i>Vibrio</i>, <i>Aeromonas</i> and <i>Plesiomonas</i>. The ones that only oxidise glucose, or leave it alone, are <i>Pseudomonas</i> and <i>Burkholderia</i>.',
+    how:'Inoculate two tubes of Hugh-Leifson O/F medium, sealing one under a layer of sterile paraffin oil. Incubate at 35 to 37 °C.',
+    read:'Acid in both tubes is fermentative. Acid only in the open tube is oxidative. No change in either is non-saccharolytic.',
+    trap:'Use the low-peptone O/F formulation. In ordinary sugar media the alkali made from peptone masks the small amount of acid a non-fermenter produces.',
+    options:[
+      {label:'Fermentative', see:'Acid in the sealed tube as well', icon:'offerm', means:'Vibrio, Aeromonas or Plesiomonas', next:'halophilic'},
+      {label:'Oxidative or inert', see:'Acid only in the open tube, or no change', icon:'ofox', means:'Pseudomonas or Burkholderia', next:'pigment'}
+    ]
+  },
+
+  pigment:{
+    kind:'test', title:'Pigment and growth at 42 °C',
+    q:'Is there a diffusing blue-green pigment, with growth at 42 °C?',
+    why:'Picks <i>Pseudomonas aeruginosa</i> out of the oxidase-positive non-fermenters.',
+    how:'Look at nutrient agar for diffusing pigment and set up a parallel plate at 42 °C. Smell the plate from a distance by wafting, never by putting your nose to it.',
+    read:'Blue-green pyocyanin spreading into the agar, with a grape or sweet corn-tortilla odour and growth at 42 °C, is <i>P. aeruginosa</i>. Pyocyanin can be confirmed by extraction into chloroform.',
+    trap:'Ten to fifteen per cent of strains make no pigment, particularly the mucoid isolates from cystic fibrosis. Lean on growth at 42 °C and the biochemical panel rather than on colour alone.',
+    options:[
+      {label:'Pigment, grows at 42 °C', see:'Blue-green pigment, grape odour', icon:'pigment', means:'Pseudomonas aeruginosa', next:'r_paeruginosa'},
+      {label:'No pigment', see:'Pale colonies, variable 42 °C growth', icon:'nopigment', means:'Burkholderia or another non-fermenter', next:'r_other_nf'}
+    ]
+  },
+
+  halophilic:{
+    kind:'test', title:'Salt requirement and O/129',
+    q:'Does the isolate need added salt, and is it inhibited by the O/129 disc?',
+    why:'Separates <i>Vibrio</i> from <i>Aeromonas</i> and <i>Plesiomonas</i>. Vibrios came from the sea and still behave that way.',
+    how:'Subculture onto TCBS and onto nutrient agar without added NaCl. Place a 150 µg O/129 (2,4-diamino-6,7-diisopropylpteridine) disc on a lawn. Touch a colony with a loop for the string test with 0.5% sodium deoxycholate.',
+    read:'Growth on TCBS with a yellow or green colony, poor growth without salt, O/129 sensitive and a positive string test point to <i>Vibrio</i>. Good growth without salt and O/129 resistance point to <i>Aeromonas</i>.',
+    trap:'<i>Plesiomonas</i> is O/129 sensitive like <i>Vibrio</i> but does not grow on TCBS and needs no salt. Check growth on nutrient agar before calling a sensitive isolate a vibrio.',
+    options:[
+      {label:'Needs salt, O/129 sensitive', see:'Grows on TCBS, string test positive', icon:'tcbs', means:'Vibrio species', next:'r_vibrio'},
+      {label:'Grows without salt, O/129 resistant', see:'Beta-hemolytic on blood agar', icon:'freshwater', means:'Aeromonas or Plesiomonas', next:'r_aeromonas'}
+    ]
+  },
+
+  lactose:{
+    kind:'test', title:'Lactose fermentation on MacConkey',
+    q:'Are the colonies pink or pale on MacConkey agar?',
+    why:'The classic split of the Enterobacterales. Lactose fermentation acidifies the medium and the neutral red indicator turns the colony pink.',
+    how:'Read the MacConkey plate at 18 to 24 hours in good light, and read it again at 48 hours.',
+    read:'Pink colonies, often with a surrounding haze of precipitated bile, mean lactose was fermented. Colourless or pale colonies mean it was not.',
+    trap:'<i>Citrobacter</i>, <i>Serratia</i> and <i>Shigella sonnei</i> ferment lactose late, after 48 hours, and look pale on day one. Re-read the plate before signing it out.',
+    options:[
+      {label:'Pink', see:'Lactose fermented', icon:'lacpink', means:'E. coli, Klebsiella or Enterobacter', next:'indole'},
+      {label:'Pale', see:'Lactose not fermented', icon:'lacpale', means:'Salmonella, Shigella, Proteus or Pseudomonas', next:'h2s'}
+    ]
+  },
+
+  indole:{
+    kind:'test', title:'Indole test',
+    q:'Does a red ring form when Kovac’s reagent is added?',
+    why:'Separates <i>Escherichia coli</i> from <i>Klebsiella</i> and <i>Enterobacter</i> among the lactose fermenters.',
+    how:'Inoculate tryptophan-rich peptone water, incubate 24 hours at 37 °C, then layer 0.5 mL of Kovac’s reagent down the side of the tube.',
+    read:'A red ring in the alcohol layer within seconds is positive. Tryptophanase splits tryptophan to indole, which the aldehyde in the reagent colours.',
+    trap:'The medium must be rich in tryptophan, or a true indole producer reads negative. <i>Klebsiella oxytoca</i> is indole positive, unlike <i>K. pneumoniae</i>.',
+    options:[
+      {label:'Positive', see:'Red ring on the surface', icon:'indolepos', means:'Escherichia coli', next:'r_ecoli'},
+      {label:'Negative', see:'Yellow layer, no red ring', icon:'indoleneg', means:'Klebsiella or Enterobacter', next:'motility_lf'}
+    ]
+  },
+
+  motility_lf:{
+    kind:'test', title:'Motility',
+    q:'Is the isolate motile?',
+    why:'<i>Klebsiella</i> is the one non-motile member of this group. Everything else here moves.',
+    how:'Stab semi-solid motility medium or a SIM tube and incubate at 37 °C, or look at a hanging-drop preparation from a young broth culture.',
+    read:'Diffuse growth spreading away from the stab line is motile. Growth confined to the stab line is non-motile. <i>Klebsiella</i> also gives large mucoid colonies that draw a thread when touched with a loop.',
+    trap:'Do not call Brownian movement motility in a hanging drop: true motility carries the organism across the field in one direction.',
+    options:[
+      {label:'Non-motile', see:'Growth along the stab only, mucoid colonies', icon:'nonmotile', means:'Klebsiella pneumoniae', next:'r_klebsiella'},
+      {label:'Motile', see:'Diffuse growth away from the stab', icon:'motile', means:'Enterobacter, Serratia or Citrobacter', next:'r_enterobacter'}
+    ]
+  },
+
+  h2s:{
+    kind:'test', title:'Hydrogen sulphide on TSI',
+    q:'Is there blackening in the butt of the TSI slant?',
+    why:'Among the pale, non-lactose colonies this narrows the field to <i>Salmonella</i> and <i>Proteus</i>.',
+    how:'Stab the butt and streak the slant of a triple sugar iron tube. Leave the cap loose and incubate 18 to 24 hours at 37 °C.',
+    read:'Black colour in the butt is positive. Thiosulphate is reduced to hydrogen sulphide, which precipitates with ferric ammonium citrate as ferrous sulphide.',
+    trap:'<i>Salmonella</i> Typhi makes scanty hydrogen sulphide, sometimes only a thin black line along the stab, and gas is absent. <i>Shigella</i> produces neither gas nor hydrogen sulphide at all.',
+    options:[
+      {label:'Positive', see:'Black butt', icon:'h2spos', means:'Salmonella or Proteus', next:'urease'},
+      {label:'Negative', see:'No blackening', icon:'h2sneg', means:'Shigella or another non-lactose fermenter', next:'motility_nlf'}
+    ]
+  },
+
+  urease:{
+    kind:'test', title:'Urease test',
+    q:'Does the urea slant turn pink within a few hours?',
+    why:'<i>Proteus</i> splits urea within minutes to hours. <i>Salmonella</i> does not split it at all.',
+    how:'Streak a Christensen’s urea slant heavily and incubate at 37 °C. Read at 2 hours and again at 24 hours.',
+    read:'Pink to red is positive. Urease releases ammonia, which raises the pH and turns the phenol red indicator.',
+    trap:'Read the early tube. <i>Klebsiella</i> and some others give a weak, late urease at 24 hours, which is not the rapid reaction of <i>Proteus</i>.',
+    options:[
+      {label:'Rapid positive', see:'Pink within 2 to 4 hours, swarming on blood agar', icon:'ureapos', means:'Proteus species', next:'r_proteus'},
+      {label:'Negative', see:'Slant stays yellow-orange', icon:'ureaneg', means:'Salmonella species', next:'r_salmonella'}
+    ]
+  },
+
+  motility_nlf:{
+    kind:'test', title:'Motility at 37 °C',
+    q:'Is the isolate motile at 37 °C?',
+    why:'<i>Shigella</i> is non-motile. Most other non-lactose fermenters move.',
+    how:'Stab semi-solid motility medium and incubate at 37 °C, with a second tube at 25 °C when <i>Yersinia</i> is a possibility.',
+    read:'Diffuse growth away from the stab is motile.',
+    trap:'<i>Yersinia enterocolitica</i> is non-motile at 37 °C and motile at 25 °C, and is urease positive. In a child with right iliac fossa pain and diarrhoea, set up the 25 °C tube and a urea slant before reporting <i>Shigella</i>.',
+    options:[
+      {label:'Non-motile', see:'Growth along the stab only', icon:'nonmotile', means:'Shigella species', next:'r_shigella'},
+      {label:'Motile', see:'Diffuse growth away from the stab', icon:'motile', means:'Other non-lactose fermenter', next:'r_other_nlf'}
+    ]
+  },
+
+  satellitism:{
+    kind:'test', title:'Satellitism and growth factors',
+    q:'Does the isolate grow only beside a <i>Staphylococcus aureus</i> streak?',
+    why:'Picks out <i>Haemophilus</i>, which cannot make haemin (X factor) or NAD (V factor) for itself.',
+    how:'Spread a lawn on blood agar or nutrient agar and cross-streak <i>S. aureus</i> through it. Or place X, V and XV discs or strips on a plain agar lawn. Incubate in 5% CO₂.',
+    read:'Tiny dewdrop colonies only within a few millimetres of the staph streak, or only around the XV disc, is satellitism.',
+    trap:'Blood agar contains X factor but no free V factor, which is why <i>H. influenzae</i> grows there only as satellites. Chocolate agar releases both and gives growth across the plate, so satellitism cannot be read on chocolate.',
+    options:[
+      {label:'Satellitism', see:'Dewdrop colonies beside the streak', alt:'needs X and V factors', icon:'satellite', means:'Haemophilus influenzae', next:'r_haemophilus'},
+      {label:'No satellitism', see:'No growth factor dependence', icon:'nosatellite', means:'Another fastidious gram-negative rod', next:'special'}
+    ]
+  },
+
+  special:{
+    kind:'test', title:'Special medium and atmosphere',
+    q:'Which medium or atmosphere does the isolate need?',
+    why:'The remaining fastidious gram-negative rods are each defined by one requirement. The clinical history tells you which to set up.',
+    how:'Guided by the history, set up buffered charcoal yeast extract with and without L-cysteine, a urea slant with a CO₂ jar, Regan-Lowe or Bordet-Gengou charcoal medium, and a plate at 42 °C in a microaerophilic atmosphere.',
+    read:'Whichever grows gives the identification, confirmed by the biochemical features listed on the organism page.',
+    trap:'Do not set up all four blindly. Pneumonia with hyponatraemia points to <i>Legionella</i>; undulant fever with animal or raw-milk contact to <i>Brucella</i>; a whooping cough to <i>Bordetella</i>; bloody diarrhoea to <i>Campylobacter</i>. Tell the laboratory before working up a suspected <i>Brucella</i>: it is a well-recognised cause of laboratory-acquired infection and belongs in a safety cabinet.',
+    options:[
+      {label:'BCYE with cysteine', see:'No growth on blood agar, grows only with L-cysteine', icon:'bcye', means:'Legionella pneumophila', next:'r_legionella'},
+      {label:'CO₂ and rapid urease', see:'Slow growing, needs 5 to 10% CO₂', icon:'co2', means:'Brucella species', next:'r_brucella'},
+      {label:'Charcoal medium', see:'Grows on Regan-Lowe from a per-nasal swab', icon:'charcoal', means:'Bordetella pertussis', next:'r_bordetella'},
+      {label:'42 °C, microaerophilic', see:'Curved or seagull-shaped rods, darting motility', icon:'curved', means:'Campylobacter jejuni', next:'r_campylobacter'}
+    ]
+  },
+
+  r_ecoli:{
+    kind:'result', name:'<i>Escherichia coli</i>', short:'E. coli', group:'Oxidase negative, lactose fermenting, indole positive',
+    summary:'The commonest gram-negative isolate in any diagnostic laboratory. Pink on MacConkey and indole positive is enough to name it.',
+    support:['Flat pink colonies on MacConkey, often with a bile precipitate halo','Green metallic sheen on EMB agar','IMViC pattern + + − −: indole and methyl red positive, Voges-Proskauer and citrate negative','Motile, gas from glucose','Most strains are beta-hemolytic only if uropathogenic'],
+    lab:['ESBL screen with cefotaxime and ceftazidime, confirmed by the clavulanate combination disc','Carbapenemase testing if carbapenem resistant, by mCIM or a molecular method','Urine culture: interpret against colony count and pyuria','Sorbitol-MacConkey for O157:H7 in bloody diarrhoea, where colonies stay colourless'],
+    clinic:['The commonest cause of urinary tract infection','Neonatal meningitis, usually the K1 capsular type','Traveller’s diarrhoea (enterotoxigenic), dysentery-like illness (enteroinvasive)','Enterohaemorrhagic O157:H7: bloody diarrhoea and haemolytic uraemic syndrome, where antibiotics worsen the outcome','Intra-abdominal sepsis and cholangitis, usually with anaerobes'],
+    pearl:'IMViC + + − − for <i>E. coli</i>, − − + + for <i>Klebsiella</i>. Learn the pair together and both are fixed.'
+  },
+  r_klebsiella:{
+    kind:'result', name:'<i>Klebsiella pneumoniae</i>', short:'K. pneumoniae', group:'Lactose fermenting, indole negative, non-motile',
+    summary:'Large mucoid pink colonies that will not move. The only non-motile lactose fermenter you meet routinely.',
+    support:['Large, domed, mucoid pink colonies that string when touched with a loop','Non-motile: no flagella at all','IMViC pattern − − + +: Voges-Proskauer and citrate positive','Urease weakly positive at 24 hours','Prominent polysaccharide capsule'],
+    lab:['ESBL and carbapenemase testing: KPC, NDM and OXA-48 are all established in Indian hospitals','Colistin by broth microdilution only, never by disc or gradient strip','A hypermucoviscous isolate with a positive string test suggests the hypervirulent clone'],
+    clinic:['Lobar pneumonia with thick currant-jelly sputum and upper-lobe cavitation in people with alcohol dependence or diabetes','Hospital-acquired pneumonia, urinary and line infection','Hypervirulent strains: pyogenic liver abscess with metastatic endophthalmitis and meningitis','<i>K. granulomatis</i> causes donovanosis, and <i>K. rhinoscleromatis</i> rhinoscleroma'],
+    pearl:'Mucoid and motionless. Among the lactose fermenters, only <i>Klebsiella</i> sits still.'
+  },
+  r_enterobacter:{
+    kind:'result', name:'<i>Enterobacter</i>, <i>Serratia</i> and <i>Citrobacter</i>', short:'Enterobacter group', group:'Lactose fermenting, indole negative, motile',
+    summary:'The motile, indole-negative lactose fermenters. Separating them needs the full panel, but as a group they behave alike on the ward.',
+    support:['<i>Enterobacter</i>: motile, Voges-Proskauer positive, ornithine decarboxylase positive','<i>Serratia</i>: DNase and gelatinase positive, often late or non-lactose, some strains make red prodigiosin pigment','<i>Citrobacter</i>: citrate positive, hydrogen sulphide variable, lactose often late','All are motile, which is what separates them from <i>Klebsiella</i>'],
+    lab:['These are the AmpC organisms. A third-generation cephalosporin may test susceptible and then fail as resistance is de-repressed on treatment','Prefer cefepime or a carbapenem for serious infection','Carbapenemase testing where carbapenem resistance appears'],
+    clinic:['Hospital-acquired pneumonia, bacteraemia and surgical site infection','Intravascular line and device infection','<i>Serratia</i> outbreaks in neonatal units and from contaminated infusions','Urinary infection in catheterised patients'],
+    pearl:'The AmpC group: susceptible to ceftriaxone on day one, resistant by day five.'
+  },
+  r_proteus:{
+    kind:'result', name:'<i>Proteus</i> species', short:'Proteus', group:'Non-lactose, H₂S positive, rapid urease',
+    summary:'Swarms across blood agar in waves and splits urea within hours. No other enteric organism does both.',
+    support:['Swarming growth in concentric waves over blood agar, with a burnt-chocolate or fishy smell','Pale non-lactose colonies on MacConkey, which does not permit swarming','Rapid urease, hydrogen sulphide on TSI, phenylalanine deaminase positive','<i>P. mirabilis</i> is indole negative; <i>P. vulgaris</i> is indole positive'],
+    lab:['Use MacConkey or CLED for urine counts, because swarming makes colony counting impossible on blood agar','<i>P. mirabilis</i> is usually ampicillin susceptible; <i>P. vulgaris</i> is not','Never report tetracycline or nitrofurantoin as useful: resistance is intrinsic','Urease raises urine pH above 8, so look for struvite calculi'],
+    clinic:['Catheter-associated urinary infection with alkaline urine and staghorn calculi','Wound infection, bacteraemia and intra-abdominal sepsis','Weil-Felix reaction uses <i>Proteus</i> OX antigens to detect rickettsial antibodies, an old test with poor specificity'],
+    pearl:'Swarming plus rapid urease means <i>Proteus</i>, and alkaline urine means stones are forming.'
+  },
+  r_salmonella:{
+    kind:'result', name:'<i>Salmonella</i> species', short:'Salmonella', group:'Non-lactose, H₂S positive, urease negative, motile',
+    summary:'Pale colonies that blacken a TSI butt and leave urea alone. Serotyping completes the identification.',
+    support:['Black-centred colonies on XLD and Hektoen; pale on DCA and MacConkey','Hydrogen sulphide positive, urease negative, motile','Citrate positive except <i>S.</i> Typhi, which is citrate negative with scanty H₂S and no gas','Agglutination with O and H antisera for serotyping','Enrichment in selenite F broth raises the yield from stool'],
+    lab:['Blood culture has the highest yield in the first week of enteric fever, stool and urine later','The Widal test is weak evidence: paired sera at best, and it cannot diagnose an acute case alone','Screen fluoroquinolone susceptibility with pefloxacin, not ciprofloxacin alone, because nalidixic-acid-resistant strains fail treatment while testing susceptible','Notify public health for typhoid'],
+    clinic:['Enteric fever from <i>S.</i> Typhi and Paratyphi: step-ladder fever, relative bradycardia, rose spots, leucopenia','Gastroenteritis from <i>S.</i> Typhimurium and Enteritidis, usually self-limiting, where antibiotics prolong carriage','Osteomyelitis in sickle cell disease','Chronic gallbladder carriage, the classic example being Typhoid Mary'],
+    pearl:'Hydrogen sulphide positive and urease negative is <i>Salmonella</i>. Both positive is <i>Proteus</i>.'
+  },
+  r_shigella:{
+    kind:'result', name:'<i>Shigella</i> species', short:'Shigella', group:'Non-lactose, H₂S negative, non-motile',
+    summary:'Defined by what it does not do: no lactose, no gas, no hydrogen sulphide, no movement.',
+    support:['Pale non-lactose colonies, no blackening, no gas','Non-motile and urease negative','<i>S. sonnei</i> ferments lactose late and is ONPG positive','Four serogroups: A <i>S. dysenteriae</i>, B <i>S. flexneri</i>, C <i>S. boydii</i>, D <i>S. sonnei</i>'],
+    lab:['Stool on XLD or DCA with selenite F enrichment, plated promptly or sent in Cary-Blair','Confirm with polyvalent and monovalent antisera','Very low infectious dose, around 10 to 100 organisms: handle plates carefully and warn the laboratory'],
+    clinic:['Bacillary dysentery: scanty stools with blood and mucus, tenesmus, fever, cramping','<i>S. dysenteriae</i> type 1 makes Shiga toxin and causes the most severe disease with haemolytic uraemic syndrome','Seizures in young children','Reactive arthritis after <i>S. flexneri</i>'],
+    pearl:'No gas, no H₂S, no motility. <i>Yersinia enterocolitica</i> is also non-motile at 37 °C, but it is urease positive and motile at 25 °C.'
+  },
+  r_other_nlf:{
+    kind:'result', name:'Other non-lactose fermenters', short:'Other non-lactose', group:'Non-lactose, H₂S negative, motile',
+    summary:'Where identification by eye ends. The likely organisms are <i>S.</i> Paratyphi A, <i>Morganella</i>, <i>Providencia</i> and <i>Edwardsiella</i>; put up the full panel.',
+    support:['<i>S.</i> Paratyphi A: little or no hydrogen sulphide, citrate negative, gas from glucose','<i>Morganella</i> and <i>Providencia</i>: urease and phenylalanine deaminase positive, but they do not swarm like <i>Proteus</i>','<i>Edwardsiella tarda</i>: indole positive with hydrogen sulphide, resembles <i>E. coli</i> biochemically','<i>Serratia</i> and <i>Citrobacter</i> also land here when lactose is late'],
+    lab:['Run the full biochemical panel, an automated identification system or MALDI-TOF','Salmonella antisera for a suspected Paratyphi A','<i>Morganella</i> and <i>Providencia</i> carry inducible AmpC and are intrinsically colistin resistant'],
+    clinic:['Paratyphoid fever, usually milder than typhoid','Catheter-associated urinary infection and hospital-acquired bacteraemia from <i>Morganella</i> and <i>Providencia</i>','<i>Edwardsiella</i> from fresh-water and fish exposure'],
+    pearl:'When the three screening tests all come back negative, stop guessing and set up the panel.'
+  },
+  r_paeruginosa:{
+    kind:'result', name:'<i>Pseudomonas aeruginosa</i>', short:'P. aeruginosa', group:'Oxidase positive, non-fermenter, pigmented',
+    summary:'Oxidase positive, grows at 42 °C and floods the agar with blue-green pigment. The only organism that makes pyocyanin.',
+    support:['Blue-green pyocyanin with yellow-green fluorescent pyoverdin, diffusing into the agar','Sweet grape or corn-tortilla odour; metallic sheen on the colony surface','Grows at 42 °C; obligate aerobe; motile by a single polar flagellum','Arginine dihydrolase and citrate positive, oxidase positive within seconds','Mucoid alginate-producing variants in cystic fibrosis'],
+    lab:['Use an antipseudomonal panel: piperacillin-tazobactam, ceftazidime, cefepime, meropenem, amikacin, ciprofloxacin, and colistin by broth microdilution','Ertapenem never works: resistance is intrinsic','Resistance can emerge during treatment, so repeat testing on persistent isolates'],
+    clinic:['Ventilator-associated pneumonia and ICU bacteraemia','Burns and wound infection with blue-green pus','Otitis externa, and malignant otitis externa in older diabetics','Ecthyma gangrenosum in neutropenia','Chronic airway infection in cystic fibrosis and bronchiectasis','Keratitis in contact lens wearers, which can perforate within 48 hours'],
+    pearl:'Growth at 42 °C plus pyocyanin settles it. No other species makes that pigment.'
+  },
+  r_other_nf:{
+    kind:'result', name:'<i>Burkholderia</i> and other non-fermenters', short:'Burkholderia group', group:'Oxidase positive, non-fermenting, non-pigmented',
+    summary:'Mostly <i>Burkholderia</i>. In this part of the world the one to exclude first is <i>B. pseudomallei</i>.',
+    support:['<i>B. pseudomallei</i>: bipolar safety-pin staining, dry wrinkled colonies after 48 to 72 hours, earthy smell, growth on Ashdown medium with gentamicin','<i>B. cepacia</i>: grows on cepacia-selective agar, lysine decarboxylase positive, oxidase weak and slow','Other fluorescent and non-fluorescent pseudomonads','Non-fermenter on O/F, oxidase positive'],
+    lab:['Suspected <i>B. pseudomallei</i> is a hazard group 3 organism: stop open bench work, tell the laboratory and move to a safety cabinet','It is intrinsically resistant to aminoglycosides and colistin, which is itself a clue when a non-fermenter tests gentamicin resistant and co-amoxiclav susceptible','Treat with ceftazidime or meropenem, then an eradication phase with co-trimoxazole','<i>B. cepacia</i> is intrinsically resistant to colistin and aminoglycosides'],
+    clinic:['Melioidosis: pneumonia, visceral abscesses, septic arthritis and bacteraemia in people with diabetes, often after soil or surface-water exposure in the rains. Endemic across coastal and southern India, Tamil Nadu included','<i>B. cepacia</i> in cystic fibrosis, and from contaminated disinfectants, saline and nebuliser fluid'],
+    pearl:'An oxidase-positive non-fermenter from a diabetic with abscesses after the monsoon is melioidosis until excluded.'
+  },
+  r_oxneg_nf:{
+    kind:'result', name:'<i>Acinetobacter</i> and <i>Stenotrophomonas</i>', short:'Oxidase-neg non-fermenters', group:'Oxidase negative, non-fermenting',
+    summary:'The two hospital survivors. Both resist drying on surfaces, and both appear when broad-spectrum antibiotics have cleared everything else.',
+    support:['<i>Acinetobacter</i>: plump gram-negative coccobacilli that often hold crystal violet and are misread as gram-positive; strictly aerobic, non-motile, catalase positive, oxidase negative; faint purple tinge on MacConkey','<i>Stenotrophomonas maltophilia</i>: oxidase negative, DNase positive, lysine decarboxylase positive, oxidises maltose better than glucose; lavender-green colonies on blood agar with an ammonia smell'],
+    lab:['<i>A. baumannii</i>: carbapenem resistance is common, often OXA-type; test colistin by broth microdilution; sulbactam-containing combinations retain activity against some strains','<i>S. maltophilia</i> is intrinsically carbapenem resistant through two beta-lactamases, so a carbapenem actually selects for it. Co-trimoxazole is the drug of choice, with levofloxacin or minocycline as alternatives','Never report a carbapenem as susceptible for <i>S. maltophilia</i> on an automated result alone'],
+    clinic:['Ventilator-associated pneumonia, line-associated bacteraemia, wound and burn infection','Outbreaks traced to ventilator tubing, suction equipment and hands','<i>S. maltophilia</i> appearing after prolonged carbapenem therapy, especially in neutropenia'],
+    pearl:'A carbapenem-resistant non-fermenter that is oxidase negative: coccobacillary means <i>Acinetobacter</i>, co-trimoxazole susceptible means <i>Stenotrophomonas</i>.'
+  },
+  r_vibrio:{
+    kind:'result', name:'<i>Vibrio</i> species', short:'Vibrio', group:'Oxidase positive, fermentative, halophilic, O/129 sensitive',
+    summary:'Curved rods with darting motility that grow at alkaline pH and on TCBS. <i>V. cholerae</i> gives yellow colonies by fermenting sucrose.',
+    support:['Comma-shaped gram-negative rods; darting or shooting-star motility on hanging drop','Oxidase positive, fermentative, string test positive with 0.5% sodium deoxycholate','Grows in alkaline peptone water at pH 8.6, which is used as an enrichment','TCBS: yellow colonies for <i>V. cholerae</i> (sucrose fermenting), green for <i>V. parahaemolyticus</i>','Sensitive to the O/129 disc'],
+    lab:['Serogroup with O1 antiserum, then Ogawa and Inaba; O139 if O1 negative in an outbreak setting','Stopping the darting motility by adding O1 antiserum on a slide gives a presumptive report in minutes','Send stool in Cary-Blair transport medium; notify public health at once','Treatment is rehydration first; doxycycline shortens shedding'],
+    clinic:['Cholera: painless rice-water stools, massive fluid loss, hypovolaemic shock, muscle cramps','<i>V. parahaemolyticus</i>: gastroenteritis after raw or undercooked seafood','<i>V. vulnificus</i>: fulminant septicaemia with haemorrhagic bullae, in people with cirrhosis or iron overload'],
+    pearl:'Alkaline peptone water enriches it and TCBS reveals it; both exploit a tolerance for alkali that nothing else in the stool shares.'
+  },
+  r_aeromonas:{
+    kind:'result', name:'<i>Aeromonas</i> and <i>Plesiomonas</i>', short:'Aeromonas group', group:'Oxidase positive, fermentative, grows without salt',
+    summary:'Oxidase-positive fermenters of fresh water. <i>Aeromonas</i> is O/129 resistant; <i>Plesiomonas</i> is sensitive but will not grow on TCBS.',
+    support:['<i>Aeromonas</i>: beta-hemolytic on blood agar, O/129 resistant, grows well without added NaCl, string test negative','<i>Plesiomonas shigelloides</i>: O/129 sensitive, no growth on TCBS, indole positive, cross-reacts with <i>Shigella sonnei</i> antisera','Both ferment glucose and are oxidase positive, which is the pair of findings that rules out the Enterobacterales'],
+    lab:['Confirm against <i>Vibrio</i> with growth on salt-free nutrient agar and a negative string test','<i>Aeromonas</i> carries inducible beta-lactamases: avoid ampicillin, use a fluoroquinolone or co-trimoxazole'],
+    clinic:['Gastroenteritis, usually watery and self-limiting','Wound infection and cellulitis after fresh-water exposure, and after medicinal leech therapy','Bacteraemia in cirrhosis and in malignancy'],
+    pearl:'Oxidase-positive fermenter that thrives in fresh water and shrugs off O/129: <i>Aeromonas</i>, not <i>Vibrio</i>.'
+  },
+  r_haemophilus:{
+    kind:'result', name:'<i>Haemophilus influenzae</i>', short:'H. influenzae', group:'Needs X and V factors, satellitism positive',
+    summary:'Tiny coccobacilli that cannot make haemin or NAD and so grow only where another organism supplies them.',
+    support:['Small pleomorphic gram-negative coccobacilli, faintly staining','No growth on blood agar except as satellites; good growth on chocolate agar in 5% CO₂','Requires both X (haemin) and V (NAD) factors; <i>H. parainfluenzae</i> needs V only','Capsulated type b strains are identified by agglutination','Porphyrin test distinguishes X-factor dependence without carry-over error'],
+    lab:['Confirm requirements with X, V and XV strips on a factor-free medium','Test for beta-lactamase: ampicillin resistance is common and is why co-amoxiclav or a third-generation cephalosporin is used empirically','CSF and blood culture for invasive disease'],
+    clinic:['Before the Hib vaccine, the leading cause of meningitis and acute epiglottitis in young children','Non-typable strains: otitis media, sinusitis, conjunctivitis and exacerbations of COPD','<i>H. ducreyi</i> causes chancroid, a painful genital ulcer with tender inguinal buboes'],
+    pearl:'Satellitism needs no reagent. The staph streak lyses red cells and hands over the V factor that blood agar locks away.'
+  },
+  r_legionella:{
+    kind:'result', name:'<i>Legionella pneumophila</i>', short:'L. pneumophila', group:'Grows only on BCYE with L-cysteine',
+    summary:'Will not grow on blood or MacConkey agar at all. Cysteine dependence is the whole identification.',
+    support:['Faint, thin gram-negative rods that stain poorly; better seen with silver impregnation or direct fluorescent antibody','Grows on buffered charcoal yeast extract with L-cysteine and iron, and not on BCYE without cysteine','Slow: 3 to 5 days, giving ground-glass colonies','Catalase positive, oxidase weak, does not ferment'],
+    lab:['Urinary antigen is the practical test but detects serogroup 1 only','Culture lower respiratory samples on BCYE with selective supplements','PCR on respiratory samples where available','Notify public health and look for the environmental water source'],
+    clinic:['Legionnaires’ disease: pneumonia with high fever, confusion, diarrhoea, hyponatraemia and raised transaminases, out of proportion to the chest signs','Acquired from cooling towers, air conditioning, spa pools and hospital water systems, not person to person','Pontiac fever: a self-limiting flu-like illness','Macrolide or fluoroquinolone; beta-lactams do not work because the organism is intracellular'],
+    pearl:'Pneumonia with hyponatraemia and diarrhoea, and a blank routine culture, is the clue to ask the laboratory for BCYE.'
+  },
+  r_brucella:{
+    kind:'result', name:'<i>Brucella</i> species', short:'Brucella', group:'CO₂ dependent, rapid urease, slow growing',
+    summary:'Tiny intracellular coccobacilli that grow slowly and need carbon dioxide. Warn the laboratory before any further work.',
+    support:['Very small gram-negative coccobacilli, described as fine sand on the smear','Slow growing: hold blood cultures and subcultures well beyond the usual period','Needs 5 to 10% CO₂, particularly <i>B. abortus</i>','Rapid urease: <i>B. suis</i> within minutes, <i>B. melitensis</i> within hours','Oxidase and catalase positive, non-motile, no capsule'],
+    lab:['A leading cause of laboratory-acquired infection: handle only in a biological safety cabinet, never sniff the plate, and alert colleagues at once','Standard tube agglutination test, with the 2-mercaptoethanol test to identify IgG and so active or chronic infection','Watch for the prozone effect: dilute the serum further before calling the agglutination negative','Treat with doxycycline plus rifampicin, or doxycycline plus streptomycin'],
+    clinic:['Undulant fever with drenching sweats, malaise and weight loss','Sacroiliitis and spondylitis, hepatosplenomegaly, orchitis','From unpasteurised milk and soft cheese, and from occupational animal contact: farmers, abattoir workers, veterinarians','Relapses are common when treatment is short or single-drug'],
+    pearl:'A slow-growing, CO₂-dependent coccobacillus with rapid urease. Tell the laboratory before you subculture it, not after.'
+  },
+  r_bordetella:{
+    kind:'result', name:'<i>Bordetella pertussis</i>', short:'B. pertussis', group:'Grows only on charcoal or Bordet-Gengou medium',
+    summary:'Will not grow on blood or MacConkey. The specimen and the medium decide whether you ever see it.',
+    support:['Minute gram-negative coccobacilli','Bordet-Gengou potato-glycerol-blood agar or Regan-Lowe charcoal agar with cephalexin','Mercury-drop or bisected-pearl colonies after 3 to 7 days','Oxidase positive, urease negative, non-motile, catalase positive'],
+    lab:['Take a per-nasal swab on calcium alginate or Dacron, never cotton, which inhibits growth; a throat swab will not do','PCR on the nasopharyngeal specimen is the test of choice','Culture yield falls sharply after 2 weeks of cough and after antibiotics','Macrolide treatment and prophylaxis for household contacts'],
+    clinic:['Whooping cough in three stages: catarrhal, which is the infectious one, then paroxysmal with the inspiratory whoop and post-tussive vomiting, then convalescent','Marked absolute lymphocytosis','Infants under 6 months may present with apnoea rather than a whoop, and are the ones who die','Protection follows the acellular vaccine but wanes, hence adolescent and maternal boosters'],
+    pearl:'The specimen decides the result. A throat swab in cotton will never grow it, whatever the clinical picture.'
+  },
+  r_campylobacter:{
+    kind:'result', name:'<i>Campylobacter jejuni</i>', short:'C. jejuni', group:'42 °C, microaerophilic, curved rods',
+    summary:'Curved or seagull-shaped rods that need low oxygen and a high temperature. Ordinary aerobic culture misses them entirely.',
+    support:['Curved, S-shaped or seagull-wing gram-negative rods, best seen on a carbol fuchsin counterstain','Darting motility by a single polar flagellum','Grows at 42 °C in a microaerophilic atmosphere, around 5% oxygen and 10% carbon dioxide','Oxidase and catalase positive; hippurate hydrolysis positive distinguishes <i>C. jejuni</i> from <i>C. coli</i>','Skirrow or Campy-BAP selective medium, or a membrane filter technique'],
+    lab:['Set up the microaerophilic jar deliberately: this organism is not found by routine stool culture','Erythromycin or azithromycin is the treatment where one is needed; fluoroquinolone resistance is now widespread','Most cases are self-limiting and need rehydration only'],
+    clinic:['One of the commonest bacterial causes of gastroenteritis worldwide, from undercooked poultry and unpasteurised milk','Bloody, inflammatory diarrhoea with fever and severe periumbilical pain that mimics appendicitis','Antecedent infection in Guillain-Barré syndrome, especially serotype O:19, through molecular mimicry of gangliosides','Reactive arthritis'],
+    pearl:'42 °C and low oxygen. If the jar is not set up, the diagnosis is never made.'
+  }
+};
+/*END DATA*/
+
+const START = 'macconkey';
+let path = [];   // [{node, opt}]
+
+/* Small specimen drawings for each reading */
+const L='var(--ico-line)', A='var(--accent)';
+const MAC='#cda4b2', PINK='#b01b55', PALE='#f0e8e0', AGAR='#a32d31', TAN='#d8c79a';
+const svg = s => `<svg viewBox="0 0 48 48" width="46" height="46" aria-hidden="true">${s}</svg>`;
+const plate = f => `<circle cx="24" cy="24" r="20" fill="${f}" stroke="${L}" stroke-width="1.5"/>`;
+const dots = (f,pts) => pts.map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="${p[2]||2.6}" fill="${f}" stroke="#7d5d66" stroke-width=".7"/>`).join('');
+const tube = fill => `<path d="M17 7v27a7 7 0 0 0 14 0V7" fill="none" stroke="${L}" stroke-width="1.5"/><path d="M14 7h20" stroke="${L}" stroke-width="1.5" stroke-linecap="round"/>${fill}`;
+const tsi = (slant,butt) => tube(`<path d="M17.8 21L30.2 12v10H17.8z" fill="${slant}"/><path d="M17.8 22h12.4v12a6.2 6.2 0 0 1-12.4 0z" fill="${butt}"/>`);
+const slantTube = c => tube(`<path d="M17.8 20L30.2 11v23a6.2 6.2 0 0 1-12.4 0z" fill="${c}"/>`);
+const paper = blot => `<rect x="9" y="9" width="30" height="30" rx="3" fill="#fdfdfb" stroke="${L}" stroke-width="1.5"/>${blot}`;
+const smallTube = (x,fill,cap) => `<path d="M${x-5} 14v16a5 5 0 0 0 10 0V14" fill="none" stroke="${L}" stroke-width="1.4"/><path d="M${x-7} 14h14" stroke="${L}" stroke-width="1.4" stroke-linecap="round"/><path d="M${x-3.8} 19h7.6v11a3.8 3.8 0 0 1-7.6 0z" fill="${fill}"/>${cap?`<rect x="${x-3.8}" y="16.5" width="7.6" height="2.6" fill="#9b8a63"/>`:''}`;
+const stab = extra => tube(`<path d="M17.8 14h12.4v20a6.2 6.2 0 0 1-12.4 0z" fill="#efe6d4"/>${extra}`);
+const streak = `<path d="M31 8v32" stroke="${PALE}" stroke-width="3.4" stroke-linecap="round"/>`;
+
+const ICONS = {
+  macgrow: svg(plate(MAC) + dots(PALE,[[17,17],[27,15],[20,27],[30,26],[24,34,2.2]])),
+  macbare: svg(plate(MAC)),
+  oxpos: svg(paper(`<circle cx="24" cy="24" r="9" fill="#4a2a8a"/>`)),
+  oxneg: svg(paper(`<circle cx="24" cy="24" r="9" fill="#ece7dd"/>`)),
+  tsiferm: svg(tsi('#c4433f','#e8c93f')),
+  tsinonferm: svg(tsi('#c4433f','#c4433f')),
+  offerm: svg(smallTube(14,'#e8c93f',false) + smallTube(34,'#e8c93f',true)),
+  ofox: svg(smallTube(14,'#e8c93f',false) + smallTube(34,'#3f7f6a',true)),
+  pigment: svg(plate('#1f7d74') + dots('#8fe0d2',[[18,18],[29,20],[23,30]])),
+  nopigment: svg(plate(TAN) + dots(PALE,[[18,18],[29,20],[23,30]])),
+  lacpink: svg(plate(MAC) + dots(PINK,[[18,18,3.4],[29,20,3.4],[22,30,3.4],[31,31,2.6]])),
+  lacpale: svg(plate(MAC) + dots(PALE,[[18,18,3.4],[29,20,3.4],[22,30,3.4],[31,31,2.6]])),
+  indolepos: svg(tube(`<path d="M17.8 18h12.4v16a6.2 6.2 0 0 1-12.4 0z" fill="#d8cBa8"/><rect x="17.8" y="12" width="12.4" height="6" fill="#c42b3a"/>`)),
+  indoleneg: svg(tube(`<path d="M17.8 18h12.4v16a6.2 6.2 0 0 1-12.4 0z" fill="#d8cba8"/><rect x="17.8" y="12" width="12.4" height="6" fill="#e3d49a"/>`)),
+  motile: svg(stab(`<ellipse cx="24" cy="25" rx="6" ry="9" fill="${A}" opacity=".3"/><path d="M24 14v16" stroke="${A}" stroke-width="1.6" stroke-linecap="round"/>`)),
+  nonmotile: svg(stab(`<path d="M24 14v16" stroke="${A}" stroke-width="2.2" stroke-linecap="round"/>`)),
+  h2spos: svg(tsi('#c4433f','#17131c')),
+  h2sneg: svg(tsi('#c4433f','#e8c93f')),
+  ureapos: svg(slantTube('#d6336c')),
+  ureaneg: svg(slantTube('#e0a93f')),
+  satellite: svg(plate(AGAR) + streak + dots(PALE,[[26,13,1.5],[26,21,1.5],[26,29,1.5],[26,36,1.5],[22,17,1],[22,31,1]])),
+  nosatellite: svg(plate(AGAR) + streak),
+  bcye: svg(plate('#5d5a55') + dots('#cfd4cd',[[19,19],[29,22],[23,31]])),
+  co2: svg(`<rect x="10" y="12" width="28" height="27" rx="4" fill="none" stroke="${L}" stroke-width="1.6"/><path d="M14 12V9h20v3" fill="none" stroke="${L}" stroke-width="1.6"/>` + smallTube(24,'#d6336c',false)),
+  charcoal: svg(plate('#3a3338') + dots('#c9c2c6',[[19,19],[29,22],[23,31]])),
+  curved: svg(plate(TAN) + [[16,16],[27,19],[20,30]].map(p=>`<path d="M${p[0]} ${p[1]}q5 2 7 8" fill="none" stroke="${A}" stroke-width="2" stroke-linecap="round"/>`).join('')),
+  tcbs: svg(plate('#2f7d52') + dots('#f2d644',[[18,18,3.4],[28,21,3.4],[22,31,3.4]])),
+  freshwater: svg(plate(AGAR) + `<circle cx="24" cy="24" r="10" fill="${TAN}" opacity=".55"/>` + dots(PALE,[[20,20],[29,24],[23,31]]))
+};
+
+const $ = id => document.getElementById(id);
+const strip = s => s.replace(/<[^>]+>/g,'');
+const currentId = () => path.length ? NODES[path[path.length-1].node].options[path[path.length-1].opt].next : START;
+const chosen = p => NODES[p.node].options[p.opt];
+
+function renderStage(){
+  const id = currentId(), n = NODES[id];
+  const last = path.length ? chosen(path[path.length-1]) : null;
+  let h;
+  if(n.kind === 'test'){
+    h = `<article class="card rise">
+      <div class="card-head">
+        <span class="stepno">Step ${path.length+1}</span>
+        ${last ? `<span class="chip">Working group: <b>${last.means}</b></span>` : `<span class="chip">Starting point: <b>gram-negative bacilli</b></span>`}
+      </div>
+      <h2 id="stage-h" tabindex="-1">${n.title}</h2>
+      <p class="q">${n.q}</p>
+      <div class="opts">${n.options.map((o,i)=>`
+        <button class="opt" type="button" data-opt="${i}">
+          <span class="ico">${ICONS[o.icon]}</span>
+          <span class="opt-text"><strong>${o.label}</strong><span>${o.see}</span>${o.alt?`<span class="alt">${o.alt}</span>`:''}</span>
+        </button>`).join('')}
+      </div>
+      <dl class="facts">
+        <div><dt>Why this test</dt><dd>${n.why}</dd></div>
+        <div><dt>How to do it</dt><dd>${n.how}</dd></div>
+        <div><dt>How to read it</dt><dd>${n.read}</dd></div>
+        ${n.alt?`<div><dt>Alternative test</dt><dd>${n.alt}</dd></div>`:''}
+      </dl>
+      <p class="trap"><strong>Watch out</strong>${n.trap}</p>
+      ${path.length?`<button class="linkbtn" type="button" data-back>← Back one step</button>`:''}
+    </article>`;
+  } else {
+    const list = a => `<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
+    h = `<article class="card result rise">
+      <div class="card-head"><span class="stepno">Identified</span><span class="chip">${n.group}</span></div>
+      <h2 id="stage-h" tabindex="-1">${n.name}</h2>
+      <p class="q">${n.summary}</p>
+      <div class="sec"><h3>How you got here</h3>
+        <ol class="recap"><li><b>Gram stain:</b> gram-negative bacilli</li>${path.map(p=>{const o=chosen(p);return `<li><b>${NODES[p.node].title}:</b> ${o.label} <span>(${o.see.charAt(0).toLowerCase()+o.see.slice(1)}${o.alt?', '+o.alt:''})</span></li>`}).join('')}</ol>
+      </div>
+      <div class="cols">
+        <div class="sec"><h3>Findings that support it</h3>${list(n.support)}</div>
+        <div class="sec"><h3>Next in the lab</h3>${list(n.lab)}</div>
+        <div class="sec"><h3>Clinical links</h3>${list(n.clinic)}</div>
+      </div>
+      <p class="pearl"><strong>Remember</strong>${n.pearl}</p>
+      <div class="actions">
+        <button class="btn primary" type="button" data-restart>Identify another isolate</button>
+        <button class="btn" type="button" data-copy>Copy pathway</button>
+        <button class="btn" type="button" data-back>Back one step</button>
+      </div>
+      <p class="copymsg" id="copymsg" role="status"></p>
+    </article>`;
+  }
+  $('stage').innerHTML = h;
+}
+
+function renderTrail(){
+  const id = currentId(), n = NODES[id];
+  let h = `<li><span class="t">Gram stain</span><span class="r">Gram-negative bacilli</span></li>`;
+  h += path.map((p,i)=>{const o=chosen(p);
+    return `<li><button type="button" data-goto="${i}" title="Return to this step"><span class="t">${NODES[p.node].title}</span><span class="r">${o.label}</span><span class="m">${o.means}</span></button></li>`}).join('');
+  h += n.kind==='test'
+    ? `<li class="now"><span class="t">Now testing</span><span class="r">${n.title}</span></li>`
+    : `<li><span class="t">Identified</span><span class="r">${n.name}</span></li>`;
+  $('trail').innerHTML = h;
+}
+
+function tree(id, trail, on){
+  const n = NODES[id];
+  const here = on && trail.length === path.length;
+  const key = trail.map(p=>p.node+'.'+p.opt).join('|');
+  let h = `<button type="button" class="tn ${n.kind}${on?' on':''}${here?' here':''}" data-jump="${key}"${here?' aria-current="step"':''}>${n.kind==='result'?n.short:n.title}</button>`;
+  if(n.kind === 'test'){
+    h += '<ul>' + n.options.map((o,i)=>{
+      const childOn = on && path.length > trail.length && path[trail.length].node === id && path[trail.length].opt === i;
+      return `<li class="${childOn?'on':''}"><span class="edge">${o.label}</span>${tree(o.next, trail.concat({node:id,opt:i}), childOn)}</li>`;
+    }).join('') + '</ul>';
+  }
+  return h;
+}
+function renderMap(){ $('map').innerHTML = `<li class="on">${tree(START, [], true)}</li>`; }
+
+function render(focus){
+  renderStage(); renderTrail(); renderMap();
+  if(focus){
+    const st = $('stage'), top = st.getBoundingClientRect().top;
+    if(top < 0 || top > window.innerHeight * 0.6){
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      st.scrollIntoView({block:'start', behavior: reduce ? 'auto' : 'smooth'});
+    }
+    const hd = $('stage-h'); if(hd) hd.focus({preventScroll:true});
+  }
+}
+
+function summaryText(){
+  const n = NODES[currentId()];
+  const lines = ['Gram-negative bacilli identification','', '1. Gram stain: gram-negative bacilli'];
+  path.forEach((p,i)=>{const o=chosen(p); lines.push(`${i+2}. ${strip(NODES[p.node].title)}: ${o.label} (${o.see}${o.alt?', '+o.alt:''})`)});
+  lines.push('', 'Identification: ' + strip(n.name), strip(n.group), '', 'Next in the lab:');
+  n.lab.forEach(x=>lines.push('- ' + strip(x)));
+  return lines.join('\n');
+}
+function copySummary(){
+  const text = summaryText(), msg = $('copymsg');
+  const fallback = () => {
+    msg.innerHTML = 'Copy was blocked here. Select the text below and copy it yourself.<textarea class="copybox" id="copybox" readonly></textarea>';
+    const box = $('copybox'); box.value = text; box.focus(); box.select();
+  };
+  try{
+    navigator.clipboard.writeText(text).then(()=>{ msg.textContent = 'Pathway copied.'; }, fallback);
+  }catch(e){ fallback(); }
+}
+
+document.addEventListener('click', e => {
+  const t = e.target.closest('button'); if(!t) return;
+  if(t.dataset.opt !== undefined){ path.push({node: currentId(), opt: +t.dataset.opt}); render(true); }
+  else if(t.dataset.back !== undefined){ path.pop(); render(true); }
+  else if(t.dataset.goto !== undefined){ path = path.slice(0, +t.dataset.goto); render(true); }
+  else if(t.dataset.jump !== undefined){
+    path = t.dataset.jump ? t.dataset.jump.split('|').map(s=>{const a=s.split('.'); return {node:a[0], opt:+a[1]}}) : [];
+    render(true);
+  }
+  else if(t.dataset.copy !== undefined){ copySummary(); }
+  else if(t.id === 'restart' || t.dataset.restart !== undefined){ path = []; render(true); }
+});
+
+render(false);
+</script>
+</body>
+</html>

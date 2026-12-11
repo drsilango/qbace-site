@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gram-Positive Bacilli: Identification Pathway, Comparison Tables and Quiz | QBace</title>
+<meta name="description" content="Free interactive tool for MBBS, NEET PG and INI-CET: name any gram-positive bacillus in four decisions, compare Bacillus, Clostridium, Corynebacterium, Listeria, Nocardia and Actinomyces side by side, and test yourself on 34 high-yield questions.">
+<link rel="canonical" href="https://qbace.co.in/microbiology/gram-positive-bacilli/">
+<link rel="icon" type="image/png" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<meta name="theme-color" content="#006AFF">
+<meta property="og:title" content="Gram-positive bacilli - identification pathway, discriminators and quiz">
+<meta property="og:description" content="Spores, oxygen, branching, catalase and motility. Four decisions name almost every gram-positive bacillus.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://qbace.co.in/microbiology/gram-positive-bacilli/">
+<meta property="og:image" content="https://qbace.co.in/og-image.png">
+<meta property="og:site_name" content="QBace">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"QBace Gram-Positive Bacilli Mastery Tool","url":"https://qbace.co.in/microbiology/gram-positive-bacilli/","applicationCategory":"EducationalApplication","operatingSystem":"Any (web browser)","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"educationalLevel":"MBBS, NEET PG, INI-CET","about":"Medical bacteriology: gram-positive bacilli","inLanguage":"en-IN","publisher":{"@type":"Organization","name":"QBace","url":"https://qbace.co.in/","logo":"https://qbace.co.in/logo.png"}}
+</script>
+<style>
+  :root{
+    --bg:#f6f8fc; --panel:#ffffff; --panel2:#f1f5f9; --line:#d9e1ee;
+    --ink:#14213d; --dim:#4a5872; --accent:#006aff; --accent2:#2e6b3f;
+    --warn:#9a6b00; --pink:#a83a3a; --purple:#6b21a8;
+    --accent-soft:#e8effe;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
+    line-height:1.5;-webkit-text-size-adjust:100%}
+  .wrap{max-width:860px;margin:0 auto;padding:16px 14px 70px}
+  header{text-align:center;padding:10px 0 16px;border-bottom:1px solid var(--line);margin-bottom:14px}
+  .brand{display:inline-flex;align-items:center;gap:9px;font-size:15px;letter-spacing:-.01em;
+    color:var(--ink);font-weight:800;text-decoration:none}
+  .brand img{width:30px;height:30px;border-radius:9px;display:block}
+  .qbcta{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 18px;
+    margin-top:22px;text-align:center}
+  .qbcta p{margin:0 0 12px;font-size:13.5px;color:var(--dim)}
+  .qbcta b{color:var(--ink)}
+  .qbbtns{display:flex;flex-wrap:wrap;gap:9px;justify-content:center}
+  .qbbtns a{background:var(--accent);color:#fff;text-decoration:none;padding:10px 16px;
+    border-radius:10px;font-size:13px;font-weight:600}
+  .qbbtns a:hover{filter:brightness(1.08)}
+  h1{font-size:22px;margin:6px 0 4px;font-weight:700}
+  .sub{font-size:12.5px;color:var(--dim)}
+  nav{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin-bottom:16px;-webkit-overflow-scrolling:touch}
+  nav button{flex:0 0 auto;background:var(--panel);border:1px solid var(--line);color:var(--dim);
+    padding:9px 13px;border-radius:999px;font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+  nav button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+  section{display:none}
+  section.on{display:block}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px;margin-bottom:12px}
+  .card h3{margin:0 0 8px;font-size:15px;color:var(--accent2)}
+  .lead{font-size:13.5px;color:var(--dim);margin:0 0 14px}
+  /* pathway */
+  .step{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+  .q{font-size:16px;font-weight:700;margin-bottom:12px}
+  .opts{display:grid;gap:8px}
+  .opt{text-align:left;background:var(--panel2);border:1px solid var(--line);color:var(--ink);
+    padding:12px 13px;border-radius:11px;font-size:14px;cursor:pointer;font-family:inherit;line-height:1.4}
+  .opt:hover{border-color:var(--accent)}
+  .opt b{color:var(--accent)}
+  .opt small{display:block;color:var(--dim);font-size:11.5px;margin-top:3px}
+  .trail{font-size:11.5px;color:var(--dim);margin-bottom:10px;min-height:16px}
+  .trail span{color:var(--accent2)}
+  .answer{border-left:3px solid var(--accent2);padding-left:12px}
+  .answer .org{font-size:18px;font-weight:700;font-style:italic;color:var(--accent2);margin-bottom:6px}
+  .kv{font-size:13px;margin:5px 0}
+  .kv b{color:var(--accent)}
+  .ghost{background:transparent;border:1px solid var(--line);color:var(--dim);padding:8px 14px;
+    border-radius:9px;font-size:12.5px;cursor:pointer;font-family:inherit;margin-top:12px}
+  /* table */
+  .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+  table{border-collapse:collapse;width:100%;min-width:560px;font-size:12.5px}
+  th,td{border:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+  th{background:var(--panel2);color:var(--accent);font-size:11.5px;position:sticky;top:0}
+  td i{color:var(--accent2);font-style:italic}
+  .pos{color:var(--accent2);font-weight:700}
+  .neg{color:var(--pink);font-weight:700}
+  /* quiz */
+  select{width:100%;background:var(--panel2);color:var(--ink);border:1px solid var(--line);
+    padding:11px;border-radius:10px;font-size:13.5px;font-family:inherit;margin-bottom:14px}
+  .qtext{font-size:16px;font-weight:600;margin-bottom:14px}
+  .btn{background:var(--accent);border:none;color:#fff;padding:11px 20px;border-radius:10px;
+    font-size:14px;font-weight:700;cursor:pointer;font-family:inherit}
+  .btn.alt{background:var(--panel2);color:var(--ink);border:1px solid var(--line)}
+  .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+  .reveal{display:none;margin-top:14px;padding-top:14px;border-top:1px dashed var(--line)}
+  .reveal.on{display:block}
+  .ans{font-size:15px;font-weight:700;color:var(--accent2);margin-bottom:8px}
+  .exp{font-size:13.5px;color:#3c4a5e}
+  .tag{display:inline-block;font-size:10.5px;background:var(--accent-soft);color:#0052cc;
+    border:1px solid #bdd6ff;padding:2px 8px;border-radius:999px;margin-bottom:10px}
+  .count{font-size:11.5px;color:var(--dim)}
+  /* facts */
+  .fact{border-left:2px solid var(--line);padding:4px 0 4px 11px;margin-bottom:11px;font-size:13.5px}
+  .fact b{color:var(--accent)}
+  .fact i{color:var(--accent2)}
+  .pearl{background:#eaf7e8;border:1px solid #c3e3c0;
+    border-radius:10px;padding:11px 13px;font-size:13px;margin-top:10px}
+  .pearl b{color:var(--accent2)}
+  footer{text-align:center;font-size:11.5px;color:var(--dim);margin-top:22px;padding-top:14px;border-top:1px solid var(--line)}
+  .trap{background:#fdf6e3;border:1px solid #e8d9a8;border-radius:10px;
+    padding:11px 13px;font-size:13px;margin-top:10px}
+  .trap b{color:var(--warn)}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="brand" href="/" aria-label="QBace home"><img src="/logo.png" alt="" width="30" height="30"><span>QBace</span></a>
+  <h1>Gram-Positive Bacilli</h1>
+  <div class="sub">Identification pathway · discriminators · high-yield quiz</div>
+</header>
+
+<nav>
+  <button class="on" data-t="path">Pathway</button>
+  <button data-t="table">Compare</button>
+  <button data-t="quiz">Quiz</button>
+  <button data-t="facts">Must-know</button>
+</nav>
+
+<!-- ============ PATHWAY ============ -->
+<section class="on" id="path">
+  <p class="lead">Smear shows <b>gram-positive bacilli</b>. Walk the shortest reliable route to a name — four decisions, no more.</p>
+  <div class="card">
+    <div class="trail" id="trail"></div>
+    <div id="node"></div>
+  </div>
+</section>
+
+<!-- ============ TABLE ============ -->
+<section id="table">
+  <p class="lead">The few tests that actually separate them. Learn the columns, not the paragraphs.</p>
+
+  <div class="card">
+    <h3>Spore-formers</h3>
+    <div class="tscroll">
+    <table>
+      <tr><th>Feature</th><th>B. anthracis</th><th>B. cereus</th><th>C. perfringens</th><th>C. tetani</th></tr>
+      <tr><td>Oxygen</td><td>Aerobe</td><td>Aerobe</td><td>Anaerobe</td><td>Anaerobe</td></tr>
+      <tr><td>Motility</td><td><span class="neg">Non-motile</span></td><td><span class="pos">Motile</span></td><td><span class="neg">Non-motile</span></td><td><span class="pos">Motile (swarming)</span></td></tr>
+      <tr><td>Capsule</td><td><span class="pos">+</span> (polyglutamate)</td><td><span class="neg">–</span></td><td><span class="pos">+</span></td><td><span class="neg">–</span></td></tr>
+      <tr><td>Haemolysis</td><td><span class="neg">Non-haemolytic</span></td><td>β (wide)</td><td><b>Double zone</b></td><td>Narrow β</td></tr>
+      <tr><td>Spore position</td><td>Central, oval</td><td>Central</td><td>Subterminal (rarely seen)</td><td><b>Terminal, spherical — drumstick</b></td></tr>
+      <tr><td>Penicillin</td><td><span class="pos">Sensitive</span></td><td><span class="neg">Resistant</span></td><td>Sensitive</td><td>Sensitive</td></tr>
+      <tr><td>Signature test</td><td>Medusa-head colony; string-of-pearls; McFadyean capsule stain</td><td>Lecithinase +, mannitol –</td><td><b>Nagler reaction</b>; stormy clot in litmus milk</td><td>Swarming film on blood agar</td></tr>
+      <tr><td>Disease</td><td>Anthrax (cutaneous → malignant pustule; woolsorter's)</td><td>Food poisoning (fried rice = emetic; diarrhoeal); keratitis</td><td>Gas gangrene; food poisoning</td><td>Tetanus (toxin blocks glycine/GABA release)</td></tr>
+    </table>
+    </div>
+    <div class="trap"><b>Classic trap:</b> non-motile + non-haemolytic is <i>anthracis</i>; motile + β-haemolytic + penicillin-resistant is <i>cereus</i>. One line separates a bioterror agent from fried rice.</div>
+  </div>
+
+  <div class="card">
+    <h3>Non-sporing, non-branching</h3>
+    <div class="tscroll">
+    <table>
+      <tr><th>Feature</th><th>C. diphtheriae</th><th>L. monocytogenes</th><th>E. rhusiopathiae</th></tr>
+      <tr><td>Catalase</td><td><span class="pos">+</span></td><td><span class="pos">+</span></td><td><span class="neg">–</span></td></tr>
+      <tr><td>Motility</td><td><span class="neg">Non-motile</span></td><td><b>Tumbling at 25°C</b>, none at 37°C</td><td><span class="neg">Non-motile</span></td></tr>
+      <tr><td>Haemolysis</td><td>Non/variable</td><td><b>Narrow β</b></td><td>α or none</td></tr>
+      <tr><td>Morphology</td><td><b>Chinese-letter / cuneiform</b>; metachromatic granules (Babes-Ernst)</td><td>Short rods, <b>palisades / V-L forms</b></td><td>Slender rods, long filaments</td></tr>
+      <tr><td>Media</td><td>Loeffler's serum slope; potassium tellurite (black colonies); Tinsdale</td><td>Cold enrichment 4°C; PALCAM</td><td>Gelatin stab → <b>test-tube brush</b></td></tr>
+      <tr><td>Signature test</td><td><b>Elek test</b> (toxigenicity)</td><td><b>CAMP test +</b>; bile-esculin +</td><td>H₂S in TSI</td></tr>
+      <tr><td>Who gets it</td><td>Unimmunised child — pseudomembrane, bull neck, myocarditis, palatal palsy</td><td>Neonate, pregnant woman, elderly, transplant — meningitis; unpasteurised milk, soft cheese</td><td>Butcher/fish handler — erysipeloid</td></tr>
+      <tr><td>Treatment key</td><td><b>Antitoxin first</b>, then penicillin/erythromycin</td><td><b>Ampicillin ± gentamicin</b> (cephalosporins fail)</td><td>Penicillin</td></tr>
+    </table>
+    </div>
+    <div class="trap"><b>Exam-defining pair:</b> cephalosporins have no action on <i>Listeria</i> — which is exactly why empirical meningitis cover in neonates and the elderly adds ampicillin.</div>
+  </div>
+
+  <div class="card">
+    <h3>Branching filamentous</h3>
+    <div class="tscroll">
+    <table>
+      <tr><th>Feature</th><th>Nocardia</th><th>Actinomyces</th></tr>
+      <tr><td>Oxygen</td><td><span class="pos">Strict aerobe</span></td><td><span class="neg">Anaerobe / microaerophilic</span></td></tr>
+      <tr><td>Modified acid-fast (1% H₂SO₄)</td><td><span class="pos">Partially acid-fast +</span></td><td><span class="neg">–</span></td></tr>
+      <tr><td>Habitat</td><td>Soil — exogenous</td><td>Oral/GI commensal — endogenous</td></tr>
+      <tr><td>Presentation</td><td>Pulmonary + brain abscess in immunocompromised; mycetoma</td><td>Cervicofacial lumpy jaw, sinus tracts; pelvic with IUCD</td></tr>
+      <tr><td>Granules</td><td>Mycetoma grains</td><td><b>Sulphur granules</b></td></tr>
+      <tr><td>Treatment</td><td><b>Cotrimoxazole</b></td><td><b>High-dose penicillin, prolonged</b></td></tr>
+    </table>
+    </div>
+    <div class="pearl"><b>One-line separator:</b> both branch — only <i>Nocardia</i> is partially acid-fast and only <i>Nocardia</i> grows aerobically. Soil + lung + brain = Nocardia; mouth + jaw + sinus tract = Actinomyces.</div>
+  </div>
+</section>
+
+<!-- ============ QUIZ ============ -->
+<section id="quiz">
+  <p class="lead">One high-yield fact per question. Think of the answer, then reveal.</p>
+  <div class="card">
+    <select id="qsel"></select>
+    <div class="tag" id="qtag"></div>
+    <div class="qtext" id="qtext"></div>
+    <div class="row">
+      <button class="btn" id="show">Show answer</button>
+      <button class="btn alt" id="next">Next →</button>
+      <span class="count" id="count"></span>
+    </div>
+    <div class="reveal" id="rev">
+      <div class="ans" id="ans"></div>
+      <div class="exp" id="exp"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FACTS ============ -->
+<section id="facts">
+  <p class="lead">If you remember nothing else, remember these.</p>
+
+  <div class="card">
+    <h3>Spores</h3>
+    <div class="fact"><b>Only two genera of medical importance form spores:</b> <i>Bacillus</i> (aerobic) and <i>Clostridium</i> (anaerobic). Oxygen requirement alone splits them.</div>
+    <div class="fact"><b>Spores are never stained by Gram stain</b> — they appear as unstained gaps. Use Ashby's / malachite green.</div>
+    <div class="fact"><b>Spore shape and position is the single most useful morphological clue:</b> terminal spherical (drumstick) = <i>C. tetani</i>; subterminal oval = <i>C. botulinum</i>, <i>C. perfringens</i>; central = <i>Bacillus</i>.</div>
+    <div class="fact"><b>Spores resist autoclaving at 100°C</b> — this is why 121°C/15 psi/15 min is the standard, and why spores of <i>Geobacillus stearothermophilus</i> are the autoclave biological indicator (<i>B. atrophaeus</i> for ethylene oxide / hot air).</div>
+  </div>
+
+  <div class="card">
+    <h3>Toxins worth knowing cold</h3>
+    <div class="fact"><b>Anthrax toxin:</b> protective antigen (binds, delivers) + oedema factor (adenylate cyclase) + lethal factor (zinc protease on MAPKK). Plasmid pXO1 = toxin, pXO2 = capsule.</div>
+    <div class="fact"><b>Diphtheria toxin:</b> ADP-ribosylates <b>EF-2</b> → stops protein synthesis. Encoded by <b>β-prophage</b> (tox gene) — so only lysogenised strains are toxigenic; iron-poor conditions favour toxin.</div>
+    <div class="fact"><b>Tetanospasmin and botulinum toxin</b> are both zinc metalloproteases cleaving SNARE proteins. Tetanus blocks <b>inhibitory</b> transmitters (glycine, GABA) → rigidity and spasm; botulinum blocks <b>acetylcholine</b> → flaccid paralysis. Same mechanism, opposite clinical picture.</div>
+    <div class="fact"><b>C. perfringens α-toxin = lecithinase (phospholipase C)</b> — the basis of the Nagler reaction and of myonecrosis in gas gangrene. Enterotoxin causes the food poisoning.</div>
+    <div class="fact"><b>C. difficile:</b> toxin A (enterotoxin) and toxin B (cytotoxin, more potent) → pseudomembranous colitis. Treat with oral vancomycin or fidaxomicin; metronidazole is now second line.</div>
+  </div>
+
+  <div class="card">
+    <h3>Stains and media that name the organism</h3>
+    <div class="fact"><b>Albert's / Neisser's / Laddlaw's stain</b> → metachromatic volutin granules of <i>C. diphtheriae</i>.</div>
+    <div class="fact"><b>McFadyean's methylene blue stain</b> → capsule of <i>B. anthracis</i> in blood film.</div>
+    <div class="fact"><b>Potassium tellurite media</b> (Tinsdale, McLeod) → black colonies, selective for <i>C. diphtheriae</i>. <b>Loeffler's serum slope</b> → fastest growth (6–8 h), best for morphology.</div>
+    <div class="fact"><b>Robertson's cooked meat medium</b> → all clostridia; saccharolytic ones turn meat pink, proteolytic ones blacken and stink.</div>
+    <div class="fact"><b>Cold enrichment at 4°C</b> → <i>Listeria</i>; it also grows at refrigerator temperature in food, which is the whole epidemiology.</div>
+  </div>
+
+  <div class="card">
+    <h3>Clinical one-liners</h3>
+    <div class="fact"><b>Painless black eschar with marked oedema, no pus</b> → cutaneous anthrax (malignant pustule).</div>
+    <div class="fact"><b>Rice eaten hours earlier, vomiting within 1–6 h</b> → <i>B. cereus</i> emetic (preformed, heat-stable toxin).</div>
+    <div class="fact"><b>Crepitus, foul discharge, muscle necrosis after dirty wound</b> → gas gangrene; treat surgically — debridement is the mainstay, not antibiotics alone.</div>
+    <div class="fact"><b>Risus sardonicus, trismus, opisthotonus, intact sensorium</b> → tetanus. Diagnosis is clinical; culture is positive in only a minority.</div>
+    <div class="fact"><b>Descending symmetrical paralysis, bulbar first, no fever, pupils fixed</b> → botulism. Infant botulism from honey (ingested spores).</div>
+    <div class="fact"><b>Grey adherent pseudomembrane that bleeds on removal + bull neck</b> → diphtheria. Death is from myocarditis (2nd week) or airway obstruction; palatal and ciliary palsy follow.</div>
+    <div class="fact"><b>Neonatal or late-pregnancy meningitis, or granulomatosis infantiseptica</b> → <i>Listeria</i>.</div>
+    <div class="pearl"><b>Pathway in one line:</b> spores → aerobe or anaerobe. No spores → branching or not. Not branching → catalase and motility. Four questions name almost every gram-positive bacillus you will meet.</div>
+  </div>
+</section>
+
+<div class="qbcta">
+  <p><b>Practise MCQs on QBace.</b> The learning app for MBBS, NEET PG and INI-CET — bootcamps, timed drills and Prof Q for doubts.</p>
+  <div class="qbbtns">
+    <a href="https://play.google.com/store/apps/details?id=com.prod.qbace&amp;hl=en_IN" target="_blank" rel="noopener">Get it on Google Play</a>
+    <a href="https://apps.apple.com/app/qbace/id6739420036" target="_blank" rel="noopener">Download on the App Store</a>
+  </div>
+</div>
+<footer><a href="/" style="color:var(--accent)">QBace</a> · Gram-positive bacilli mastery tool · for MBBS, NEET PG &amp; INI-CET</footer>
+</div>
+
+<script>
+/* ---------- tabs ---------- */
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+  document.querySelectorAll('section').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.getElementById(b.dataset.t).classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+
+/* ---------- pathway tree ---------- */
+var tree = {
+  root:{step:'Step 1 of 4', q:'Does it form spores?',
+    opts:[
+      {t:'<b>Yes</b> — unstained gaps in the rod', s:'Spores seen on Gram stain or malachite green', go:'spore'},
+      {t:'<b>No</b> spores', s:'Uniformly staining rods', go:'nospore'}
+    ]},
+  spore:{step:'Step 2 of 4', q:'Does it grow aerobically?',
+    opts:[
+      {t:'<b>Aerobic</b> growth, catalase positive', s:'Grows freely on plain blood agar in air', go:'bacillus'},
+      {t:'<b>Anaerobic</b> only, catalase negative', s:'Needs anaerobic jar / Robertson’s cooked meat', go:'clostridium'}
+    ]},
+  bacillus:{step:'Step 3 of 4', q:'Genus <i>Bacillus</i>. Is it motile and haemolytic?',
+    opts:[
+      {t:'<b>Non-motile, non-haemolytic,</b> capsulated', s:'Medusa-head colony, penicillin sensitive', go:'anthracis'},
+      {t:'<b>Motile, β-haemolytic,</b> no capsule', s:'Penicillin resistant', go:'cereus'}
+    ]},
+  clostridium:{step:'Step 3 of 4', q:'Genus <i>Clostridium</i>. What is the clue?',
+    opts:[
+      {t:'<b>Terminal spherical spore</b> — drumstick', s:'Motile, swarming growth, non-invasive', go:'tetani'},
+      {t:'<b>Non-motile, capsulated, double-zone haemolysis</b>', s:'Nagler reaction positive, stormy clot', go:'perfringens'},
+      {t:'<b>Subterminal spore, flaccid paralysis</b>', s:'Canned food, honey in infants', go:'botulinum'},
+      {t:'<b>Diarrhoea after antibiotics</b>', s:'Pseudomembranous colitis', go:'difficile'}
+    ]},
+  nospore:{step:'Step 2 of 4', q:'Is it branching and filamentous?',
+    opts:[
+      {t:'<b>Yes</b> — branching filaments', s:'Beaded, thread-like', go:'branch'},
+      {t:'<b>No</b> — discrete rods', s:'Short or slender bacilli', go:'plain'}
+    ]},
+  branch:{step:'Step 3 of 4', q:'Is it partially acid-fast and aerobic?',
+    opts:[
+      {t:'<b>Partially acid-fast, aerobic</b>', s:'Soil organism; lung + brain', go:'nocardia'},
+      {t:'<b>Not acid-fast, anaerobic</b>', s:'Oral commensal; sulphur granules', go:'actinomyces'}
+    ]},
+  plain:{step:'Step 3 of 4', q:'Catalase and motility?',
+    opts:[
+      {t:'<b>Catalase +, tumbling motility at 25°C</b>', s:'Narrow β-haemolysis, CAMP positive', go:'listeria'},
+      {t:'<b>Catalase +, non-motile,</b> Chinese-letter arrangement', s:'Metachromatic granules', go:'diphtheriae'},
+      {t:'<b>Catalase –,</b> H₂S positive', s:'Test-tube brush growth in gelatin', go:'erysipelo'},
+      {t:'<b>Catalase –,</b> normal flora, non-pathogen', s:'Vaginal and gut commensal', go:'lacto'}
+    ]}
+};
+
+var leaf = {
+  anthracis:{n:'Bacillus anthracis', d:'Anthrax',
+    k:['<b>Confirm with:</b> McFadyean capsule stain on blood film, string-of-pearls test with penicillin, medusa-head colony, gelatin stab "inverted fir tree".',
+       '<b>Clinical:</b> cutaneous (malignant pustule — painless black eschar), inhalational (woolsorter’s disease, mediastinal widening), intestinal.',
+       '<b>Toxin:</b> protective antigen + oedema factor + lethal factor. pXO1 toxin, pXO2 capsule.',
+       '<b>Treat:</b> ciprofloxacin or doxycycline (penicillin sensitive but fluoroquinolone preferred for bioterror exposure).']},
+  cereus:{n:'Bacillus cereus', d:'Food poisoning, keratitis',
+    k:['<b>Confirm with:</b> motile, β-haemolytic, penicillin resistant, lecithinase positive, mannitol non-fermenter.',
+       '<b>Emetic type:</b> preformed heat-stable cereulide in reheated rice, vomiting in 1–6 h.',
+       '<b>Diarrhoeal type:</b> heat-labile enterotoxin, meat and vegetables, 8–16 h.',
+       '<b>Also:</b> post-traumatic endophthalmitis and keratitis in contact lens users.']},
+  tetani:{n:'Clostridium tetani', d:'Tetanus',
+    k:['<b>Confirm with:</b> drumstick appearance (terminal spherical spore), swarming film on blood agar, non-saccharolytic, non-proteolytic.',
+       '<b>Toxin:</b> tetanospasmin travels by retrograde axonal transport, cleaves synaptobrevin, blocks glycine and GABA release from Renshaw interneurones.',
+       '<b>Clinical:</b> trismus, risus sardonicus, opisthotonus, autonomic instability, clear consciousness.',
+       '<b>Treat:</b> wound debridement, human tetanus immunoglobulin, metronidazole, benzodiazepines, airway control. Diagnosis is clinical.']},
+  perfringens:{n:'Clostridium perfringens', d:'Gas gangrene, food poisoning',
+    k:['<b>Confirm with:</b> Nagler reaction (lecithinase inhibited by antitoxin on half the plate), double-zone haemolysis, stormy clot in litmus milk, non-motile.',
+       '<b>α-toxin = lecithinase (phospholipase C)</b> causes myonecrosis; type A causes most human disease.',
+       '<b>Clinical:</b> crepitus, foul thin discharge, rapid muscle necrosis; also enteritis necroticans (type C).',
+       '<b>Treat:</b> urgent surgical debridement is the mainstay, plus penicillin and clindamycin.']},
+  botulinum:{n:'Clostridium botulinum', d:'Botulism',
+    k:['<b>Confirm with:</b> toxin detection in serum, stool or food (mouse bioassay) — not culture.',
+       '<b>Toxin:</b> blocks acetylcholine release at the neuromuscular junction → flaccid paralysis. Types A, B, E in humans.',
+       '<b>Clinical:</b> descending symmetrical paralysis, diplopia, dysphagia, dry mouth, no fever, no sensory loss.',
+       '<b>Sources:</b> home-canned food (preformed toxin); infant botulism from honey (spores germinate in gut); wound botulism.']},
+  difficile:{n:'Clostridioides difficile', d:'Pseudomembranous colitis',
+    k:['<b>Confirm with:</b> stool GDH antigen screen plus toxin A/B EIA or NAAT; sigmoidoscopy shows yellow plaques.',
+       '<b>Risk:</b> clindamycin, cephalosporins, fluoroquinolones; PPIs; hospitalisation.',
+       '<b>Treat:</b> stop offending drug; oral vancomycin or fidaxomicin first line; faecal microbiota transplant for recurrence.',
+       '<b>Note:</b> spores resist alcohol rub — soap-and-water handwashing and chlorine-based disinfection are needed.']},
+  nocardia:{n:'Nocardia asteroides', d:'Nocardiosis',
+    k:['<b>Confirm with:</b> partial acid-fastness with 1% H₂SO₄, strict aerobe, grows on Sabouraud and blood agar, urease positive.',
+       '<b>Clinical:</b> pulmonary disease in immunocompromised hosts with metastatic brain abscess; mycetoma of foot after soil injury.',
+       '<b>Treat:</b> cotrimoxazole, prolonged.',
+       '<b>Separator:</b> aerobic + partially acid-fast — the two features Actinomyces lacks.']},
+  actinomyces:{n:'Actinomyces israelii', d:'Actinomycosis',
+    k:['<b>Confirm with:</b> anaerobic culture, sulphur granules crushed and stained showing gram-positive branching filaments with peripheral clubs; molar-tooth colonies.',
+       '<b>Clinical:</b> cervicofacial "lumpy jaw" after dental work, thoracic, abdominal (appendicitis), pelvic with IUCD. Sinus tracts cross tissue planes.',
+       '<b>Treat:</b> high-dose penicillin for weeks to months, plus drainage.',
+       '<b>Separator:</b> endogenous oral commensal, not acid-fast, anaerobic.']},
+  listeria:{n:'Listeria monocytogenes', d:'Listeriosis',
+    k:['<b>Confirm with:</b> tumbling motility at 25°C with umbrella growth in semisolid agar, catalase positive, narrow β-haemolysis, CAMP test positive, bile-esculin positive, cold enrichment at 4°C.',
+       '<b>Clinical:</b> neonatal sepsis and meningitis (early = granulomatosis infantiseptica; late = meningitis), pregnancy-associated sepsis, meningitis in elderly and transplant recipients.',
+       '<b>Source:</b> unpasteurised milk, soft cheese, cold cuts — grows at refrigerator temperature.',
+       '<b>Treat:</b> ampicillin with gentamicin. <b>Cephalosporins are ineffective</b> — the reason empirical meningitis regimens add ampicillin at the extremes of age.',
+       '<b>Pathogenesis:</b> intracellular; actin-based motility (listeriolysin O, ActA); cell-mediated immunity is protective.']},
+  diphtheriae:{n:'Corynebacterium diphtheriae', d:'Diphtheria',
+    k:['<b>Confirm with:</b> Albert’s stain showing Chinese-letter arrangement with metachromatic granules; Loeffler’s serum slope (growth in 6–8 h); potassium tellurite black colonies; <b>Elek test</b> for toxigenicity.',
+       '<b>Biotypes:</b> gravis, intermedius, mitis — on tellurite morphology.',
+       '<b>Toxin:</b> ADP-ribosylates EF-2, halting protein synthesis; carried by β-prophage; favoured by low iron.',
+       '<b>Clinical:</b> grey adherent pseudomembrane that bleeds on removal, bull neck, myocarditis in week 2, palatal and ciliary palsy later.',
+       '<b>Treat:</b> <b>antitoxin first, on clinical suspicion</b> — do not wait for culture — then penicillin or erythromycin. Schick test assesses immunity.']},
+  erysipelo:{n:'Erysipelothrix rhusiopathiae', d:'Erysipeloid',
+    k:['<b>Confirm with:</b> catalase negative (unlike Listeria and Corynebacterium), H₂S positive in TSI, "test-tube brush" growth in gelatin stab, non-motile.',
+       '<b>Clinical:</b> violaceous non-suppurative cellulitis of the hand in butchers, fish handlers and vets; rarely endocarditis.',
+       '<b>Treat:</b> penicillin. <b>Resistant to vancomycin</b> — an unusual feature for a gram-positive organism.']},
+  lacto:{n:'Lactobacillus species', d:'Commensal',
+    k:['<b>Confirm with:</b> catalase negative, aciduric, non-motile, long slender rods.',
+       '<b>Role:</b> dominant vaginal flora maintaining pH below 4.5; loss of lactobacilli underlies bacterial vaginosis.',
+       '<b>Pathogenicity:</b> contributes to dental caries; rare cause of endocarditis in the immunocompromised.',
+       '<b>Exam use:</b> usually the organism you must <i>exclude</i> — a gram-positive rod from a vaginal or oral sample is often just flora.']}
+};
+
+var trail = [];
+function render(key){
+  var n = document.getElementById('node');
+  var t = document.getElementById('trail');
+  t.innerHTML = trail.length ? trail.map(function(x){return '<span>'+x+'</span>';}).join(' → ') : '&nbsp;';
+  if(tree[key]){
+    var d = tree[key];
+    n.innerHTML = '<div class="step">'+d.step+'</div><div class="q">'+d.q+'</div><div class="opts"></div>';
+    var box = n.querySelector('.opts');
+    d.opts.forEach(function(o){
+      var b = document.createElement('button');
+      b.className='opt';
+      b.innerHTML = o.t + '<small>'+o.s+'</small>';
+      b.onclick = function(){
+        trail.push(o.t.replace(/<[^>]+>/g,'').split('—')[0].trim());
+        render(o.go);
+      };
+      box.appendChild(b);
+    });
+    if(trail.length){
+      var r=document.createElement('button');
+      r.className='ghost'; r.textContent='↺ Start over';
+      r.onclick=function(){trail=[];render('root');};
+      n.appendChild(r);
+    }
+  } else {
+    var L = leaf[key];
+    n.innerHTML = '<div class="step">Identified</div><div class="answer"><div class="org">'+L.n+'</div>'+
+      '<div class="kv"><b>Causes:</b> '+L.d+'</div>'+
+      L.k.map(function(x){return '<div class="kv">'+x+'</div>';}).join('')+'</div>'+
+      '<button class="ghost" id="again">↺ Start over</button>';
+    document.getElementById('again').onclick=function(){trail=[];render('root');};
+  }
+}
+render('root');
+
+/* ---------- quiz ---------- */
+var Q = [
+ ['Spores','A gram-positive bacillus grows well in air and forms spores. Which genus?','<i>Bacillus</i>','Only two medically important genera form spores — <i>Bacillus</i> (aerobic) and <i>Clostridium</i> (anaerobic). Oxygen requirement alone separates them, which is why it is step two of the pathway.'],
+ ['Morphology','Which gram-positive bacillus shows a terminal spherical spore giving a drumstick appearance?','<i>Clostridium tetani</i>','Terminal spherical spore = drumstick or tennis-racquet appearance. Subterminal oval spores suggest <i>C. botulinum</i> and <i>C. perfringens</i>; central spores suggest <i>Bacillus</i>.'],
+ ['Anthrax','Which single test best distinguishes <i>B. anthracis</i> from <i>B. cereus</i>?','Motility — <i>anthracis</i> is non-motile, <i>cereus</i> is motile','Add haemolysis and penicillin sensitivity: <i>anthracis</i> is non-motile, non-haemolytic and penicillin sensitive; <i>cereus</i> is motile, β-haemolytic and penicillin resistant.'],
+ ['Anthrax','What is the medusa-head appearance?','The curled, hair-like edge of a <i>B. anthracis</i> colony on nutrient agar','Described as medusa-head or "beaten egg white". In gelatin stab it gives an inverted fir-tree pattern. Both are classic examination descriptions.'],
+ ['Anthrax','Which stain demonstrates the capsule of <i>B. anthracis</i> in a blood film?','McFadyean’s methylene blue stain','The capsule appears pink-violet around blue bacilli. The capsule is polyglutamic acid — not polysaccharide, unlike most bacterial capsules.'],
+ ['Anthrax','Name the three components of anthrax toxin.','Protective antigen, oedema factor, lethal factor','Protective antigen binds the receptor and delivers the other two. Oedema factor is an adenylate cyclase; lethal factor is a zinc protease acting on MAPKK. Protective antigen is the vaccine component.'],
+ ['Anthrax','Which plasmids carry anthrax virulence factors?','pXO1 (toxin) and pXO2 (capsule)','Both are needed for full virulence. The vaccine strain lacks pXO2.'],
+ ['B. cereus','A patient vomits two hours after eating reheated fried rice. Organism and toxin type?','<i>B. cereus</i> — preformed, heat-stable cereulide','The emetic syndrome has a short incubation (1–6 h) because the toxin is preformed in food. The diarrhoeal syndrome has a longer incubation (8–16 h) from a heat-labile enterotoxin produced in the gut.'],
+ ['Gas gangrene','What is the Nagler reaction?','Lecithinase (α-toxin) of <i>C. perfringens</i> producing opalescence on egg-yolk agar, inhibited on the half of the plate spread with antitoxin','It is both an identification test and a demonstration of the toxin that causes myonecrosis. α-toxin is phospholipase C.'],
+ ['Gas gangrene','Which <i>Clostridium</i> gives a double zone of haemolysis on blood agar?','<i>C. perfringens</i>','Inner complete zone from θ-toxin, outer incomplete zone from α-toxin. Combined with non-motility and a capsule, this is diagnostic among clostridia.'],
+ ['Gas gangrene','What is the stormy clot reaction?','Acid clot with gas disruption in litmus milk by <i>C. perfringens</i>','It reflects vigorous lactose fermentation plus gas production. A classic viva question.'],
+ ['Gas gangrene','What is the mainstay of treatment in gas gangrene?','Urgent surgical debridement','Antibiotics (penicillin plus clindamycin) and supportive care are adjuncts. Hyperbaric oxygen is adjunctive. Delay in debridement is what kills.'],
+ ['Tetanus','How does tetanospasmin act?','It cleaves synaptobrevin (SNARE), blocking release of glycine and GABA from inhibitory interneurones','Loss of inhibition produces rigidity and spasm. The toxin reaches the CNS by retrograde axonal transport, which is why the disease is not reversed by antitoxin once bound.'],
+ ['Tetanus','Botulinum and tetanus toxins share a mechanism but cause opposite pictures. Why?','Both are zinc metalloproteases cleaving SNARE proteins, but tetanus blocks inhibitory neurotransmitters while botulinum blocks acetylcholine release','So tetanus causes rigidity and spasm, botulinum causes flaccid paralysis. This contrast is a favourite single-best-answer stem.'],
+ ['Botulism','A 4-month-old infant has constipation, poor feeding, floppiness and a weak cry. What exposure should be asked about?','Honey — infant botulism from ingested spores','In infants the spores germinate in the gut and produce toxin in situ. Honey is avoided under one year of age for this reason.'],
+ ['C. difficile','Why is alcohol hand rub inadequate against <i>C. difficile</i>?','Spores are not killed by alcohol','Handwashing with soap and water physically removes spores, and chlorine-based agents are needed for the environment.'],
+ ['C. difficile','First-line treatment of <i>C. difficile</i> colitis today?','Oral vancomycin or fidaxomicin','Metronidazole has moved to second line. Recurrent disease may need faecal microbiota transplantation. The offending antibiotic must be stopped.'],
+ ['Diphtheria','Which stain shows metachromatic granules of <i>C. diphtheriae</i>?','Albert’s stain (also Neisser’s, Ladd­law’s)','The granules are polymetaphosphate volutin, called Babes-Ernst granules. Bacilli lie at angles giving the Chinese-letter or cuneiform arrangement.'],
+ ['Diphtheria','Which medium gives the fastest growth of <i>C. diphtheriae</i>, and which is selective?','Loeffler’s serum slope is fastest (6–8 h); potassium tellurite media are selective','Tellurite is reduced to metallic tellurium giving black colonies. Tinsdale medium adds a brown halo.'],
+ ['Diphtheria','What does the Elek test detect?','Toxigenicity of a <i>C. diphtheriae</i> isolate','It is an in-vitro immunoprecipitation (gel diffusion) test. Toxigenicity depends on carriage of the β-prophage tox gene, so a non-lysogenised isolate is non-toxigenic.'],
+ ['Diphtheria','How does diphtheria toxin kill the cell?','It ADP-ribosylates elongation factor 2, halting protein synthesis','Fragment B binds, fragment A acts enzymatically. A single molecule can kill a cell. Toxin production is enhanced in low-iron conditions.'],
+ ['Diphtheria','A child has a grey adherent pseudomembrane that bleeds on removal. What is the first step in management?','Give diphtheria antitoxin immediately on clinical suspicion','Antitoxin only neutralises unbound toxin, so delay costs lives. Antibiotics (penicillin or erythromycin) stop further toxin production and transmission but do not replace antitoxin.'],
+ ['Diphtheria','What causes death in the second week of diphtheria?','Myocarditis','Early death is from airway obstruction by the membrane. Later complications include palatal palsy, ciliary paralysis and polyneuritis.'],
+ ['Diphtheria','What does the Schick test assess?','Susceptibility to diphtheria, i.e. absence of antitoxin immunity','An intradermal toxin injection; a positive reaction means susceptibility. Largely historical but examinable.'],
+ ['Listeria','A gram-positive rod shows tumbling motility at 25°C but not at 37°C. Identify it.','<i>Listeria monocytogenes</i>','Temperature-dependent motility with umbrella-shaped growth in semisolid agar is characteristic. It is also catalase positive, narrowly β-haemolytic and CAMP test positive.'],
+ ['Listeria','Why must ampicillin be added to empirical meningitis treatment in neonates and the elderly?','<i>Listeria</i> is intrinsically resistant to all cephalosporins','Ampicillin with gentamicin is the regimen of choice. This is one of the most frequently tested facts in the whole of bacteriology.'],
+ ['Listeria','Which food sources are classically implicated in listeriosis?','Unpasteurised milk, soft cheeses, cold cuts and refrigerated ready-to-eat foods','<i>Listeria</i> multiplies at 4°C, so refrigeration does not protect. Cold enrichment at 4°C is used in the laboratory for the same reason.'],
+ ['Listeria','What is granulomatosis infantiseptica?','Disseminated neonatal listeriosis with widespread microabscesses and granulomas, acquired in utero','It represents early-onset disease; late-onset disease (after the first week) presents as meningitis.'],
+ ['Nocardia','Which branching filamentous organism is partially acid-fast?','<i>Nocardia</i>','It resists decolourisation with 1% sulphuric acid. Being a strict aerobe separates it further from <i>Actinomyces</i>. Treat with cotrimoxazole.'],
+ ['Actinomyces','What are sulphur granules?','Yellowish microcolonies of <i>Actinomyces</i> in pus, consisting of branching filaments with peripheral clubs','They contain no sulphur — the name is purely descriptive of colour. Crushing and staining a granule is the diagnostic step.'],
+ ['Actinomyces','Cervicofacial swelling with sinus tracts after a dental extraction. Organism and treatment?','<i>Actinomyces israelii</i> — high-dose penicillin for weeks to months, plus drainage','Called lumpy jaw. It is endogenous oral flora, anaerobic and not acid-fast. Sinus tracts cross tissue planes, unlike malignancy.'],
+ ['Erysipelothrix','A fish handler has violaceous non-suppurative cellulitis of the hand. Which catalase-negative gram-positive rod?','<i>Erysipelothrix rhusiopathiae</i>','Catalase negativity separates it from <i>Listeria</i> and <i>Corynebacterium</i>. It produces H₂S and gives test-tube brush growth in gelatin, and it is notably <b>vancomycin resistant</b>.'],
+ ['Sterilisation','Which spores are used as biological indicators for the autoclave?','<i>Geobacillus stearothermophilus</i> spores','For hot-air oven and ethylene oxide, <i>Bacillus atrophaeus</i> (formerly <i>B. subtilis</i>) spores are used. Spore resistance is the reason 121°C is required rather than 100°C.'],
+ ['Pathway','State the whole identification pathway for gram-positive bacilli in four questions.','Spores? → aerobic or anaerobic? If no spores, branching? If not branching, catalase and motility?','This is the mastery route: four decisions name almost every gram-positive bacillus of medical importance, and each decision maps onto a single bench test.']
+];
+
+var i=0;
+var sel=document.getElementById('qsel');
+Q.forEach(function(q,n){
+  var o=document.createElement('option');
+  o.value=n; o.textContent=(n+1)+'. '+q[1].replace(/<[^>]+>/g,'').slice(0,62)+(q[1].length>62?'…':'');
+  sel.appendChild(o);
+});
+function paint(){
+  document.getElementById('qtag').textContent=Q[i][0];
+  document.getElementById('qtext').innerHTML=Q[i][1];
+  document.getElementById('ans').innerHTML=Q[i][2];
+  document.getElementById('exp').innerHTML=Q[i][3];
+  document.getElementById('rev').classList.remove('on');
+  document.getElementById('count').textContent=(i+1)+' / '+Q.length;
+  sel.value=i;
+}
+document.getElementById('show').onclick=function(){document.getElementById('rev').classList.add('on');};
+document.getElementById('next').onclick=function(){i=(i+1)%Q.length;paint();};
+sel.onchange=function(){i=+sel.value;paint();};
+paint();
+</script>
+</body>
+</html>

@@ -147,6 +147,8 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;font-we
 .list strong{display:block;font-size:19px;margin-bottom:4px}
 .list span{color:var(--ink-soft)}
 .tools-cta{margin-top:28px}
+.list a{text-decoration:none}
+.list a:hover strong{color:var(--blue);text-decoration:underline}
 
 /* plans + contact */
 .plans{padding:56px 0}
@@ -315,12 +317,13 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
         <h2>Free revision tools</h2>
         <p class="intro">Interactive tools that run in your browser, made by the QBace team.</p>
         <ul class="list">
-          <li><strong>MicroMaster: Bacteriology</strong><span>Organism atlas, lab identification key and flashcards for the whole CBME bacteriology syllabus.</span></li>
-          <li><strong>MicroMaster: Parasitology</strong><span>Parasite identification with diagnostic images.</span></li>
+          <li><a href="/microbiology/bacteriology/"><strong>MicroMaster: Bacteriology</strong></a><span>Organism atlas, lab identification key and flashcards for the whole CBME bacteriology syllabus.</span></li>
+          <li><a href="/microbiology/gram-positive-bacilli/"><strong>Gram-positive bacilli</strong></a><span>Name any gram-positive bacillus in four decisions, with comparison tables and a high-yield quiz.</span></li>
+          <li><a href="/microbiology/gram-negative-bacilli/"><strong>Gram-negative bacilli identifier</strong></a><span>A bench algorithm from MacConkey and oxidase down to the organism.</span></li>
           <li><strong>PharmPro</strong><span>Drug classes explained mechanism first, starting with diuretics and antihypertensives.</span></li>
           <li><strong>Biochemistry cycles</strong><span>Fill-in flowcharts for the urea cycle and citric acid cycle that count your mistakes.</span></li>
         </ul>
-        <a class="btn btn-line tools-cta" href="https://wa.me/919445929523?text=Hi%20QBace%2C%20please%20send%20me%20the%20links%20to%20your%20free%20revision%20tools." target="_blank" rel="noopener">Get the tool links on WhatsApp</a>
+        <a class="btn btn-line tools-cta" href="/microbiology/">Browse the microbiology tools</a>
       </div>
     </div>
   </section>
