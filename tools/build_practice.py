@@ -40,13 +40,13 @@ HEAD = """<!doctype html>
     <a href="/#learn">Notes and tools</a>
     <a href="/#contact">Contact</a>
   </nav>
-  <a class="btn btn-blue" href="/#download"><span class="hdr-full">Get the app</span><span class="hdr-short">Free trial</span><span class="hdr-days">5 days</span></a>
+  <a class="btn btn-blue" href="/#contact"><span class="hdr-full">Get the app</span><span class="hdr-short">Free trial</span><span class="hdr-days">5 days</span></a>
 </div></header>
 <main id="main">
 """
 
 FOOT = """</main>
-<div class="cta-dock" id="trial-cta"><a class="float-cta" href="/#download"><span class="lbl-full">Start your free trial</span><span class="lbl-short">Free trial</span><span class="days">5 days</span></a><button class="cta-x" type="button" aria-label="Hide the free trial button">&#215;</button></div>
+<div class="cta-dock" id="trial-cta"><a class="float-cta" href="/#contact"><span class="lbl-full">Start your free trial</span><span class="lbl-short">Free trial</span><span class="days">5 days</span></a><button class="cta-x" type="button" aria-label="Hide the free trial button">&#215;</button></div>
 <footer class="foot"><div class="wrap">
   <p><a href="/">QBace</a> prepares Indian medical students for MBBS exams, NEET PG and INI-CET.</p>
   <p><a href="/#contact">contactus@qbace.in</a></p>
