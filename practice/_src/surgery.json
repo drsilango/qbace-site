@@ -112,7 +112,11 @@
           "decide": "<p><strong>Why Option C is correct</strong></p><ul><li>She had an axillary clearance.</li><li>The long thoracic nerve lies on the medial wall of the axilla.</li><li>It supplies serratus anterior.</li><li>Serratus holds the scapula against the chest.</li><li>Injury lets the scapula wing out.</li><li>This is obvious when pushing against a wall.</li><li>She cannot push a door.</li><li>So the long thoracic nerve is injured.</li></ul><p><strong>Clinical logic:</strong> Winged scapula after axillary surgery → <strong>long thoracic nerve</strong>.</p><p><strong>Why the other options fail</strong></p><div class=\"tbl\"><table><tbody><tr><td class=\"ok\"><strong>Option</strong></td><td class=\"ok\"><strong>Why it fails — and what would make it right</strong></td></tr><tr><td class=\"no\"><strong>A. Thoracodorsal nerve</strong></td><td class=\"no\">Latissimus dorsi; no winging.</td></tr><tr><td class=\"no\"><strong>B. Intercostobrachial nerve</strong></td><td class=\"no\">Sensory only.</td></tr><tr><td class=\"no\"><strong>D. Medial pectoral nerve</strong></td><td class=\"no\">Pectoral muscles; no winging.</td></tr></tbody></table></div>",
           "remember": "<p><strong>Exam edge:</strong> The <strong>thoracodorsal bundle</strong> must also be preserved — it supplies the <strong>latissimus dorsi flap</strong> used for reconstruction.</p><p><strong>Memory hook:</strong> &quot;<strong>Wing after the axilla — Bell rang the wrong nerve.</strong>&quot;</p><p><strong>Common trap:</strong> Choosing the thoracodorsal nerve.</p><p><strong>Avoid the trap:</strong> <strong>Serratus → long thoracic.</strong></p>",
           "html": true,
-          "image": "https://qbace-production-v3.s3.ap-south-1.amazonaws.com/production/image-bank/Winging%20of%20scapula.png"
+          "image": "/practice/img/surgery/q07.jpg",
+          "credit": {
+            "source_file": "https://qbace-production-v3.s3.ap-south-1.amazonaws.com/production/image-bank/Winging%20of%20scapula.png"
+          },
+          "alt": "Patient pushing against a wall, viewed from behind, three weeks after axillary surgery"
         },
         {
           "tag": "Surgery | Breast: cancer management",

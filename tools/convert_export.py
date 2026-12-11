@@ -19,7 +19,7 @@ from html.parser import HTMLParser
 
 ALLOWED = {"p","strong","em","b","i","u","ul","ol","li","br","sup","sub",
            "table","thead","tbody","tr","td","th","a","code","h4","span"}
-DROP_WHOLE = {"script","style","iframe","object","embed","form","input"}
+DROP_WHOLE = {"script","style","iframe","object","embed","form","input","colgroup"}
 SAFE_HREF = re.compile(r"^(https://|http://|/|#)")
 
 GREEN = {"#d4ffd0", "#eaf7e8", "#2e6b3f", "#1c4428"}
@@ -109,15 +109,40 @@ def clean_html(frag):
     out = EMPTY_P.sub("", "".join(c.out))
     return out, c.dropped_links, c.kept_links
 
+SECTIONS = ("identify", "decide", "remember")
+
+# A section heading is written two ways across exports: as <h3>IDENTIFY</h3>,
+# or as a one-cell table styled into a banner. Both are matched by taking any
+# h3 or figure block whose entire visible text is just the section name.
+BLOCK_RE = re.compile(r"<h3\b.*?</h3>|<figure\b.*?</figure>", re.S | re.I)
+
+def visible(frag):
+    t = re.sub(r"<[^>]+>", " ", frag)
+    t = t.replace("&nbsp;", " ").replace("\u00a0", " ")
+    return " ".join(t.split())
+
 def split_idr(expl):
-    """Explanations carry <h3>IDENTIFY</h3> / DECIDE / REMEMBER."""
-    parts = re.split(r"<h3[^>]*>\s*(.*?)\s*</h3>", expl, flags=re.S)
-    lead = parts[0]
+    """Return the text before the first section, and the three sections."""
+    body = expl
+    m = re.search(r"<body[^>]*>(.*?)</body>", expl, re.S | re.I)
+    if m:
+        body = m.group(1)
+
+    marks = []
+    for mm in BLOCK_RE.finditer(body):
+        name = visible(mm.group(0)).strip().lower().rstrip(":")
+        if name in SECTIONS:
+            marks.append((mm.start(), mm.end(), name))
+
     out, dropped, kept = {}, [], 0
-    for i in range(1, len(parts) - 1, 2):
-        key = re.sub(r"<[^>]+>", "", parts[i]).strip().lower()
-        body, d, k = clean_html(parts[i + 1])
-        out[key] = body
+    if not marks:
+        return body, out, dropped, kept
+
+    lead = body[: marks[0][0]]
+    for i, (_, end, name) in enumerate(marks):
+        stop = marks[i + 1][0] if i + 1 < len(marks) else len(body)
+        frag, d, k = clean_html(body[end:stop])
+        out[name] = frag
         dropped += d; kept += k
     return lead, out, dropped, kept
 
@@ -130,6 +155,8 @@ def main():
     ap.add_argument("--slug", required=True)
     ap.add_argument("--blurb", default="")
     ap.add_argument("--intro", default="")
+    ap.add_argument("--explanations", help="directory of <question_id>.html files, "
+                    "for exports whose explanation column holds a URL instead of the text")
     a = ap.parse_args()
 
     import pandas as pd
@@ -147,9 +174,23 @@ def main():
         if a.intro:
             data["intro"] = a.intro
 
+    def explanation_for(r):
+        v = (r.get("explanation") or "").strip()
+        if not v.startswith("http"):
+            return v
+        if not a.explanations:
+            raise SystemExit(
+                "The explanation column holds URLs, not text. Fetch those files first "
+                "and pass the directory with --explanations.")
+        qid = (r.get("question_id") or "").strip()
+        path = os.path.join(a.explanations, qid + ".html")
+        if not os.path.exists(path):
+            raise SystemExit("missing explanation file for %s: %s" % (qid, path))
+        return open(path, encoding="utf-8", errors="replace").read()
+
     qs, all_dropped, all_kept, missing = [], [], 0, []
     for i, r in df.iterrows():
-        lead, idr, dropped, kept = split_idr(r["explanation"])
+        lead, idr, dropped, kept = split_idr(explanation_for(r))
         all_dropped += dropped; all_kept += kept
         for need in ("identify", "decide", "remember"):
             if need not in idr:

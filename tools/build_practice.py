@@ -154,9 +154,13 @@ def build_module(subj, mod):
         b.append('<div class="q-head"><strong>Question %d</strong><span>%s</span></div>' % (i, esc(q.get("tag", subj["subject"]))))
         b.append('<p class="stem">%s</p>' % stem_html(q["stem"]))
         if q.get("image"):
-            cr = q.get("credit")
-            cap = ('<figcaption>Image: <a href="%s" target="_blank" rel="noopener">%s</a></figcaption>'
-                   % (esc(cr["url"]), esc(cr["name"]))) if cr else ""
+            cr = q.get("credit") or {}
+            cap = ""
+            if cr.get("name"):
+                who = esc(cr["name"])
+                if cr.get("url"):
+                    who = '<a href="%s" target="_blank" rel="noopener">%s</a>' % (esc(cr["url"]), who)
+                cap = "<figcaption>Image: %s</figcaption>" % who
             b.append('<figure class="qimg"><img src="%s" alt="%s" loading="lazy">%s</figure>'
                      % (esc(q["image"]), esc(q.get("alt") or "Clinical image for question %d" % i), cap))
         b.append('<ul class="opts" role="list">')
