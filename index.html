@@ -74,7 +74,7 @@ img{max-width:100%}
 .store span{font-size:17px;font-weight:700}
 
 /* hero */
-#download,#contact{scroll-margin-top:96px}
+#download,#contact,#plans{scroll-margin-top:96px}
 .hero{padding:72px 0 88px}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:start}
 h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:8px 0 24px}
@@ -143,6 +143,30 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;font-we
 .hdr-short{display:none}
 .top .btn-blue .hdr-days{background:rgba(255,255,255,.22);border-radius:999px;padding:3px 7px;font-size:12px;margin-left:7px}
 @media(min-width:761px){.top .btn-blue .hdr-days{display:none}}
+.plans{background:var(--white);border-block:1px solid var(--line)}
+.plans .wrap{padding-block:72px}
+.plans h2{font-size:clamp(30px,4vw,44px);letter-spacing:-.03em;margin:0 0 14px}
+.plans .intro{font-size:19px;color:var(--ink-soft);max-width:36em;margin:0 0 36px}
+.plan-grp{font-size:14px;font-weight:700;color:var(--ink-soft);margin:34px 0 10px}
+.plan-grp:first-of-type{margin-top:0}
+.ptable{border:1px solid var(--line);border-radius:14px;overflow:hidden}
+.prow{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:16px;padding:15px 20px;align-items:baseline}
+.prow+.prow{border-top:1px solid var(--line)}
+.phead{background:var(--paper);font-size:13px;font-weight:600;color:var(--ink-soft)}
+.prow b{font-weight:600;font-size:17px}
+.amt{font-weight:700;font-size:18px;color:var(--blue);font-variant-numeric:tabular-nums}
+.prow em{display:block;font-style:normal;font-size:14px;color:var(--ink-soft);margin-top:3px}
+.alw{display:flex;align-items:center;gap:11px}
+.bar{flex:1;max-width:120px;height:7px;border-radius:999px;background:var(--paper);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--blue);border-radius:999px}
+.alw .num{font-size:14px;color:var(--ink-soft);font-variant-numeric:tabular-nums;white-space:nowrap}
+.plan-ask{margin:36px 0 0;color:var(--ink-soft);display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+@media(max-width:760px){
+  .prow{grid-template-columns:1fr auto;gap:4px 14px}
+  .prow span:nth-child(3){grid-column:1 / -1;font-size:14px;color:var(--ink-soft)}
+  .phead{display:none}
+  .plans .wrap{padding-block:48px}
+}
 .stats{background:var(--white);border-block:1px solid var(--line)}
 .stats .wrap{padding-block:40px}
 .stats h2{font-size:15px;font-weight:600;color:var(--ink-soft);margin:0 0 22px}
@@ -202,7 +226,6 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;font-we
 
 /* plans + contact */
 .plans{padding:56px 0}
-.plans .box{border:2px dashed #AFC3EE;border-radius:20px;padding:32px;display:flex;justify-content:space-between;gap:24px;align-items:center;flex-wrap:wrap}
 .plans h2{font-size:30px;margin:0 0 6px}
 .plans p{margin:0;color:var(--ink-soft)}
 .contact{background:var(--ink);color:#fff}
@@ -408,17 +431,38 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
     </div>
   </section>
 
-  <div class="plans">
+  <section class="plans" id="plans">
     <div class="wrap">
-      <div class="box">
-        <div>
-          <h2>Plans and prices</h2>
-          <p>Plan details will be listed here soon. Until then, message us and we will tell you what fits your exam.</p>
-        </div>
-        <a class="btn btn-blue" href="https://wa.me/919445929523?text=Hi%20QBace%2C%20I%20would%20like%20to%20know%20about%20your%20plans." target="_blank" rel="noopener">Ask about plans</a>
+      <h2>Plans and prices</h2>
+      <p class="intro">Every plan includes the whole question bank - bootcamps, drills and Megabattles - and Prof Q, the AI tutor. What changes between plans is how much you can ask Prof Q each day.</p>
+
+      <h3 class="plan-grp">90 days</h3>
+      <div class="ptable" role="table" aria-label="90 day plans">
+        <div class="prow phead" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Daily Prof Q allowance</span></div>
+        <div class="prow" role="row"><span role="cell"><b>Basic AI with Q bank</b></span><span role="cell" class="amt">Rs 3,000</span><span role="cell" class="alw"><span class="bar"><i style="width:20%"></i></span><span class="num">60,000</span></span></div>
+        <div class="prow" role="row"><span role="cell"><b>Gold AI with Q bank</b></span><span role="cell" class="amt">Rs 4,000</span><span role="cell" class="alw"><span class="bar"><i style="width:33%"></i></span><span class="num">100,000</span></span></div>
+        <div class="prow" role="row"><span role="cell"><b>Platinum AI with Q bank</b></span><span role="cell" class="amt">Rs 5,000</span><span role="cell" class="alw"><span class="bar"><i style="width:50%"></i></span><span class="num">150,000</span></span></div>
+        <div class="prow" role="row"><span role="cell"><b>Elite AI with Q bank</b></span><span role="cell" class="amt">Rs 10,000</span><span role="cell" class="alw"><span class="bar"><i style="width:100%"></i></span><span class="num">300,000</span></span></div>
       </div>
+
+      <h3 class="plan-grp">A year</h3>
+      <div class="ptable" role="table" aria-label="Annual plans">
+        <div class="prow phead" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Daily Prof Q allowance</span></div>
+        <div class="prow" role="row"><span role="cell"><b>Annual Platinum</b></span><span role="cell" class="amt">Rs 18,000</span><span role="cell" class="alw"><span class="bar"><i style="width:50%"></i></span><span class="num">150,000</span></span></div>
+        <div class="prow" role="row"><span role="cell"><b>Annual Elite</b></span><span role="cell" class="amt">Rs 35,000</span><span role="cell" class="alw"><span class="bar"><i style="width:100%"></i></span><span class="num">300,000</span></span></div>
+      </div>
+
+      <h3 class="plan-grp">A month</h3>
+      <div class="ptable" role="table" aria-label="Monthly plans">
+        <div class="prow phead" role="row"><span role="columnheader">Plan</span><span role="columnheader">Price</span><span role="columnheader">Daily Prof Q allowance</span></div>
+        <div class="prow" role="row"><span role="cell"><b>Basic AI Monthly</b></span><span role="cell" class="amt">Rs 1,000</span><span role="cell" class="alw"><span class="bar"><i style="width:20%"></i></span><span class="num">60,000</span></span></div>
+      </div>
+
+      <p class="plan-ask">Not sure what a plan includes, or which one fits your exam?
+        <a class="btn btn-line" href="https://wa.me/919445929523?text=Hi%20QBace%2C%20I%20would%20like%20to%20know%20about%20your%20plans." target="_blank" rel="noopener">Ask on WhatsApp</a>
+      </p>
     </div>
-  </div>
+  </section>
 
   <section class="contact" id="contact">
     <div class="wrap">
