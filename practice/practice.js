@@ -32,3 +32,20 @@
     });
   });
 })();
+
+/* The call to action holds its corner and does not move while the page
+   scrolls. Dismissing it puts it away for good on that device. */
+(function () {
+  "use strict";
+  var dock = document.getElementById("trial-cta");
+  if (!dock) return;
+
+  var KEY = "qbace-trial-cta-hidden";
+  try { if (localStorage.getItem(KEY) === "1") { dock.classList.add("gone"); return; } } catch (e) {}
+
+  var x = dock.querySelector(".cta-x");
+  if (x) x.addEventListener("click", function () {
+    dock.classList.add("gone");
+    try { localStorage.setItem(KEY, "1"); } catch (e) {}
+  });
+})();
