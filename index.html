@@ -74,7 +74,7 @@ img{max-width:100%}
 .store span{font-size:17px;font-weight:700}
 
 /* hero */
-#download,#contact,#plans{scroll-margin-top:96px}
+#download,#contact,#plans,#idr,#who,#practice{scroll-margin-top:96px}
 .hero{padding:72px 0 88px}
 .hero .wrap{display:grid;grid-template-columns:1fr 1.05fr;gap:64px;align-items:start}
 h1{font-size:clamp(42px,6vw,76px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:8px 0 24px}
@@ -197,6 +197,39 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;font-we
 .bot p:last-child{margin:0}
 .src{font-size:13px;color:var(--ink-soft)}
 
+/* free module button */
+.btn-free{background:var(--mark);color:var(--ink);margin-top:14px}
+.btn-free:hover{background:#FFD83B}
+.btn-free small{font-weight:500;font-size:13px;opacity:.75}
+@media(max-width:520px){.btn-free{flex-direction:column;align-items:flex-start;gap:4px}}
+
+/* which student */
+.who-sec{padding:88px 0 40px}
+.who-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.who-card{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px 24px;display:flex;flex-direction:column}
+.who-card .tag{font-size:13px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);margin:0 0 8px}
+.who-card h3{font-size:24px;line-height:1.15;letter-spacing:-.02em;margin:0 0 12px}
+.who-card p{margin:0 0 16px;color:var(--ink-soft)}
+.who-card ul{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px;font-size:16px}
+.who-card li{padding-left:20px;position:relative}
+.who-card li::before{content:"";position:absolute;left:0;top:.55em;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+.who-card .go{margin-top:auto;font-weight:600;color:var(--blue);text-decoration:none}
+.who-card .go:hover{text-decoration:underline}
+
+/* with your video course */
+.withc{padding:40px 0 96px}
+.withc-box{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:44px 40px}
+.withc-box h2{margin-bottom:12px}
+.withc-box .intro{margin-bottom:34px}
+.flow{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:0;counter-reset:f}
+.flow li{position:relative;padding:0 28px 0 0}
+.flow li+li{padding-left:28px;border-left:1px solid var(--line)}
+.flow b{display:flex;align-items:center;gap:12px;font-size:19px;margin-bottom:8px}
+.flow b::before{counter-increment:f;content:counter(f);flex:none;width:34px;height:34px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:15px}
+.flow span{color:var(--ink-soft)}
+.flow .theirs b::before{background:var(--paper);color:var(--ink-soft);border:1.5px solid var(--line)}
+.withc-foot{margin:30px 0 0;padding-top:22px;border-top:1px solid var(--line);color:var(--ink-soft);font-size:16px}
+
 /* practice */
 .modes{border-top:2px solid var(--ink)}
 .mode{display:grid;grid-template-columns:260px 1fr 220px;gap:32px;padding:32px 0;border-bottom:1px solid var(--line);align-items:baseline}
@@ -242,6 +275,12 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
 
 @media (max-width:900px){
   .nav{display:none}
+  .who-grid{grid-template-columns:1fr}
+  .who-sec{padding:64px 0 28px}
+  .withc{padding:28px 0 72px}
+  .withc-box{padding:30px 22px}
+  .flow{grid-template-columns:1fr;gap:22px}
+  .flow li,.flow li+li{padding:0;border-left:0}
   .hero{padding:40px 0 64px}
   .hero .wrap,.profq .wrap,.two,.contact .wrap{grid-template-columns:1fr;gap:40px}
   .mode{grid-template-columns:1fr;gap:8px}
@@ -288,6 +327,7 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
           <a class="btn btn-blue store" href="https://play.google.com/store/apps/details?id=com.prod.qbace&amp;hl=en_IN" target="_blank" rel="noopener"><small>Get it on</small><span>Google Play</span></a>
           <a class="btn btn-line store" href="https://apps.apple.com/app/qbace/id6739420036" target="_blank" rel="noopener"><small>Download on the</small><span>App Store</span></a>
         </div>
+        <a class="btn btn-free" href="/practice/">Try a full module free <small>No sign-in, nothing to install</small></a>
         <p class="hero-note">Try the question on this page. Every QBace explanation works the same way: identify the clue, decide the answer, remember the trap.</p>
       </div>
 
@@ -343,6 +383,63 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
     </div>
   </section>
 
+  <section class="who-sec" id="who">
+    <div class="wrap">
+      <h2>Where are you in your preparation?</h2>
+      <p class="intro">QBace is the same app for everyone, but you use it differently depending on what the exam needs from you right now.</p>
+      <div class="who-grid">
+        <div class="who-card">
+          <p class="tag">Final-year MBBS</p>
+          <h3>You are still learning the subjects.</h3>
+          <p>Build each topic properly once, so you never have to relearn it for NEET PG.</p>
+          <ul>
+            <li>Bootcamps, one topic at a time</li>
+            <li>Notes with an audio recap for revision</li>
+            <li>Prof Q for doubts, university answers included</li>
+          </ul>
+          <a class="go" href="/practice/">Try a bootcamp module free</a>
+        </div>
+        <div class="who-card">
+          <p class="tag">Intern</p>
+          <h3>You know the subjects. Time is short.</h3>
+          <p>Keep every subject warm in the gaps between duties, and train the speed the paper demands.</p>
+          <ul>
+            <li>Drills: 10 to 20 timed questions a day</li>
+            <li>Megabattles to test yourself under exam conditions</li>
+            <li>Prof Q for a quick answer between postings</li>
+          </ul>
+          <a class="go" href="#practice">See drills and Megabattles</a>
+        </div>
+        <div class="who-card">
+          <p class="tag">Taking it again</p>
+          <h3>You know the theory. Marks leak on traps.</h3>
+          <p>The gap is rarely knowledge. It is the decision between two answers that both look right.</p>
+          <ul>
+            <li>IDR explanations that name the decisive clue</li>
+            <li>The trap examiners set on every topic, and how to avoid it</li>
+            <li>Megabattles to find which subjects still cost you</li>
+          </ul>
+          <a class="go" href="#idr">How IDR explanations work</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="withc" aria-labelledby="withc-h">
+    <div class="wrap">
+      <div class="withc-box">
+        <h2 id="withc-h">Already on a video course? Keep it.</h2>
+        <p class="intro">QBace is not another set of lectures to sit through. It is what you do after the lecture: practise the topic the way the exam asks it, and clear the doubts that are left.</p>
+        <ol class="flow">
+          <li class="theirs"><b>Watch the lecture</b><span>On whichever course you already use.</span></li>
+          <li><b>Do the QBace module</b><span>About 20 clinical questions on the same topic. Each explanation names the clue that decided it and the trap that was set.</span></li>
+          <li><b>Ask Prof Q what is left</b><span>Anything that still does not make sense, answered from your textbooks.</span></li>
+        </ol>
+        <p class="withc-foot">Then let drills and Megabattles keep the topic fresh until exam day.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="profq" id="profq">
     <div class="wrap">
       <div>
@@ -394,7 +491,7 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
     </div>
   </section>
 
-  <section class="idr-sec">
+  <section class="idr-sec" id="idr">
     <div class="wrap">
       <h2>Every explanation follows IDR</h2>
       <p class="intro">QBace explanations teach the differences that lead to the answer, so the next question on the same concept feels familiar.</p>
