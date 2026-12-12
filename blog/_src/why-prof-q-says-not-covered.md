@@ -3,7 +3,6 @@ title: Why Prof Q sometimes says a topic is not covered yet
 date: 2026-12-12
 description: When Prof Q cannot find your answer in its study material, it tells you so instead of guessing, and the topic is added within 24 hours. Here is why we built it that way and how to word questions so you get an answer.
 author: Dr Ilango Sethu
-draft: true
 ---
 
 Every now and then, a student asks Prof Q a question and gets this reply:
