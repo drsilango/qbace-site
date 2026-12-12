@@ -3,7 +3,6 @@ title: Video course or question bank? What NEET PG actually rewards
 date: 2026-12-12
 description: Lectures and questions do different jobs. Here is what each one is good for, why watching feels like progress when it often is not, and how to split your time as the exam gets closer.
 author: Dr Ilango Sethu
-draft: true
 ---
 
 Almost every student preparing for NEET PG or INI-CET asks some version of this: should I spend my time on lectures or on questions?
