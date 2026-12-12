@@ -36,6 +36,7 @@ HEAD = """<!doctype html>
   <a class="logo" href="/"><img class="logo-mark" src="/logo.png" alt="" width="38" height="38">QBace</a>
   <nav class="nav">
     <a href="/practice/">Free practice</a>
+    <a class="nav-pq" href="/prof-q/">Prof Q</a>
     <a href="/#practice">Bootcamps</a>
     <a href="/#learn">Notes and tools</a>
     <a href="/#contact">Contact</a>

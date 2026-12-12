@@ -134,7 +134,9 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.03em;font-we
 .closing .intro{color:#B9C4DA}
 
 @media (max-width:900px){
-  .nav{display:none}
+  .nav a:not(.nav-pq){display:none}
+  .nav{gap:0}
+  .nav-pq{font-weight:600!important;color:var(--blue)!important}
   section{padding:64px 0}
   .pq-hero{padding:40px 0 64px}
   .pq-hero .wrap,.what .wrap,.check .wrap{grid-template-columns:1fr;gap:40px}
@@ -151,6 +153,9 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.03em;font-we
   .facts li{grid-template-columns:1fr;gap:4px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+@media(max-width:900px){.top .wrap{gap:14px}.nav-pq,.top .btn{white-space:nowrap}}
+@media(max-width:420px){.top .wrap{gap:10px;padding:0 14px}.logo{font-size:20px}.top .btn{padding:10px 11px;font-size:14px}.top .btn-blue .hdr-days{margin-left:5px}}
 </style>
 </head>
 <body>
@@ -159,7 +164,7 @@ h2{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.03em;font-we
   <a class="logo" href="/"><img class="logo-mark" src="/logo.png" alt="" width="38" height="38">QBace</a>
   <nav class="nav" aria-label="Main">
     <a href="/practice/">Free practice</a>
-    <a href="/prof-q/" aria-current="page">Prof Q</a>
+    <a class="nav-pq" href="/prof-q/" aria-current="page">Prof Q</a>
     <a href="/#practice">Bootcamps</a>
     <a href="/#learn">Notes and tools</a>
     <a href="/#contact">Contact</a>

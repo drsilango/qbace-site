@@ -274,7 +274,9 @@ footer{background:var(--ink);color:#8C99B5;font-size:14px;padding:0 0 40px}
 footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
 @media (max-width:900px){
-  .nav{display:none}
+  .nav a:not(.nav-pq){display:none}
+  .nav{gap:0}
+  .nav-pq{font-weight:600!important;color:var(--blue)!important}
   .who-grid{grid-template-columns:1fr}
   .who-sec{padding:64px 0 28px}
   .withc{padding:28px 0 72px}
@@ -298,6 +300,9 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
   html{scroll-behavior:auto}
   .clue{transition:none}
 }
+
+@media(max-width:900px){.top .wrap{gap:14px}.nav-pq,.top .btn{white-space:nowrap}}
+@media(max-width:420px){.top .wrap{gap:10px;padding:0 14px}.logo{font-size:20px}.top .btn{padding:10px 11px;font-size:14px}.top .btn-blue .hdr-days{margin-left:5px}}
 </style>
 </head>
 <body>
@@ -308,7 +313,7 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
     <a class="logo" href="#" aria-label="QBace home"><img class="logo-mark" src="logo.png" alt="" width="38" height="38"><span>QBace</span></a>
     <nav class="nav" aria-label="Main">
       <a href="/practice/">Free practice</a>
-      <a href="/prof-q/">Prof Q</a>
+      <a class="nav-pq" href="/prof-q/">Prof Q</a>
       <a href="#practice">Practice</a>
       <a href="#learn">Notes and tools</a>
       <a href="#contact">Contact</a>

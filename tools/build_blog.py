@@ -79,6 +79,7 @@ def shell(title, desc, path, body, extra=""):
   <a class="logo" href="/"><img class="logo-mark" src="/logo.png" alt="" width="38" height="38">QBace</a>
   <nav class="nav">
     <a href="/practice/">Free practice</a>
+    <a class="nav-pq" href="/prof-q/">Prof Q</a>
     <a href="/blog/">Blog</a>
     <a href="/#practice">Bootcamps</a>
     <a href="/#plans">Plans</a>

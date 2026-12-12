@@ -37,6 +37,9 @@ h1,h2,h3,h4{font-family:Outfit,Inter,system-ui,sans-serif;line-height:1.1;margin
 button,select{font:inherit;font-size:16px;color:inherit}
 :focus-visible{outline:3px solid var(--blue);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+.pq-link{display:inline-flex;align-items:center;font-size:13px;font-weight:600;line-height:1;text-decoration:none;color:#006AFF;border:1.5px solid currentColor;border-radius:999px;padding:5px 11px;white-space:nowrap}
+.pq-link:hover{background:#006AFF;color:#fff;border-color:#006AFF}
+.pq-on-band{color:#fff;margin-left:auto}.pq-on-band:hover{background:#fff;color:#006AFF;border-color:#fff}
 </style>
 </head>
 <body>
@@ -53,7 +56,7 @@ button,select{font:inherit;font-size:16px;color:inherit}
 </style>
 <header class="band hd">
  <div class="in">
-  <div class="brand"><a class="blink" href="/" aria-label="QBace home"><img class="qb" src="/logo.png" alt="" width="36" height="36"><span class="qbn">QBace</span></a><span class="qbt">Revision tools</span></div>
+  <div class="brand"><a class="blink" href="/" aria-label="QBace home"><img class="qb" src="/logo.png" alt="" width="36" height="36"><span class="qbn">QBace</span></a><span class="qbt">Revision tools</span><a class="pq-link pq-on-band" href="/prof-q/">Ask Prof Q</a></div>
   <p class="kick">Biochemistry · Energy metabolism</p>
   <h1>Citric acid cycle: fill the flowchart</h1>
   <p class="lede">Choose the substrate or enzyme in each empty box, in order: enzyme boxes list only enzymes, substrate boxes only substrates, product boxes only products. A right answer opens the next box; a wrong one gets a “No” and is counted. Finish the cycle and see how well you remembered it.</p>

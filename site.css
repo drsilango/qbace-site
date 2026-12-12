@@ -96,7 +96,9 @@ a.modcard:hover{border-color:var(--blue)}
 .foot p{margin:0 0 6px}
 
 @media(max-width:760px){
-  .nav{display:none}
+  .nav a:not(.nav-pq){display:none}
+  .nav{gap:0}
+  .nav-pq{font-weight:600!important;color:var(--blue)!important}
   .page{padding:28px 20px 60px}
   .step{max-width:none}
   .q{padding:20px 18px}
@@ -188,3 +190,6 @@ a.modcard:hover{border-color:var(--blue)}
 .prose hr{border:0;border-top:1px solid var(--line);margin:34px 0}
 .prose strong{font-weight:600}
 @media(max-width:760px){.prose{font-size:18px}.postcard b{font-size:20px}}
+
+@media(max-width:900px){.top .wrap{gap:14px}.nav-pq,.top .btn{white-space:nowrap}}
+@media(max-width:420px){.top .wrap{gap:10px;padding:0 14px}.logo{font-size:20px}.top .btn{padding:10px 11px;font-size:14px}.top .btn-blue .hdr-days{margin-left:5px}}

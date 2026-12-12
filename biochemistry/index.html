@@ -51,12 +51,23 @@ footer{background:var(--ink);color:#8C99B5;font-size:14px;padding:24px 0}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 footer a{color:#fff}
 @media (max-width:640px){.tool{grid-template-columns:1fr;gap:14px}.tool .open{justify-self:start}}
+.nav{display:flex;gap:22px;margin-left:auto}
+.nav a{text-decoration:none;font-weight:500;font-size:15px;color:#4A5872}
+.nav a:hover{color:#006AFF}
+@media(max-width:900px){.nav a:not(.nav-pq){display:none}.nav-pq{font-weight:600!important;color:#006AFF!important}}
 </style>
 </head>
 <body>
 <header class="top">
   <div class="wrap">
     <a class="logo" href="/" aria-label="QBace home"><img src="/logo.png" alt="" width="38" height="38"><span>QBace</span></a>
+    <nav class="nav" aria-label="Main">
+      <a href="/practice/">Free practice</a>
+      <a class="nav-pq" href="/prof-q/">Prof Q</a>
+      <a href="/#practice">Bootcamps</a>
+      <a href="/#learn">Notes and tools</a>
+      <a href="/#contact">Contact</a>
+    </nav>
     <a class="btn" href="/#download">Get the app</a>
   </div>
 </header>
