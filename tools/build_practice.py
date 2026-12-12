@@ -39,6 +39,8 @@ HEAD = """<!doctype html>
     <a class="nav-pq" href="/prof-q/">Prof Q</a>
     <a href="/#practice">Bootcamps</a>
     <a href="/#learn">Notes and tools</a>
+    <a href="/blog/">Blog</a>
+    <a href="/#plans">Plans</a>
     <a href="/#contact">Contact</a>
   </nav>
   <a class="btn btn-blue" href="/#contact"><span class="hdr-full">Get the app</span><span class="hdr-short">Free trial</span><span class="hdr-days">5 days</span></a>

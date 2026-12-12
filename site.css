@@ -209,3 +209,4 @@ a.modcard:hover{border-color:var(--blue)}
   .top.open .nav ~ .btn{margin-left:auto}
 }
 @media(max-width:420px){.top .btn-blue .hdr-days{display:none}}
+@media(min-width:901px) and (max-width:1100px){.nav{gap:15px}.nav a{font-size:14px}.top .wrap{gap:18px}}
