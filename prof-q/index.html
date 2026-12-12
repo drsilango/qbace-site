@@ -1,0 +1,379 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prof Q, the AI tutor for MBBS, NEET PG and INI-CET | QBace</title>
+<meta name="description" content="Prof Q is the QBace AI tutor for Indian medical students. It answers from recommended textbooks and QBace notes, a medical expert team monitors its answers, and it is pitched at MBBS, NEET PG and INI-CET level.">
+<link rel="canonical" href="https://qbace.co.in/prof-q/">
+<meta property="og:title" content="Prof Q, the QBace AI tutor">
+<meta property="og:description" content="An AI tutor that answers from your textbooks, checked by a medical expert team. Built for MBBS, NEET PG and INI-CET.">
+<meta property="og:url" content="https://qbace.co.in/prof-q/">
+<meta property="og:image" content="https://qbace.co.in/og-image.png">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#006AFF">
+<link rel="icon" href="/logo.png">
+<link rel="apple-touch-icon" href="/logo.png">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
+{"@type":"Question","name":"What is Prof Q?","acceptedAnswer":{"@type":"Answer","text":"Prof Q is the AI tutor inside the QBace app. It answers questions from Indian medical students preparing for MBBS exams, NEET PG and INI-CET, using recommended textbooks and QBace notes rather than the open internet."}},
+{"@type":"Question","name":"How is Prof Q different from a general AI chatbot?","acceptedAnswer":{"@type":"Answer","text":"Prof Q answers only from recommended textbooks and QBace material, routes each question to the right subject before it answers, keeps answers short and exam-focused, and a team of medical experts monitors its answers."}},
+{"@type":"Question","name":"Why does a human check Prof Q?","acceptedAnswer":{"@type":"Answer","text":"Any AI can sound confident and still be wrong, and a student often cannot tell. A medical expert team monitors Prof Q's answers and corrects the notes and library behind them, so a mistake fixed once is fixed for every student."}},
+{"@type":"Question","name":"Is Prof Q included in every QBace plan?","acceptedAnswer":{"@type":"Answer","text":"Yes. Every plan includes Prof Q. Plans differ only in how many questions you can ask each day, from 12 to 60, and you can top up if you run out."}},
+{"@type":"Question","name":"Can I ask Prof Q about a real patient?","acceptedAnswer":{"@type":"Answer","text":"No. Prof Q is a study tutor, not a clinical decision tool. Ask it about the concept behind a case, and take decisions about real patients with your seniors."}}
+]}
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=Schibsted+Grotesk:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/site.css">
+<style>
+html{scroll-behavior:smooth}
+section{padding:88px 0}
+section[id]{scroll-margin-top:84px}
+h2{font-size:clamp(30px,4vw,46px);line-height:1.05;letter-spacing:-.03em;font-weight:800;margin:0 0 18px;max-width:18em}
+.intro{font-size:19px;color:var(--ink-soft);max-width:36em;margin:0 0 40px}
+.btn-white{background:#fff;color:var(--blue)}
+.btn-white:hover{background:#E8EFFE}
+.btn-ghost{border-color:#fff;color:#fff}
+.btn-ghost:hover{background:#fff;color:var(--blue)}
+.store{flex-direction:column;align-items:flex-start;gap:3px;padding:11px 18px}
+.store small{font-weight:500;font-size:12px;opacity:.8}
+.store span{font-size:17px;font-weight:700}
+.stores{display:flex;flex-wrap:wrap;gap:12px}
+
+/* hero */
+.pq-hero{background:var(--blue);color:#fff;padding:64px 0 80px}
+.pq-hero .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.pq-hero .crumbs{color:#DCE6FD}
+.pq-hero .crumbs a:hover{color:#fff}
+.pq-hero h1{font-size:clamp(42px,6vw,72px);line-height:.98;letter-spacing:-.035em;font-weight:800;margin:0 0 22px}
+.pq-hero .lede{font-size:20px;color:#DCE6FD;max-width:30em;margin:0 0 30px}
+.jump{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:30px;font-size:15px}
+.jump a{color:#fff;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.45);padding-bottom:1px}
+.jump a:hover{border-color:#fff}
+.chat{background:#fff;color:var(--ink);border-radius:22px;padding:22px;display:grid;gap:14px;box-shadow:0 30px 60px -30px rgba(0,20,80,.6)}
+.bubble{border-radius:16px;padding:14px 16px;font-size:16px;max-width:88%}
+.me{justify-self:end;background:#E8EFFE;border-bottom-right-radius:4px}
+.bot{background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:4px}
+.bot .who{display:block;font-weight:700;color:var(--blue);font-size:14px;margin-bottom:6px}
+.bot p{margin:0 0 8px;font-family:var(--serif);font-size:17px}
+.bot p:last-child{margin:0}
+.src{font-size:13px;color:var(--ink-soft)}
+
+/* what it is */
+.what .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.facts{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.facts li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
+.facts b{font-size:15px;color:var(--ink-soft);font-weight:600}
+.facts span{font-size:17px}
+
+/* different */
+.diff{background:var(--white);border-block:1px solid var(--line)}
+.cmp{border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.cmp-row{display:grid;grid-template-columns:1fr 1.3fr 1.3fr;gap:24px;padding:18px 22px;align-items:start}
+.cmp-row+.cmp-row{border-top:1px solid var(--line)}
+.cmp-head{background:var(--paper);font-size:13px;font-weight:700;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.04em}
+.cmp-head .pq{color:var(--blue)}
+.cmp-row b{font-weight:700}
+.cmp-row .gen{color:var(--ink-soft)}
+.cmp-row .pq{font-weight:500}
+.cmp-row .lbl{display:none}
+
+/* human check */
+.check .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+.loop{list-style:none;margin:0;padding:0;counter-reset:l;display:grid;gap:0}
+.loop li{position:relative;padding:0 0 26px 56px}
+.loop li::before{counter-increment:l;content:counter(l);position:absolute;left:0;top:0;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-weight:700;font-size:15px}
+.loop li:not(:last-child)::after{content:"";position:absolute;left:17px;top:40px;bottom:4px;width:2px;background:var(--line)}
+.loop b{display:block;font-size:19px;margin-bottom:4px}
+.loop span{color:var(--ink-soft)}
+.why{display:grid;gap:18px;margin:0;padding:0;list-style:none}
+.why li{padding-left:22px;position:relative}
+.why li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--blue)}
+.note{margin:30px 0 0;background:#FFF4D6;border:1px solid #E6C55A;border-radius:12px;padding:14px 16px;font-size:15px}
+
+/* how to ask */
+.ask{background:var(--white);border-block:1px solid var(--line)}
+.pairs{display:grid;gap:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.pair > div{padding:18px 20px}
+.pair small{display:block;font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;margin-bottom:6px}
+.pair .weak{background:var(--red-bg)}
+.pair .weak small{color:var(--red)}
+.pair .good{background:var(--green-bg)}
+.pair .good small{color:var(--green)}
+.pair q{font-family:var(--serif);font-size:18px;quotes:none;display:block}
+.pair .why-line{display:block;font-size:14px;color:var(--ink-soft);margin-top:8px}
+.rules{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:48px}
+.rules b{display:block;font-size:18px;margin-bottom:6px}
+.rules p{margin:0;color:var(--ink-soft);font-size:16px}
+.not-for{margin-top:48px;border:2px solid var(--ink);border-radius:16px;padding:22px 24px}
+.not-for h3{margin:0 0 8px;font-size:22px}
+.not-for p{margin:0;color:var(--ink-soft)}
+
+/* how to use */
+.use-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:28px;counter-reset:u}
+.use-step h3{font-size:21px;margin:0 0 10px;display:flex;align-items:center;gap:12px;line-height:1.2}
+.use-step h3::before{counter-increment:u;content:counter(u);flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:16px}
+.use-step p{margin:0;color:var(--ink-soft)}
+.use-step a{color:var(--blue)}
+
+/* faq */
+.faq{background:var(--white);border-block:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line);padding:18px 0}
+.faq details:first-of-type{border-top:2px solid var(--ink)}
+.faq summary{font-weight:700;font-size:19px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--blue);font-size:24px;line-height:1}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:12px 0 0;color:var(--ink-soft);max-width:44em}
+
+/* closing */
+.closing{background:var(--ink);color:#fff}
+.closing .intro{color:#B9C4DA}
+
+@media (max-width:900px){
+  .nav{display:none}
+  section{padding:64px 0}
+  .pq-hero{padding:40px 0 64px}
+  .pq-hero .wrap,.what .wrap,.check .wrap{grid-template-columns:1fr;gap:40px}
+  .use-steps{grid-template-columns:1fr 1fr}
+  .rules{grid-template-columns:1fr;gap:22px}
+  .cmp-head{display:none}
+  .cmp-row{grid-template-columns:1fr;gap:8px}
+  .cmp-row .lbl{display:block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:2px}
+  .cmp-row .pq .lbl{color:var(--blue)}
+}
+@media (max-width:620px){
+  .pair{grid-template-columns:1fr}
+  .use-steps{grid-template-columns:1fr}
+  .facts li{grid-template-columns:1fr;gap:4px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+  <a class="logo" href="/"><img class="logo-mark" src="/logo.png" alt="" width="38" height="38">QBace</a>
+  <nav class="nav" aria-label="Main">
+    <a href="/practice/">Free practice</a>
+    <a href="/prof-q/" aria-current="page">Prof Q</a>
+    <a href="/#practice">Bootcamps</a>
+    <a href="/#learn">Notes and tools</a>
+    <a href="/#contact">Contact</a>
+  </nav>
+  <a class="btn btn-blue" href="#get"><span class="hdr-full">Get the app</span><span class="hdr-short">Free trial</span><span class="hdr-days">5 days</span></a>
+</div></header>
+
+<main id="main">
+
+  <div class="pq-hero">
+    <div class="wrap">
+      <div>
+        <p class="crumbs"><a href="/">QBace</a><span class="sep">/</span>Prof Q</p>
+        <h1>Prof Q, your AI tutor.</h1>
+        <p class="lede">Ask anything from your syllabus. Prof Q answers like a senior professor teaching one student: from your textbooks, short, clear and aimed at the exam. A team of medical experts watches what it says.</p>
+        <div class="stores">
+          <a class="btn btn-white store" href="https://play.google.com/store/apps/details?id=com.prod.qbace&amp;hl=en_IN" target="_blank" rel="noopener"><small>Get it on</small><span>Google Play</span></a>
+          <a class="btn btn-ghost store" href="https://apps.apple.com/app/qbace/id6739420036" target="_blank" rel="noopener"><small>Download on the</small><span>App Store</span></a>
+        </div>
+        <nav class="jump" aria-label="On this page">
+          <a href="#what">What it is</a>
+          <a href="#different">How it differs</a>
+          <a href="#human-check">The human check</a>
+          <a href="#ask">How to ask</a>
+          <a href="#use">How to use it</a>
+        </nav>
+      </div>
+      <div class="chat" aria-label="Example conversation with Prof Q">
+        <div class="bubble me">Why is C3 low in post-streptococcal GN?</div>
+        <div class="bubble bot">
+          <span class="who">Prof Q</span>
+          <p>Immune complexes deposit in the glomeruli and activate complement through the alternative pathway, which uses up C3.</p>
+          <p>C3 should return to normal within about 8 weeks. If it stays low, think of membranoproliferative GN or lupus nephritis.</p>
+          <span class="src">Answered from your recommended textbooks</span>
+        </div>
+        <div class="bubble me">What does the biopsy show?</div>
+      </div>
+    </div>
+  </div>
+
+  <section class="what" id="what">
+    <div class="wrap">
+      <div>
+        <h2>What Prof Q is</h2>
+        <p class="intro">Prof Q is the AI tutor inside the QBace app. You type a question the way you would ask a teacher after class, and it explains the point, the reason behind it and what the examiner wants you to know.</p>
+        <p class="intro">It is not a search engine and not a general chatbot. It is a tutor with one job: helping an Indian medical student understand their syllabus and score in the exam.</p>
+      </div>
+      <ul class="facts">
+        <li><b>Who it is for</b><span>MBBS students, interns, and anyone preparing for NEET PG or INI-CET.</span></li>
+        <li><b>What it knows</b><span>QBace notes and the recommended textbooks, across all 17 subjects.</span></li>
+        <li><b>How it answers</b><span>Like a senior professor teaching one student: the point first, then the reason, then the exam angle.</span></li>
+        <li><b>Who checks it</b><span>A team of medical experts monitors its answers.</span></li>
+        <li><b>Where to find it</b><span>In the QBace app, on Android and iPhone, included in every plan.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="diff" id="different">
+    <div class="wrap">
+      <h2>How it differs from other AI</h2>
+      <p class="intro">A general AI chatbot is built to answer anyone about anything. Prof Q is built to answer a medical student about the syllabus, and nothing else. That changes where its answers come from and who stands behind them.</p>
+      <div class="cmp" role="table" aria-label="A general AI chatbot compared with Prof Q">
+        <div class="cmp-row cmp-head" role="row"><span role="columnheader"></span><span role="columnheader">A general AI chatbot</span><span role="columnheader" class="pq">Prof Q</span></div>
+        <div class="cmp-row" role="row">
+          <b role="rowheader">Where the answer comes from</b>
+          <span role="cell" class="gen"><span class="lbl">General AI</span>Whatever it picked up from the open internet, good sources and bad mixed together.</span>
+          <span role="cell" class="pq"><span class="lbl">Prof Q</span>QBace notes first, with the recommended textbooks behind them. Not the open internet.</span>
+        </div>
+        <div class="cmp-row" role="row">
+          <b role="rowheader">Finding the right chapter</b>
+          <span role="cell" class="gen"><span class="lbl">General AI</span>Treats every question the same way.</span>
+          <span role="cell" class="pq"><span class="lbl">Prof Q</span>Works out the subject and topic your question belongs to, then looks in that part of the library.</span>
+        </div>
+        <div class="cmp-row" role="row">
+          <b role="rowheader">Level</b>
+          <span role="cell" class="gen"><span class="lbl">General AI</span>Pitched at whoever it guesses you are, often a research paper or a patient leaflet.</span>
+          <span role="cell" class="pq"><span class="lbl">Prof Q</span>MBBS, internship, NEET PG and INI-CET. What the exam asks, in the words the exam uses.</span>
+        </div>
+        <div class="cmp-row" role="row">
+          <b role="rowheader">Length</b>
+          <span role="cell" class="gen"><span class="lbl">General AI</span>Often long, covering every angle, so the key point gets lost.</span>
+          <span role="cell" class="pq"><span class="lbl">Prof Q</span>Short and clear first. Ask a follow-up when you want to go deeper.</span>
+        </div>
+        <div class="cmp-row" role="row">
+          <b role="rowheader">When it gets something wrong</b>
+          <span role="cell" class="gen"><span class="lbl">General AI</span>Nobody checks, and the same mistake can come back tomorrow.</span>
+          <span role="cell" class="pq"><span class="lbl">Prof Q</span>A medical expert team monitors answers and corrects the material behind them.</span>
+        </div>
+        <div class="cmp-row" role="row">
+          <b role="rowheader">What it connects to</b>
+          <span role="cell" class="gen"><span class="lbl">General AI</span>Nothing. Each chat stands alone.</span>
+          <span role="cell" class="pq"><span class="lbl">Prof Q</span>The same subjects and notes as your bootcamps, drills and Megabattles.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="check" id="human-check">
+    <div class="wrap">
+      <div>
+        <h2>Why we added a human checkpoint</h2>
+        <p class="intro">Any AI can sound sure of itself and still be wrong. In medicine, a confident wrong answer learnt the night before the exam costs marks. Learnt for the ward, it costs more.</p>
+        <ul class="why">
+          <li><b>You cannot always tell.</b> You ask because you do not know the answer yet, so you are the person least able to spot a wrong one.</li>
+          <li><b>Clinical questions get complex fast.</b> The more complex the answer, the more convincing it sounds, whether it is right or not.</li>
+          <li><b>Books are only as good as the way they are used.</b> An AI can pick the wrong chapter or miss the key line. Someone who knows the subject has to look.</li>
+        </ul>
+        <p class="note">Because the medical team reads answers, keep patient names and other personal details out of your questions.</p>
+      </div>
+      <div>
+        <h3 class="sr-h" style="font-size:15px;font-weight:600;color:var(--ink-soft);margin:6px 0 22px">How the checkpoint works</h3>
+        <ol class="loop">
+          <li><b>You ask, Prof Q answers</b><span>From QBace notes and the recommended textbooks, in the subject your question belongs to.</span></li>
+          <li><b>The expert team reviews</b><span>Doctors on the QBace team monitor answers for clarity, completeness and accuracy.</span></li>
+          <li><b>The source gets fixed</b><span>When an answer falls short, they correct the notes, the library or the way questions are sorted into subjects, not just that one reply.</span></li>
+          <li><b>Every student after you benefits</b><span>A mistake fixed at the source is fixed for everyone who asks the same thing next.</span></li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <section class="ask" id="ask">
+    <div class="wrap">
+      <h2>How to ask a good question</h2>
+      <p class="intro">Prof Q answers what you ask. A sharp question gets a sharp answer, and it uses less of your daily allowance.</p>
+      <div class="pairs">
+        <div class="pair">
+          <div class="weak"><small>Vague</small><q>C3?</q></div>
+          <div class="good"><small>Better</small><q>Why is C3 low in post-streptococcal GN, and when does it recover?</q><span class="why-line">Names the topic and asks why.</span></div>
+        </div>
+        <div class="pair">
+          <div class="weak"><small>Too broad</small><q>Explain kidney diseases.</q></div>
+          <div class="good"><small>Better</small><q>Difference between nephritic and nephrotic syndrome, as a table.</q><span class="why-line">One comparison, in the format you want to revise from.</span></div>
+        </div>
+        <div class="pair">
+          <div class="weak"><small>No context</small><q>Is the answer B?</q></div>
+          <div class="good"><small>Better</small><q>[Paste the full MCQ with options A to D] Which clue decides this, and why is option A wrong?</q><span class="why-line">Prof Q can only reason from what it can see.</span></div>
+        </div>
+        <div class="pair">
+          <div class="weak"><small>Several at once</small><q>Causes, features, investigations and treatment of every thyroid disease?</q></div>
+          <div class="good"><small>Better</small><q>What are the features of thyroid storm?</q> <q style="margin-top:8px">Then: How is it treated, and in what order?</q><span class="why-line">One question at a time, then follow up in the same chat.</span></div>
+        </div>
+      </div>
+
+      <div class="rules">
+        <div><b>Name the topic</b><p>Put the disease, drug or organism in the question. It helps Prof Q find the right chapter.</p></div>
+        <div><b>Ask why and how</b><p>The reason behind a fact is what lets you answer the next question on the same concept.</p></div>
+        <div><b>Follow up to go deeper</b><p>Prof Q answers short first. Ask again in the same chat when you want more detail.</p></div>
+      </div>
+
+      <div class="not-for">
+        <h3>What Prof Q is not for</h3>
+        <p>Prof Q is a study tutor, not a clinical decision tool. Do not ask it how to manage a real patient. Ask about the concept behind the case instead, and take decisions about patients with your seniors.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="use">
+    <div class="wrap">
+      <h2>How to use Prof Q</h2>
+      <p class="intro">Prof Q works best next to your practice, not instead of it.</p>
+      <div class="use-steps">
+        <div class="use-step"><h3>Get the app</h3><p>Download QBace from Google Play or the App Store and start the free 5-day trial. <a href="#get">Download links</a>.</p></div>
+        <div class="use-step"><h3>Open Prof Q</h3><p>Type your question in plain English, the way you would ask a teacher after class.</p></div>
+        <div class="use-step"><h3>Ask after you practise</h3><p>When a bootcamp or drill question catches you out, read the IDR explanation first, then ask Prof Q about the concept you missed.</p></div>
+        <div class="use-step"><h3>Use it for university answers</h3><p>Ask what points a long answer should cover, then write it yourself. The QBace basics videos show how.</p></div>
+      </div>
+      <p class="intro" style="margin:44px 0 0;font-size:17px">Every plan includes Prof Q. Plans differ only in how many questions you can ask a day, from 12 to 60, and you can top up if you run out. <a href="/#plans" style="color:var(--blue)">See plans and prices</a>.</p>
+    </div>
+  </section>
+
+  <section class="faq" id="faq">
+    <div class="wrap"><div style="max-width:860px">
+      <h2>Questions students ask</h2>
+      <details>
+        <summary>Does Prof Q replace my textbook?</summary>
+        <p>No. Prof Q answers from the textbooks and QBace notes, so it helps you understand what they say faster. Read the source when you need the full chapter.</p>
+      </details>
+      <details>
+        <summary>Can Prof Q be wrong?</summary>
+        <p>Yes, as any AI can, which is why a medical expert team monitors its answers and corrects the material behind them. If an answer does not match your textbook, trust the textbook and tell us on WhatsApp or by email.</p>
+      </details>
+      <details>
+        <summary>Is Prof Q in every plan?</summary>
+        <p>Yes. Every plan includes Prof Q and the full question bank. The plan only changes how many questions you can ask Prof Q each day.</p>
+      </details>
+      <details>
+        <summary>Why does a long question use more of my allowance?</summary>
+        <p>A question with a lot of pasted context takes more work to answer than a short one. Keep questions focused and you will get more out of each day.</p>
+      </details>
+      <details>
+        <summary>Can I ask about a real patient?</summary>
+        <p>No. Prof Q is for learning. Ask about the concept, and take patient decisions with your seniors.</p>
+      </details>
+    </div></div>
+  </section>
+
+  <section class="closing" id="get">
+    <div class="wrap">
+      <h2>Ask Prof Q your first question.</h2>
+      <p class="intro">Download QBace, start the free 5-day trial and open Prof Q. Questions about the app or plans? WhatsApp +91 94459 29523 or email contactus@qbace.in.</p>
+      <div class="stores">
+        <a class="btn btn-white store" href="https://play.google.com/store/apps/details?id=com.prod.qbace&amp;hl=en_IN" target="_blank" rel="noopener"><small>Get it on</small><span>Google Play</span></a>
+        <a class="btn btn-white store" href="https://apps.apple.com/app/qbace/id6739420036" target="_blank" rel="noopener"><small>Download on the</small><span>App Store</span></a>
+      </div>
+    </div>
+  </section>
+
+</main>
+<div class="cta-dock" id="trial-cta"><a class="float-cta" href="#get"><span class="lbl-full">Start your free trial</span><span class="lbl-short">Free trial</span><span class="days">5 days</span></a><button class="cta-x" type="button" aria-label="Hide the free trial button">&#215;</button></div>
+<footer class="foot"><div class="wrap">
+  <p><a href="/">QBace</a> prepares Indian medical students for MBBS exams, NEET PG and INI-CET.</p>
+  <p><a href="mailto:contactus@qbace.in">contactus@qbace.in</a> | <a href="https://wa.me/919445929523" target="_blank" rel="noopener">WhatsApp +91 94459 29523</a></p>
+</div></footer>
+<script src="/site.js" defer></script>
+</body>
+</html>
