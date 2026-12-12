@@ -34,7 +34,7 @@ HEAD = """<!doctype html>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top"><div class="wrap">
   <a class="logo" href="/"><img class="logo-mark" src="/logo.png" alt="" width="38" height="38">QBace</a>
-  <nav class="nav">
+  <nav class="nav" id="site-nav" aria-label="Main">
     <a href="/practice/">Free practice</a>
     <a class="nav-pq" href="/prof-q/">Prof Q</a>
     <a href="/#practice">Bootcamps</a>
@@ -42,7 +42,9 @@ HEAD = """<!doctype html>
     <a href="/#contact">Contact</a>
   </nav>
   <a class="btn btn-blue" href="/#contact"><span class="hdr-full">Get the app</span><span class="hdr-short">Free trial</span><span class="hdr-days">5 days</span></a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
 </div></header>
+<script>(function(){{var t=document.currentScript.previousElementSibling,b=t&&t.querySelector(".menu-btn");if(!b)return;function set(o){{t.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Close menu":"Menu")}}b.addEventListener("click",function(){{set(!t.classList.contains("open"))}});t.querySelectorAll(".nav a").forEach(function(a){{a.addEventListener("click",function(){{set(false)}})}});document.addEventListener("keydown",function(e){{if(e.key==="Escape")set(false)}})}})();</script>
 <main id="main">
 """
 

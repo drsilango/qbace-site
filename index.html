@@ -303,6 +303,22 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
 
 @media(max-width:900px){.top .wrap{gap:14px}.nav-pq,.top .btn{white-space:nowrap}}
 @media(max-width:420px){.top .wrap{gap:10px;padding:0 14px}.logo{font-size:20px}.top .btn{padding:10px 11px;font-size:14px}.top .btn-blue .hdr-days{margin-left:5px}}
+
+/* phone menu: a button that opens the full menu under the header */
+.menu-btn{display:none}
+@media(max-width:900px){
+  .top{position:sticky;top:0;z-index:20}
+  .menu-btn{display:inline-flex;align-items:center;justify-content:center;flex:none;width:40px;height:40px;padding:0;border:1.5px solid #D9E1EE;border-radius:10px;background:#fff;color:#14213D;cursor:pointer}
+  .menu-btn svg{width:20px;height:20px}
+  .menu-btn .x,.top.open .menu-btn .bars{display:none}
+  .top.open .menu-btn .x{display:block}
+  .top.open .nav{position:absolute;top:100%;left:0;right:0;display:flex;flex-direction:column;gap:0;margin:0;padding:4px 0 8px;background:#fff;border-bottom:1px solid #D9E1EE;box-shadow:0 18px 30px -18px rgba(0,40,120,.35)}
+  .top.open .nav a{display:block!important;padding:14px 24px;font-size:17px;font-weight:500;color:#14213D}
+  .top.open .nav a+a{border-top:1px solid #EEF2F8}
+  .top.open .nav .nav-pq{color:#006AFF!important;font-weight:600}
+  .top.open .nav ~ .btn{margin-left:auto}
+}
+@media(max-width:420px){.top .btn-blue .hdr-days{display:none}}
 </style>
 </head>
 <body>
@@ -311,7 +327,7 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
 <header class="top">
   <div class="wrap">
     <a class="logo" href="#" aria-label="QBace home"><img class="logo-mark" src="logo.png" alt="" width="38" height="38"><span>QBace</span></a>
-    <nav class="nav" aria-label="Main">
+    <nav class="nav" id="site-nav" aria-label="Main">
       <a href="/practice/">Free practice</a>
       <a class="nav-pq" href="/prof-q/">Prof Q</a>
       <a href="#practice">Practice</a>
@@ -319,8 +335,10 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
       <a href="#contact">Contact</a>
     </nav>
     <a class="btn btn-blue" href="#contact"><span class="hdr-full">Get the app</span><span class="hdr-short">Free trial</span><span class="hdr-days">5 days</span></a>
+  <button class="menu-btn" type="button" aria-label="Menu" aria-expanded="false" aria-controls="site-nav"><svg class="bars" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg><svg class="x" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
   </div>
 </header>
+<script>(function(){var t=document.currentScript.previousElementSibling,b=t&&t.querySelector(".menu-btn");if(!b)return;function set(o){t.classList.toggle("open",o);b.setAttribute("aria-expanded",o?"true":"false");b.setAttribute("aria-label",o?"Close menu":"Menu")}b.addEventListener("click",function(){set(!t.classList.contains("open"))});t.querySelectorAll(".nav a").forEach(function(a){a.addEventListener("click",function(){set(false)})});document.addEventListener("keydown",function(e){if(e.key==="Escape")set(false)})})();</script>
 
 <main id="main">
   <div class="hero">
