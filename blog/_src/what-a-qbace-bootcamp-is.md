@@ -3,7 +3,6 @@ title: What a QBace bootcamp is, and how to get the most from one
 date: 2026-12-12
 description: A bootcamp is one topic, about 20 clinical questions, and an explanation after every question that teaches the decision. Here is how the modules are built and how to work through one.
 author: Dr Ilango Sethu
-draft: true
 ---
 
 QBace has three ways to practise: bootcamps, drills and Megabattles. We describe them in one line on the home page. Bootcamps build the ground, drills sharpen the reflex, and Megabattles test it under fire.
