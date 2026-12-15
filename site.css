@@ -210,3 +210,12 @@ a.modcard:hover{border-color:var(--blue)}
 }
 @media(max-width:420px){.top .btn-blue .hdr-days{display:none}}
 @media(min-width:901px) and (max-width:1100px){.nav{gap:15px}.nav a{font-size:14px}.top .wrap{gap:18px}}
+/* app download block on practice pages */
+.getapp{background:var(--ink);color:#fff;padding:64px 0;margin-top:56px;scroll-margin-top:84px}
+.getapp h2{font-size:clamp(28px,3.6vw,40px);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 0 14px;color:#fff}
+.getapp p{font-size:18px;color:#B9C4DA;max-width:36em;margin:0 0 28px}
+.ga-stores{display:flex;flex-wrap:wrap;gap:12px}
+.ga-store{flex-direction:column;align-items:flex-start;gap:3px;padding:11px 18px;background:#fff;color:var(--blue)}
+.ga-store:hover{background:#E8EFFE}
+.ga-store small{font-weight:500;font-size:12px;opacity:.8}
+.ga-store span{font-size:17px;font-weight:700}
