@@ -219,3 +219,7 @@ a.modcard:hover{border-color:var(--blue)}
 .ga-store:hover{background:#E8EFFE}
 .ga-store small{font-weight:500;font-size:12px;opacity:.8}
 .ga-store span{font-size:17px;font-weight:700}
+
+/* Tablet widths: the menu button shows below 901px, so the links move into it, as on phones */
+@media(max-width:900px){.nav a:not(.nav-pq){display:none}.nav{gap:0}.nav-pq{font-weight:600!important;color:var(--blue)!important}}
+@media(min-width:901px) and (max-width:1000px){.nav{gap:11px}.nav a{font-size:13.5px;white-space:nowrap}.top .wrap{gap:14px}}

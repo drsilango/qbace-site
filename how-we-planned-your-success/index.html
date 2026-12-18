@@ -61,6 +61,27 @@
   .pyq-bars .nm,.pyq-bars .vl{font-size:15px}
   .pyq-chips li{border-radius:12px;font-size:13.5px;padding:7px 12px}
 }
+.pyqc{margin:44px 0 10px;font-family:var(--sans)}
+.pyqc h2{font-size:27px;letter-spacing:-.02em;margin:0 0 10px;line-height:1.2}
+.pyqc-lede{color:var(--ink-soft);margin:0 0 18px;font-size:16px}
+.pyqc-area{background:var(--white);border:1px solid var(--line);border-radius:14px;margin:0 0 10px;overflow:hidden}
+.pyqc-area summary{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:16px 20px;cursor:pointer;list-style:none;font-weight:700;font-size:17px}
+.pyqc-area summary::-webkit-details-marker{display:none}
+.pyqc-area summary::before{content:"+";font-weight:700;color:var(--blue);width:16px;flex:none}
+.pyqc-area[open] summary::before{content:"-"}
+.pyqc-area summary .t{flex:1}
+.pyqc-area summary .n{font-size:14px;font-weight:600;color:var(--green);white-space:nowrap}
+.pyqc-area ol{margin:0;padding:0 20px 8px 20px;list-style:none;counter-reset:c;border-top:1px solid var(--line)}
+.pyqc-area li{counter-increment:c;display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:11px 0;border-bottom:1px solid #EEF2F8;font-size:15.5px;line-height:1.4}
+.pyqc-area li:last-child{border-bottom:0}
+.pyqc-area li .c::before{content:counter(c) ". ";color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.pyqc-area li em{font-style:normal;font-size:12.5px;font-weight:700;color:var(--blue);background:#EAF2FF;border-radius:6px;padding:1px 6px;margin-left:4px;white-space:nowrap}
+.pyqc-area .s{flex:none;font-size:12.5px;font-weight:700;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.s-ok{background:var(--green-bg);color:var(--green)}
+.s-ok::before{content:"\2713  "}
+.s-soon{background:#EAF2FF;color:var(--blue-deep)}
+.s-else{background:#F1F3F7;color:var(--ink-soft)}
+@media(max-width:640px){.pyqc-area li{flex-direction:column;gap:6px}.pyqc-area summary{padding:14px 16px;font-size:16px}.pyqc-area ol{padding:0 16px 6px}}
 </style>
 </head>
 <body>
@@ -71,6 +92,7 @@
     <a href="/practice/">Free practice</a>
     <a class="nav-pq" href="/prof-q/">Prof Q</a>
     <a href="/#practice">Bootcamps</a>
+    <a href="/how-we-planned-your-success/">PYQ coverage</a>
     <a href="/#learn">Notes and tools</a>
     <a href="/blog/">Blog</a>
     <a href="/#plans">Plans</a>
@@ -85,7 +107,7 @@
 <nav class="crumbs"><a href="/">Home</a><span class="sep">/</span><span>How we planned your success?</span></nav>
 <h1>How we planned your success?</h1>
 <p class="byline">Dr Ilango Sethu<span>18 December 2026</span><span>ENT</span></p>
-<div class="prose"><p>Every QBace bootcamp starts with a list before a single question is written: the concepts that NEET PG and INI-CET actually ask. Then we check that each one is tested. Here is how that plan stands today for ENT.</p>
+<div class="prose"><p>Every QBace bootcamp starts with a list before a single question is written: the concepts that NEET PG and INI-CET actually ask. Then we check that each one is tested. Here is how that plan stands today for ENT, with <a href="#all-concepts">every concept listed below</a>.</p>
 </div>
 <section class="pyq" aria-labelledby="pyq-title">
   <div class="pyq-eyebrow">QBace ENT bootcamp <span>&middot; NEET PG &amp; INI-CET</span></div>
@@ -129,6 +151,207 @@
   </ul>
   <div class="pyq-next"><b>Coming next:</b> a 20-question image module on ENT instruments, X-ray views, CT anatomy and clinical photos.</div>
   <p class="pyq-note">Coverage checked in December 2026 against recall-based NEET PG and INI-CET PYQ compilations. Official papers are not released.</p>
+</section>
+<section class="pyqc" id="all-concepts" aria-labelledby="pyqc-title">
+  <h2 id="pyqc-title">All 177 ENT concepts we mapped</h2>
+  <p class="pyqc-lede">Every recurring NEET PG and INI-CET ENT theme, area by area. Open an area to see each concept and where it stands. An exam tag marks themes seen in a published recall of that paper.</p>
+  <details class="pyqc-area"><summary><span class="t">Ear</span><span class="n">83 of 85 in the bank</span></summary>
+    <ol>
+      <li><span class="c">Rinne and Weber interpretation</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">False negative Rinne (dead ear)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Air-bone gap estimated from the frequency at which Rinne turns negative (256/512/1024 Hz) <em>NEET PG 2023</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Absolute bone conduction, Gelle, Schwabach and Bing tests</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Reading a pure tone audiogram (CHL, SNHL, presbycusis)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Carhart notch at 2 kHz</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Tympanogram types A, As, Ad, B, C</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Stapedial reflex arc</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">OAE (outer hair cells) and newborn hearing screening</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">ABR / BERA wave generators</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Sequence of the auditory pathway (E COLI MA) <em>INI-CET</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Objective tests for malingering (ABR, Stenger)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Recruitment, SISI, tone decay, rollover</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Auditory neuropathy spectrum disorder</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Masking in audiometry</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Prussak space and pars flaccida</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">MacEwen triangle, Korner septum, Trautmann triangle</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Cone of light and normal tympanic membrane landmarks</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Arnold nerve and the sensory supply of the ear canal</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Referred otalgia in tonsillitis (CN IX) <em>NEET PG 2023</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Embryology of the ossicles</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Impedance matching - area ratio</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Stria vascularis and endolymph</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Tonotopy - basal turn for high frequency, noise-induced hearing loss <em>NEET PG 2022</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Labyrinthine artery (AICA), cochlear aqueduct</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Eustachian tube - tensor veli palatini, infant tube, patulous tube, barotrauma</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Otoconia from the utricle (BPPV)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Otomycosis (Aspergillus niger)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Malignant otitis externa - Pseudomonas, scans, treatment</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Keratosis obturans vs canal cholesteatoma; exostosis vs osteoma</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Haematoma auris, cauliflower ear, perichondritis</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Foreign body in the ear - battery, insect, vegetable</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Preauricular sinus, first branchial cleft</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Ramsay Hunt syndrome</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Stages of ASOM</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Commonest organism in ASOM</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Site of myringotomy</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">OME - grommets, adenoidectomy, watchful waiting</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Unilateral OME in an adult - exclude nasopharyngeal carcinoma</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Acute mastoiditis; Bezold, Luc and masked mastoiditis; cortical mastoidectomy</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Safe vs unsafe CSOM</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Cholesteatoma - theories, congenital, bone erosion</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Commonest ossicle eroded (long process of incus)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">HRCT temporal bone; DW-MRI for residual cholesteatoma</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Canal wall up vs canal wall down and radical mastoidectomy</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Wullstein tympanoplasty types; grafts; underlay technique</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Schuller (lateral oblique) mastoid X-ray</span><span class="s s-soon">Coming: image module</span></li>
+      <li><span class="c">Gradenigo syndrome / petrous apicitis</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Lateral sinus thrombosis - Griesinger sign, empty delta, Tobey-Ayer</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Otogenic brain abscess - site, stages, temporal lobe signs</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Otitic hydrocephalus; meningitis; extradural abscess</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Labyrinthitis serous vs suppurative; fistula test; Hennebert sign</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Otosclerosis - fissula ante fenestram, Schwartze sign, paracusis, epidemiology</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Tuning fork findings that justify stapedectomy <em>INI-CET</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Stapedotomy - piston, contraindications, choice of ear</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Sodium fluoride; Van der Hoeve syndrome; cochlear otosclerosis</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Presbycusis types; safe noise limits</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Ototoxicity - aminoglycosides, cisplatin, mitochondrial susceptibility</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Sudden SNHL - definition and steroids</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Cochlear implant candidacy and scala tympani <em>INI-CET 2025</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">BAHA for bilateral canal atresia <em>INI-CET</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Auditory brainstem implant</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Syndromic deafness (Pendred, Waardenburg, Usher, Jervell and Lange-Nielsen, Alport)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Mondini and Michel deformities; congenital CMV; GJB2</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">BPPV - Dix-Hallpike test, Epley manoeuvre</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Horizontal-canal BPPV and other manoeuvres (barbecue roll, Gufoni, Semont) <em>INI-CET Nov 2025</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Meniere disease - pathology, ECochG, glycerol test, treatment ladder</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Tumarkin crisis; Lermoyez syndrome</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Vestibular neuritis; HINTS; head impulse test</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Caloric test - COWS, canal paresis</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Peripheral vs central nystagmus; Alexander law</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Superior canal dehiscence</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Bell palsy - steroids, Bell phenomenon, eye care</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Facial nerve topodiagnosis; level of injury</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Narrowest part of the facial canal (labyrinthine segment, meatal foramen)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Commonest dehiscent segment of the facial nerve (tympanic)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Longitudinal vs transverse temporal bone fracture</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">UMN vs LMN facial palsy; House-Brackmann grading; ENoG</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Frey syndrome; crocodile tears</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Melkersson-Rosenthal syndrome; Heerfordt syndrome</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Vestibular schwannoma - presentation, corneal reflex, Hitzelberger sign, MRI</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Nerve of origin of vestibular schwannoma (inferior vestibular)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Schwannoma histology - Antoni A and B, Verocay bodies <em>INI-CET</em></span><span class="s s-soon">Coming: image module</span></li>
+      <li><span class="c">NF2 - chromosome 22</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Glomus tumours - Brown sign, rising sun sign, Fisch staging, embolisation</span><span class="s s-ok">In the bank</span></li>
+    </ol>
+  </details>
+  <details class="pyqc-area"><summary><span class="t">Nose and paranasal sinuses</span><span class="n">44 of 46 in the bank</span></summary>
+    <ol>
+      <li><span class="c">Osteomeatal complex; drainage of the sinuses; nasolacrimal duct</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Agger nasi, Haller and Onodi cells; Keros classification; concha bullosa</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">CT anatomy of the nose and sinuses <em>INI-CET</em></span><span class="s s-soon">Coming: image module</span></li>
+      <li><span class="c">Development of the sinuses (ethmoid first, frontal last)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Water&#x27;s (occipitomental) view</span><span class="s s-soon">Coming: image module</span></li>
+      <li><span class="c">Caldwell view</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Dangerous area of the face; cavernous sinus thrombosis</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Tests of olfaction <em>INI-CET</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Choanal atresia; CHARGE association</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Nasal dermoid, encephalocele, Furstenberg test</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Primary ciliary dyskinesia / Kartagener syndrome</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Little&#x27;s area, Kiesselbach and Woodruff plexus</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Epistaxis - first aid, nasal packing, sphenopalatine artery ligation</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Hereditary haemorrhagic telangiectasia (Osler-Weber-Rendu)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Septal haematoma, septal abscess, saddle nose</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Septal perforation - causes by site, cocaine</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Cottle test and the nasal valve</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">SMR vs septoplasty; Killian incision; septal surgery in a child</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Nasal bone fracture - timing of reduction <em>NEET PG 2025</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">CSF rhinorrhoea - beta-2 transferrin, cribriform plate, intrathecal fluorescein</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Le Fort I, II and III fractures</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Orbital blow-out fracture; forced duction test; zygomatic fractures</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Allergic rhinitis - ARIA classification, intranasal steroid, skin prick test</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Atrophic rhinitis - Klebsiella ozaenae, Young operation</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Rhinitis medicamentosa; vasomotor rhinitis; vidian neurectomy</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Rhinosporidiosis <em>INI-CET</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Rhinoscleroma</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Granulomatosis with polyangiitis vs TB vs NK/T-cell lymphoma <em>INI-CET</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Leprosy, lupus vulgaris and syphilis of the nose</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Nasal foreign body, button battery, rhinolith, myiasis</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Acute bacterial rhinosinusitis - organisms, antibiotic</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Chronic rhinosinusitis - definition, non-contrast CT</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Mucormycosis - post-COVID diabetic, diagnosis, amphotericin <em>NEET PG 2022</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Allergic fungal rhinosinusitis - Bent and Kuhn criteria <em>INI-CET</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Fungal ball</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Orbital complications - Chandler classification; orbital cellulitis <em>INI-CET</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Pott puffy tumour; mucocele; frontal lobe abscess</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">FESS - principle, retrobulbar haematoma, CSF leak</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Persistent symptoms after FESS - steroid irrigation <em>INI-CET</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Antrochoanal polyp <em>NEET PG 2022</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Samter triad - drug to avoid <em>NEET PG 2022</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Ethmoidal polyps; cystic fibrosis in a child; biopsy of a unilateral polyp</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Inverted papilloma <em>INI-CET</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Maxillary carcinoma - Ohngren line, wall-wise signs, occupational risk</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Esthesioneuroblastoma; mucosal melanoma</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Osteoma, Gardner syndrome, fibrous dysplasia</span><span class="s s-ok">In the bank</span></li>
+    </ol>
+  </details>
+  <details class="pyqc-area"><summary><span class="t">Pharynx and neck</span><span class="n">18 of 19 in the bank</span></summary>
+    <ol>
+      <li><span class="c">Waldeyer ring - tubal tonsil of Gerlach, lingual tonsil</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Adenoid hypertrophy - facies, X-ray, OME link, contraindications</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Tonsil blood supply; Rose position; post-tonsillectomy haemorrhage</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Tonsillectomy indications and contraindications</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Quinsy and interval tonsillectomy</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Membranous tonsillitis - diphtheria, infectious mononucleosis, Vincent angina, agranulocytosis</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Eagle syndrome; Grisel syndrome; Thornwaldt cyst</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Passavant ridge; fossa of Rosenmuller; sinus of Morgagni</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Nerve supply of the pharyngeal muscles</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Retropharyngeal abscess - acute vs chronic</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Parapharyngeal abscess; Ludwig angina; Lemierre syndrome; danger space</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Nasopharyngeal carcinoma - EBV, Trotter triad, CN VI, node of Rouviere</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Juvenile nasopharyngeal angiofibroma - origin, embolisation, no biopsy, Holman-Miller sign <em>INI-CET 2025</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">HPV-related oropharyngeal and base-of-tongue cancer <em>NEET PG 2025</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Hypopharyngeal carcinoma - pyriform fossa, postcricoid, Plummer-Vinson</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Pharyngeal pouch (Zenker) - Killian dehiscence, barium swallow, Boyce sign</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Obstructive sleep apnoea - polysomnography, AHI, CPAP, adenotonsillectomy in children</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Oesophageal foreign body - coin, button battery, sites of impaction</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Salivary glands - parotid pleomorphic adenoma, ranula <em>NEET PG 2022</em></span><span class="s s-else">Head and neck surgery</span></li>
+    </ol>
+  </details>
+  <details class="pyqc-area"><summary><span class="t">Larynx, trachea and airway</span><span class="n">24 of 24 in the bank</span></summary>
+    <ol>
+      <li><span class="c">Cricoid, the only complete ring; narrowest part in adults vs infants</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Posterior cricoarytenoid; cricothyroid (Wagner-Grossman theory)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Recurrent and external laryngeal nerve injury; ligament of Berry</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Vocal cord positions; Semon law; cadaveric position</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Bilateral abductor paralysis - tracheostomy, cordotomy</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Thyroplasty types</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Ortner syndrome; Vernet syndrome</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Laryngomalacia - commonest congenital stridor, supraglottoplasty</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Subglottic stenosis (Cotton-Myer grading); subglottic haemangioma</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Recurrent respiratory papillomatosis - HPV 6 and 11</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Laryngocele, saccular cyst, laryngeal web</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Type of stridor and site of obstruction; stertor</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Croup - steeple sign, dexamethasone, adrenaline</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Epiglottitis - thumb sign, Hib, airway management</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Laryngeal tuberculosis (posterior larynx)</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Vocal nodules, vocal polyp, Reinke oedema</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Contact granuloma; laryngopharyngeal reflux; leukoplakia</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Functional voice disorders - puberphonia, phonasthenia, spasmodic and ventricular dysphonia</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Laryngeal carcinoma - glottic commonest, lymphatics, TNM staging <em>INI-CET</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">After total laryngectomy - stoma, tracheo-oesophageal voice, loss of smell <em>NEET PG 2023</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Tracheostomy - site, tubes, cuff, complications, decannulation</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Emergency cricothyroidotomy</span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Choking adult - back blows, abdominal thrusts <em>NEET PG 2022</em></span><span class="s s-ok">In the bank</span></li>
+      <li><span class="c">Inhaled foreign body - right main bronchus, rigid bronchoscopy</span><span class="s s-ok">In the bank</span></li>
+    </ol>
+  </details>
+  <details class="pyqc-area"><summary><span class="t">Image-based topics</span><span class="n">0 of 3 in the bank</span></summary>
+    <ol>
+      <li><span class="c">ENT instruments <em>NEET PG 2023</em></span><span class="s s-soon">Coming: image module</span></li>
+      <li><span class="c">Tympanic membrane photographs <em>NEET PG</em></span><span class="s s-soon">Coming: image module</span></li>
+      <li><span class="c">Postoperative photographs - which operation was done <em>NEET PG 2023</em></span><span class="s s-soon">Coming: image module</span></li>
+    </ol>
+  </details>
 </section>
 <div class="prose">
 <h2>How we checked</h2>
