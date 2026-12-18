@@ -264,7 +264,7 @@ def build_index(subjects):
 STATIC = [("/", "1.0"), ("/prof-q/", "0.9"), ("/microbiology/", "0.9"), ("/microbiology/bacteriology/", "0.8"),
           ("/microbiology/gram-positive-cocci/", "0.8"), ("/microbiology/gram-positive-bacilli/", "0.8"),
           ("/microbiology/gram-negative-bacilli/", "0.8"), ("/biochemistry/", "0.9"),
-          ("/biochemistry/citric-acid-cycle/", "0.8")]
+          ("/biochemistry/citric-acid-cycle/", "0.8"), ("/how-we-planned-your-success/", "0.8")]
 
 def build_sitemap(subjects):
     import datetime
