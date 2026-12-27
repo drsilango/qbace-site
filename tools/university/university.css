@@ -8,7 +8,7 @@
 .uni .qc-m{flex:none;width:84px;background:#B91C1C;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1}
 .uni .qc-m b{font-size:30px}.uni .qc-m span{font-size:14px}
 .uni .qtext{background:#FFF1C9;border-radius:12px;padding:16px 20px;margin:14px 0 24px;font-size:18px;font-weight:600}
-.uni .cond{display:block;font-weight:400;font-size:14px;margin-top:6px}
+.uni .qtext p{margin:0 0 8px;font-size:inherit}.uni .qtext ol{margin:0 0 6px;padding-left:26px}.uni .qtext li{margin:0 0 5px;font-size:inherit}.uni .qtext .ql{font-size:14px;font-weight:700;color:#7F1D3F}.uni .qtext .cond{font-weight:400;font-size:14px;margin:8px 0 0}
 .uni .outl{border:1px solid var(--line);background:var(--white);border-radius:14px;padding:18px 20px;margin-bottom:10px}
 .uni .outl h2{margin:0 0 8px;font-size:18px}
 .uni .outl ol{margin:0;padding-left:24px;columns:2;column-gap:34px}
