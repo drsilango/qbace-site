@@ -271,7 +271,8 @@ def build_index(subjects):
     write(os.path.join(OUT, "index.html"), "\n".join(b))
 
 # pages outside the practice section, kept here so one build writes one sitemap
-STATIC = [("/", "1.0"), ("/prof-q/", "0.9"), ("/notes/", "0.9"), ("/tools/", "0.9"), ("/microbiology/", "0.9"), ("/microbiology/bacteriology/", "0.8"),
+STATIC = [("/", "1.0"), ("/prof-q/", "0.9"), ("/notes/", "0.9"), ("/notes/iron-deficiency-anaemia/", "0.8"),
+          ("/notes/megaloblastic-anaemia/", "0.8"), ("/tools/", "0.9"), ("/microbiology/", "0.9"), ("/microbiology/bacteriology/", "0.8"),
           ("/microbiology/gram-positive-cocci/", "0.8"), ("/microbiology/gram-positive-bacilli/", "0.8"),
           ("/microbiology/gram-negative-bacilli/", "0.8"), ("/biochemistry/", "0.9"),
           ("/biochemistry/citric-acid-cycle/", "0.8"), ("/how-we-planned-your-success/", "0.8")]
