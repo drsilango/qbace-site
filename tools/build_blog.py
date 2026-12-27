@@ -92,7 +92,8 @@ def shell(title, desc, path, body, extra=""):
       </div>
     </div>
     <a href="/how-we-planned-your-success/">PYQ coverage</a>
-    <a href="/#learn">Notes and tools</a>
+    <a href="/notes/">Notes</a>
+    <a href="/tools/">Tools</a>
     <a href="/blog/">Blog</a>
     <a href="/#plans">Plans</a>
     <a href="/#contact">Contact</a>
