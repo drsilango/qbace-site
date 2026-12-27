@@ -185,21 +185,6 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;font-we
 .stat span{display:block;margin-top:10px;color:var(--ink-soft);font-size:15px}
 .stats .asof{margin:24px 0 0;font-size:14px;color:var(--ink-soft)}
 @media(max-width:760px){.stat-row{grid-template-columns:repeat(2,1fr);gap:30px 18px}.stat b{font-size:34px}}
-.profq{background:var(--blue);color:#fff}
-.profq .wrap{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
-.profq .intro{color:#DCE6FD}
-.points{list-style:none;padding:0;margin:0;display:grid;gap:18px}
-.points li{padding-left:22px;position:relative;font-size:17px}
-.points li::before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border-radius:50%;background:var(--mark)}
-.chat{background:#fff;color:var(--ink);border-radius:22px;padding:22px;display:grid;gap:14px}
-.bubble{border-radius:16px;padding:14px 16px;font-size:16px;max-width:88%}
-.me{justify-self:end;background:#E8EFFE;border-bottom-right-radius:4px}
-.bot{background:var(--paper);border:1px solid var(--line);border-bottom-left-radius:4px}
-.bot .who{display:block;font-weight:700;color:var(--blue);font-size:14px;margin-bottom:6px}
-.bot p{margin:0 0 8px;font-family:var(--serif);font-size:17px}
-.bot p:last-child{margin:0}
-.src{font-size:13px;color:var(--ink-soft)}
-
 /* free module button */
 .btn-free{background:var(--mark);color:var(--ink);margin-top:14px}
 .btn-free:hover{background:#FFD83B}
@@ -220,7 +205,7 @@ h2{font-size:clamp(32px,4vw,48px);line-height:1.05;letter-spacing:-.03em;font-we
 .who-card .go:hover{text-decoration:underline}
 
 /* with your video course */
-.withc{padding:40px 0 96px}
+.withc{padding:40px 0 0}
 .withc-box{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:44px 40px}
 .withc-box h2{margin-bottom:12px}
 .withc-box .intro{margin-bottom:34px}
@@ -285,12 +270,12 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
   .nav-pq{font-weight:600!important;color:var(--blue)!important}
   .who-grid{grid-template-columns:1fr}
   .who-sec{padding:64px 0 28px}
-  .withc{padding:28px 0 72px}
+  .withc{padding:28px 0 0}
   .withc-box{padding:30px 22px}
   .flow{grid-template-columns:1fr;gap:22px}
   .flow li,.flow li+li{padding:0;border-left:0}
   .hero{padding:40px 0 64px}
-  .hero .wrap,.profq .wrap,.two,.contact .wrap{grid-template-columns:1fr;gap:40px}
+  .hero .wrap,.two,.contact .wrap{grid-template-columns:1fr;gap:40px}
   .mode{grid-template-columns:1fr;gap:8px}
   .steps{grid-template-columns:1fr;gap:28px}
   section{padding:72px 0}
@@ -511,33 +496,6 @@ footer .wrap{border-top:1px solid #2A3A5C;padding-top:24px;display:flex;justify-
           <li><b>Ask Prof Q what is left</b><span>Anything that still does not make sense, answered from your textbooks.</span></li>
         </ol>
         <p class="withc-foot">Then let drills and Megabattles keep the topic fresh until exam day.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="profq" id="profq">
-    <div class="wrap">
-      <div>
-        <h2>Ask Prof Q what your textbook means.</h2>
-        <p class="intro">Prof Q is the QBace AI tutor. Ask it anything from your syllabus and it answers like a senior professor teaching one student: short, clear and exam-focused.</p>
-        <ul class="points">
-          <li>Answers come from recommended textbooks and QBace material, not the open internet.</li>
-          <li>Brief by design, so you get the point and get back to studying.</li>
-          <li>A team of medical experts monitors the answers.</li>
-          <li>If a topic is not in its study material, Prof Q says so instead of guessing. <a href="/blog/why-prof-q-says-not-covered/" style="color:#fff">Why it does that</a></li>
-          <li>Pitched at MBBS, internship, NEET PG and INI-CET level.</li>
-        </ul>
-        <p style="margin:32px 0 0"><a class="btn btn-white" href="/prof-q/">How Prof Q works</a></p>
-      </div>
-      <div class="chat" aria-label="Example conversation with Prof Q">
-        <div class="bubble me">Why is C3 low in post-streptococcal GN?</div>
-        <div class="bubble bot">
-          <span class="who">Prof Q</span>
-          <p>Immune complexes deposit in the glomeruli and activate complement through the alternative pathway, which uses up C3.</p>
-          <p>C3 should return to normal within about 8 weeks. If it stays low, think of membranoproliferative GN or lupus nephritis.</p>
-          <span class="src">Answered from your recommended textbooks</span>
-        </div>
-        <div class="bubble me">What does the biopsy show?</div>
       </div>
     </div>
   </section>
