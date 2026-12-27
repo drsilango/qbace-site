@@ -1,0 +1,26 @@
+/* "What is in QBace?" dropdown, shared by every page menu (.nav and .qbm-nav) */
+.dd{position:relative}
+.dd-btn{font:inherit;font-weight:500;font-size:15px;line-height:inherit;color:#4A5872;background:none;border:0;margin:0;padding:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.dd-btn svg{width:12px;height:12px;flex:none;transition:transform .15s}
+.dd-btn:hover,.dd.on .dd-btn,.dd.here .dd-btn{color:#006AFF}
+.dd.on .dd-btn svg{transform:rotate(180deg)}
+.dd-btn:focus-visible{outline:2px solid #006AFF;outline-offset:4px;border-radius:4px}
+@media(min-width:901px){
+  .dd-panel{display:none;position:absolute;top:100%;left:-18px;z-index:70;width:330px;margin-top:14px;padding:8px;background:#fff;border:1px solid #D9E1EE;border-radius:14px;box-shadow:0 18px 40px -16px rgba(0,40,120,.35)}
+  .dd-panel::before{content:"";position:absolute;left:0;right:0;top:-16px;height:16px}
+  .dd.on .dd-panel{display:block}
+  .nav .dd-panel a,.qbm-nav .dd-panel a{display:block;padding:10px 12px;border-radius:9px;font-size:15px!important;font-weight:600!important;line-height:1.35;color:#14213D!important;white-space:normal}
+  .nav .dd-panel a:hover,.qbm-nav .dd-panel a:hover,.dd-panel a:focus-visible{background:#EEF4FF;color:#006AFF!important}
+  .dd-panel small{display:block;margin-top:2px;font-size:13px;font-weight:400;color:#4A5872}
+  .nav,.qbm-nav{align-items:center}
+  .nav a[href="/#contact"],.nav a[href="/blog/"]{display:inline!important}
+}
+@media(min-width:901px) and (max-width:1100px){.dd-btn{font-size:14px}}
+@media(max-width:900px){
+  .dd,.dd-panel{display:contents}
+  .dd-btn,.dd-panel small{display:none}
+  .top.open .dd-btn,.qbm.open .dd-btn{display:block;padding:14px 24px 4px;font-size:14px;font-weight:600;color:#4A5872;text-align:left;cursor:default}
+  .top.open .dd-btn svg,.qbm.open .dd-btn svg{display:none}
+  .top.open .dd+a,.qbm.open .dd+a{border-top:1px solid #EEF2F8}
+}
+@media(max-width:900px){.qbm.open .qbm-cta{margin-left:auto}}
