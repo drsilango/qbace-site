@@ -4,7 +4,7 @@
   document.querySelectorAll('.dd').forEach(function(d){
     var b=d.querySelector('.dd-btn'), byHover=false;
     function set(o){ d.classList.toggle('on',o); b.setAttribute('aria-expanded',o?'true':'false'); }
-    if(/^\/(practice|university|prof-q)\//.test(location.pathname)) d.classList.add('here');
+    if(/^\/(bootcamps|practice|university|prof-q)\//.test(location.pathname)) d.classList.add('here');
     b.addEventListener('click',function(){
       if(!wide.matches) return;
       if(byHover){ byHover=false; set(true); return; }

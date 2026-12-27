@@ -41,7 +41,7 @@ HEAD = """<!doctype html>
     <div class="dd">
       <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-panel">What is in QBace?<svg viewBox="0 0 12 12" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4l4 4 4-4"/></svg></button>
       <div class="dd-panel" id="dd-panel">
-        <a href="/#practice">Bootcamps<small>Topic-by-topic modules of about 20 questions</small></a>
+        <a href="/bootcamps/">Bootcamps<small>Topic-by-topic modules of about 20 questions</small></a>
         <a href="/#drills">Drills<small>Short timed sets from previous year concepts</small></a>
         <a class="nav-pq" href="/prof-q/">Prof Q<small>The AI tutor that answers from textbooks</small></a>
         <a href="/university/">University<small>MBBS theory papers with model answers</small></a>
@@ -271,7 +271,7 @@ def build_index(subjects):
     write(os.path.join(OUT, "index.html"), "\n".join(b))
 
 # pages outside the practice section, kept here so one build writes one sitemap
-STATIC = [("/", "1.0"), ("/prof-q/", "0.9"), ("/notes/", "0.9"), ("/notes/iron-deficiency-anaemia/", "0.8"),
+STATIC = [("/", "1.0"), ("/prof-q/", "0.9"), ("/bootcamps/", "0.9"), ("/notes/", "0.9"), ("/notes/iron-deficiency-anaemia/", "0.8"),
           ("/notes/megaloblastic-anaemia/", "0.8"), ("/tools/", "0.9"), ("/microbiology/", "0.9"), ("/microbiology/bacteriology/", "0.8"),
           ("/microbiology/gram-positive-cocci/", "0.8"), ("/microbiology/gram-positive-bacilli/", "0.8"),
           ("/microbiology/gram-negative-bacilli/", "0.8"), ("/biochemistry/", "0.9"),
