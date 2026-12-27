@@ -78,18 +78,29 @@ after='<section class="after"><h2>Practise the same topics as NEET PG questions.
 def ld(t,url):return {"@context":"https://schema.org","@type":"Article","headline":t,"datePublished":"2026-12-27","author":{"@type":"Person","name":"Dr Ilango Sethu"},"publisher":{"@type":"Organization","name":"QBace"},"mainEntityOfPage":BASE+url}
 os.makedirs(SITE+'/university',exist_ok=True)
 css=open('university.css').read();open(SITE+'/university/university.css','w').write(css)
+open(SITE+'/university/search.js','w').write(open('search.js').read())
+SF='<form class="usf usm" action="/university/" role="search"><label class="vh" for="usm-q">Search university answers</label><input id="usm-q" name="q" type="search" placeholder="Search university answers" autocomplete="off"><button type="submit">Search</button></form>'
 LOOP=open('paper.py').read()
 for P in PAPERS:
     Q,PD,OFF=P['Q'],P['url'],P['off'];PDF=PD+P['pdf']
     exec(LOOP)
 ALL=[d for p in PAPERS for d in p['Q']]
 U='/university/'
-m=f'''<article class="wrap page uni"><h1>University question papers with answers</h1>
-<p class="intent">MBBS theory papers of The Tamil Nadu Dr. M.G.R. Medical University, answered question by question.</p>
-<h2 class="sec">General Medicine</h2>
+ALIAS={'chronic-myeloid-leukaemia':'CML chronic myelogenous leukemia','chronic-complications-of-diabetes':'DM diabetic nephropathy retinopathy neuropathy','acute-decompensated-heart-failure':'ADHF AHF cardiac failure CCF pulmonary oedema','leptospirosis':'Weil disease','cardiac-biomarkers':'troponin CPK CK-MB BNP cardiac enzymes','oral-anticoagulants':'warfarin DOAC NOAC','acute-kidney-injury':'AKI acute renal failure ARF','sglt2-inhibitors':'gliflozin dapagliflozin empagliflozin','chronic-hepatitis-c-treatment':'HCV DAA','parkinsons-disease':'PD parkinsonism','parkinsons-disease-management':'PD parkinsonism levodopa','insulin-counselling':'diabetes DM counseling','organophosphorus-poisoning':'OP poisoning organophosphate OPC','metabolic-syndrome':'syndrome X insulin resistance','spontaneous-bacterial-peritonitis':'SBP ascites cirrhosis','type-2-lepra-reaction':'ENL erythema nodosum leprosum leprosy Hansen type 2','acute-respiratory-distress-syndrome':'ARDS','post-traumatic-stress-disorder':'PTSD posttraumatic','atopic-eczema':'atopic dermatitis','chronic-diarrhoea-in-hiv':'AIDS opportunistic infection'}
+assert set(ALIAS)<={d['slug'] for d in ALL}
+def plain(h):
+    h=re.sub(r'<(svg|figure)\b.*?</\1>',' ',h,flags=re.S);h=re.sub(r'</(p|li|td|th|h2|h3|tr)>','\n',h);h=html.unescape(re.sub('<[^>]+>','',h));return re.sub(r'\s*\n\s*','\n',h).strip()
+idx=[dict(t=d['title'],a=ALIAS.get(d['slug'],''),u=TD+d['slug']+'/',p='General Medicine Paper '+p['no']+', March 2026',n=d['no'],m=d['marks'],q=qflat(d),h=' '.join(plain(x) for x in re.findall(r'<h[23].*?</h[23]>',d['body'],re.S)),b=plain(d['body'])+'\n'+'\n'.join(a+' '+v for a,v in d['viva'])) for p in PAPERS for d in p['Q']]
+json.dump(idx,open(SITE+'/university/search.json','w'),ensure_ascii=False,separators=(',',':'))
+m=f'''<section class="uhead"><div class="wrap"><h1>University question papers with answers</h1>
+<p>MBBS theory papers of The Tamil Nadu Dr. M.G.R. Medical University. {len(ALL)} questions answered in full, with free PDFs.</p>
+<form class="usf" id="us" action="/university/" role="search"><label class="vh" for="us-q">Search by disease, drug or question</label><input id="us-q" name="q" type="search" placeholder="Disease or drug" autocomplete="off"><button type="submit">Search</button></form>
+<div class="utry"><span>Try:</span>{''.join(f'<button type="button" data-us="{x}">{x}</button>' for x in ['diabetes','heart failure','poisoning','hepatitis'])}</div></div></section>
+<div class="wrap uni ufront"><p class="us-s" id="us-s" role="status"></p><ul class="qs us-r" id="us-r"></ul>
+<div id="us-b"><h2 class="sec">General Medicine papers</h2>
 <div class="modlist">{''.join(f'<a class="modcard" href="{p["url"]}"><b>Paper {p["no"]}, March 2026</b><p>MBBS Third Professional Part II. 12 theory questions, 80 marks.</p><span class="n">Questions, answers and PDF</span></a>' for p in PAPERS)}</div>
-<h2 class="sec">Topics answered</h2><ul class="tops">{''.join(f'<li><a href="{TD}{d["slug"]}/">{e(d["title"])}</a></li>' for d in sorted(ALL,key=lambda d:d["title"]))}</ul>
-{after}</article>'''
+<h2 class="sec az">Topics, A to Z</h2><ul class="tops">{''.join(f'<li><a href="{TD}{d["slug"]}/">{e(d["title"])}</a></li>' for d in sorted(ALL,key=lambda d:d["title"].lower()))}</ul></div>
+{after}</div><script src="/university/search.js" defer></script>'''
 w(U,page(U,'MBBS University Question Papers with Answers, TN Dr. M.G.R. Medical University | QBace','MBBS university question papers of The Tamil Nadu Dr. M.G.R. Medical University with detailed model answers, diagrams and free PDF downloads.',m,{"@context":"https://schema.org","@type":"CollectionPage","name":"University question papers with answers","url":BASE+U}))
 
 # sitemap + homepage

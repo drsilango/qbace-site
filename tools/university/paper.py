@@ -3,6 +3,7 @@ for i,d in enumerate(Q):
     nav='<nav class="pn" aria-label="Questions">'+(f'<a href="{TD}{Q[i-1]["slug"]}/"><span>Previous</span>{e(Q[i-1]["title"])}</a>' if i else '<span></span>')+(f'<a class="nx" href="{TD}{Q[i+1]["slug"]}/"><span>Next</span>{e(Q[i+1]["title"])}</a>' if i<11 else '')+'</nav>'
     m=f'''<article class="wrap page uni">
 {CR}<span class="sep">/</span><a href="{PD}">{P["t"]}</a><span class="sep">/</span><span>Question {d["no"]}</span></nav>
+{SF}
 {card(d)}
 {outline(d)}
 <div class="ans">{d["body"]}</div>
@@ -17,6 +18,7 @@ t=P['t']+': questions with answers'
 meta=f'''<dl class="pmeta2"><div><dt>University</dt><dd>The Tamil Nadu Dr. M.G.R. Medical University</dd></div><div><dt>Examination</dt><dd>MBBS Third Professional Part II</dd></div><div><dt>Q.P. Code</dt><dd>{P["code"]}</dd></div><div><dt>Time and marks</dt><dd>Three hours, 100 marks (80 theory and 20 MCQs)</dd></div></dl>'''
 m=f'''<article class="wrap page uni">
 {CR}<span class="sep">/</span><span>{P["t"]}</span></nav>
+{SF}
 <h1>{t}</h1>
 <p class="intent">All 12 theory questions, each with a complete model answer, diagram, viva questions and references.</p>
 {meta}

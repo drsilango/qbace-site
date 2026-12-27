@@ -223,3 +223,6 @@ a.modcard:hover{border-color:var(--blue)}
 /* Tablet widths: the menu button shows below 901px, so the links move into it, as on phones */
 @media(max-width:900px){.nav a:not(.nav-pq){display:none}.nav{gap:0}.nav-pq{font-weight:600!important;color:var(--blue)!important}}
 @media(min-width:901px) and (max-width:1000px){.nav{gap:11px}.nav a{font-size:13.5px;white-space:nowrap}.top .wrap{gap:14px}}
+@media(min-width:901px){.nav a,.top .btn{white-space:nowrap}}
+@media(min-width:1101px) and (max-width:1190px){.nav{gap:16px}.nav a{font-size:14.5px}.top .wrap{gap:18px}}
+@media(min-width:901px) and (max-width:1000px){.nav a[href="/#contact"],.nav a[href="/blog/"]{display:none}}
