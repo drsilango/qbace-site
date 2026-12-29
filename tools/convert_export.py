@@ -24,7 +24,7 @@ SAFE_HREF = re.compile(r"^(https://|http://|/|#)")
 
 GREEN = {"#d4ffd0", "#eaf7e8", "#2e6b3f", "#1c4428"}
 RED   = {"#fdf1f1", "#a83a3a"}
-BLUE  = {"#f2f6fc", "#1f5fa8"}
+BLUE  = {"#f2f6fc", "#1f5fa8", "#eef6fb", "#1f6e8c"}
 AMBER = {"#fdf6e3", "#9a6b00"}
 PLAIN = {"#2b3a4a", "#ffffff", "#c9d4e0"}   # ordinary text and borders: no class needed
 
@@ -42,6 +42,8 @@ class Clean(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.out = []
         self.skip = 0
+        self.figures = 0     # open figure blocks
+        self.paras = 0       # open paragraphs
         self.dropped_links = []
         self.kept_links = 0
 
@@ -52,8 +54,15 @@ class Clean(HTMLParser):
         if self.skip:
             return
         if tag == "figure":
+            self.figures += 1
             self.out.append('<div class="tbl">')
             return
+        if tag == "table" and not self.figures:
+            # some explanations hold bare tables: wrap them as a figure would
+            self.out.append('<div class="tbl"><table>')
+            return
+        if tag == "p":
+            self.paras += 1
         if tag not in ALLOWED:
             return
         a = dict(attrs)
@@ -86,8 +95,16 @@ class Clean(HTMLParser):
         if self.skip:
             return
         if tag == "figure":
+            self.figures = max(0, self.figures - 1)
             self.out.append("</div>")
             return
+        if tag == "table" and not self.figures:
+            self.out.append("</table></div>")
+            return
+        if tag == "p":
+            if not self.paras:
+                return       # a stray </p> would show as an empty line
+            self.paras -= 1
         if tag not in ALLOWED:
             return
         if tag == "a":
@@ -111,10 +128,11 @@ def clean_html(frag):
 
 SECTIONS = ("identify", "decide", "remember")
 
-# A section heading is written two ways across exports: as <h3>IDENTIFY</h3>,
-# or as a one-cell table styled into a banner. Both are matched by taking any
-# h3 or figure block whose entire visible text is just the section name.
-BLOCK_RE = re.compile(r"<h3\b.*?</h3>|<figure\b.*?</figure>", re.S | re.I)
+# A section heading is written three ways across exports: as <h3>IDENTIFY</h3>,
+# as a one-cell table styled into a banner, or as a bold paragraph. All are
+# matched by taking any h3, figure or p block whose entire visible text is
+# just the section name.
+BLOCK_RE = re.compile(r"<h3\b.*?</h3>|<figure\b.*?</figure>|<p\b.*?</p>", re.S | re.I)
 
 def visible(frag):
     t = re.sub(r"<[^>]+>", " ", frag)

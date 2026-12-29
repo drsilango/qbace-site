@@ -61,7 +61,7 @@ a.modcard:hover{border-color:var(--blue)}
 .modcard.soon .n{color:var(--ink-soft)}
 
 /* questions */
-.qlist{list-style:none;margin:0;padding:0;display:grid;gap:22px;counter-reset:q}
+.qlist{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:22px;counter-reset:q}
 .q{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:26px 26px 22px}
 .q-head{display:flex;justify-content:space-between;gap:12px;font-size:14px;color:var(--ink-soft);margin-bottom:14px}
 .q-head strong{color:var(--blue);font-weight:600}
@@ -226,3 +226,14 @@ a.modcard:hover{border-color:var(--blue)}
 @media(min-width:901px){.nav a,.top .btn{white-space:nowrap}}
 @media(min-width:1101px) and (max-width:1190px){.nav{gap:16px}.nav a{font-size:14.5px}.top .wrap{gap:18px}}
 @media(min-width:901px) and (max-width:1000px){.nav a[href="/#contact"],.nav a[href="/blog/"]{display:none}}
+
+/* free practice explanations: tables fit a phone screen, and boxes and first
+   data rows are not styled as header rows */
+.idr .tbl table{min-width:0}
+.idr .tbl td,.idr .tbl th{overflow-wrap:break-word;hyphens:auto}
+@media(max-width:480px){.idr .tbl td,.idr .tbl th{padding:8px 9px;font-size:14px}}
+.idr .tbl thead+tbody tr:first-child td,.idr .tbl tr:only-child td{font-weight:400;background:var(--white)}
+.idr .tbl thead+tbody tr:first-child td.ok,.idr .tbl tr:only-child td.ok{background:var(--green-bg);box-shadow:inset 3px 0 var(--green)}
+.idr .tbl thead+tbody tr:first-child td.no,.idr .tbl tr:only-child td.no{background:var(--red-bg);box-shadow:inset 3px 0 var(--red)}
+.idr .tbl thead+tbody tr:first-child td.info,.idr .tbl tr:only-child td.info{background:#F2F6FC;box-shadow:inset 3px 0 var(--blue)}
+.idr .tbl tr:only-child td.warn{background:#FDF6E3;box-shadow:inset 3px 0 #9A6B00}

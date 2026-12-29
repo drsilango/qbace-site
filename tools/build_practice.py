@@ -74,7 +74,7 @@ FOOT = """<section class="getapp" id="get"><div class="wrap">
 <div class="cta-dock" id="trial-cta"><a class="float-cta" href="#get"><span class="lbl-full">Start your free trial</span><span class="lbl-short">Free trial</span><span class="days">5 days</span></a><button class="cta-x" type="button" aria-label="Hide the free trial button">&#215;</button></div>
 <footer class="foot"><div class="wrap">
   <p><a href="/">QBace</a> prepares Indian medical students for MBBS exams, NEET PG and INI-CET.</p>
-  <p><a href="/#contact">contactus@qbace.in</a> | <a href="/privacy-policy/">Privacy policy</a></p>
+  <p><a href="/#contact">contactus@qbace.in</a> | <a href="/faq/">FAQ</a> | <a href="/privacy-policy/">Privacy policy</a></p>
 </div></footer>
 <script src="/site.js" defer></script>
 </body>
@@ -294,15 +294,20 @@ def build_sitemap(subjects):
         for m in s["modules"]:
             if m["questions"]:
                 urls.append(("/practice/%s/%s/" % (s["subject_slug"], m["slug"]), "0.7"))
-    body = ['<?xml version="1.0" encoding="UTF-8"?>',
-            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for path, pri in urls:
-        body.append('  <url><loc>https://qbace.co.in%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>'
-                    % (path, today, pri))
-    body.append("</urlset>")
-    with open(os.path.join(ROOT, "sitemap.xml"), "w", encoding="utf-8") as f:
-        f.write("\n".join(body) + "\n")
-    print("  wrote /sitemap.xml (%d urls)" % len(urls))
+    # Other sections (university, faq, ...) are in the sitemap but not known here,
+    # so existing entries are always kept and only missing pages are added.
+    out = os.path.join(ROOT, "sitemap.xml")
+    xml = ('<?xml version="1.0" encoding="UTF-8"?>\n'
+           '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n')
+    if os.path.exists(out):
+        xml = open(out, encoding="utf-8").read()
+    new = ['  <url><loc>https://qbace.co.in%s</loc><lastmod>%s</lastmod><priority>%s</priority></url>\n'
+           % (path, today, pri) for path, pri in urls
+           if "<loc>https://qbace.co.in%s</loc>" % path not in xml]
+    xml = xml.replace("</urlset>", "".join(new) + "</urlset>")
+    with open(out, "w", encoding="utf-8") as f:
+        f.write(xml)
+    print("  sitemap.xml: %d page(s) added" % len(new))
 
 def main():
     files = sorted(glob.glob(os.path.join(SRC, "*.json")))
