@@ -108,7 +108,7 @@ def shell(title, desc, path, body, extra=""):
 <div class="cta-dock" id="trial-cta"><a class="float-cta" href="/#contact"><span class="lbl-full">Start your free trial</span><span class="lbl-short">Free trial</span><span class="days">5 days</span></a><button class="cta-x" type="button" aria-label="Hide the free trial button">&#215;</button></div>
 <footer class="foot"><div class="wrap">
   <p><a href="/">QBace</a> prepares Indian medical students for MBBS exams, NEET PG and INI-CET.</p>
-  <p><a href="/#contact">contactus@qbace.in</a> | <a href="/privacy-policy/">Privacy policy</a></p>
+  <p><a href="/#contact">contactus@qbace.in</a> | <a href="/faq/">FAQ</a> | <a href="/privacy-policy/">Privacy policy</a></p>
 </div></footer>
 <script src="/site.js" defer></script>
 </body>
@@ -144,7 +144,9 @@ def build_post(p):
     out = os.path.join(OUT, p["slug"], "index.html")
     os.makedirs(os.path.dirname(out), exist_ok=True)
     open(out, "w", encoding="utf-8").write(
-        shell("%s | QBace" % m["title"], m["description"], path, "\n".join(body), ld))
+        shell("%s | QBace" % m["title"], m["description"], path, "\n".join(body), ld)
+        .replace("https://qbace.co.in/og-image.png",
+                 "https://qbace.co.in" + m.get("image", "/og-image.png")))
     print("  wrote /blog/%s/" % p["slug"])
     return path
 

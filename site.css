@@ -184,6 +184,9 @@ a.modcard:hover{border-color:var(--blue)}
 .prose ul,.prose ol{margin:0 0 22px;padding-left:24px;max-width:36em}
 .prose li{margin:0 0 9px}
 .prose a{color:var(--blue);text-decoration:underline;text-underline-offset:2px}
+.prose table{width:100%;border-collapse:collapse;margin:0 0 26px;font-family:var(--sans);font-size:16px;line-height:1.45;background:var(--white)}
+.prose th,.prose td{border:1px solid var(--line);padding:10px 12px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.prose th{background:var(--green-bg)}
 .prose blockquote{margin:0 0 22px;padding:4px 0 4px 20px;border-left:3px solid var(--blue);color:var(--ink-soft)}
 .prose code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.86em;background:var(--paper);border:1px solid var(--line);border-radius:5px;padding:1px 5px}
 .prose img{border-radius:12px;border:1px solid var(--line)}
